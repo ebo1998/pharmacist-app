@@ -3,136 +3,99 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval'; img-src * data: blob:;">
-    <title>AI Pharmacy Academy Pro | أكاديمية الصيدلة الذكية</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;700;800&family=Almarai:wght@400;700;800&family=Amiri:wght@400;700&family=Changa:wght@400;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Kufi+Arabic:wght@400;700;800&family=Noto+Naskh+Arabic:wght@400;700&family=Readex+Pro:wght@400;700&family=Rubik:wght@400;700;800&family=El+Messiri:wght@400;700&family=Lemonada:wght@400;700&family=Markazi+Text:wght@400;700&family=Reem+Kufi:wght@400;700&family=Lalezar&family=Harmattan:wght@400;700&family=Scheherazade+New:wght@400;700&family=Lateef&family=Mada:wght@400;700;900&family=Aref+Ruqaa:wght@400;700&family=Mirza:wght@400;700&family=Marhey:wght@400;700&family=Vazirmatn:wght@400;700;800&family=Poppins:wght@400;600;700&family=Montserrat:wght@400;700;800&family=Inter:wght@400;600;800&family=Roboto:wght@400;700&family=Open+Sans:wght@400;700&family=Lato:wght@400;700&family=Nunito:wght@400;700&family=Raleway:wght@400;700&family=Ubuntu:wght@400;700&family=Merriweather:wght@400;700&family=Playfair+Display:wght@400;700&family=Fira+Code:wght@400;700&family=Quicksand:wght@400;700&family=Oswald:wght@400;700&family=Comfortaa:wght@400;700&family=Exo+2:wght@400;700&family=Kanit:wght@400;700&family=Titillium+Web:wght@400;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' https: data: blob:; img-src 'self' data: https: blob:;">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="no-referrer">
+    <title>أكاديمية الصيدلة والجرعات الذكية | AI Pharmacy Assistant</title>
+
+    <!-- مكتبة توليد ملفات PDF الحقيقية -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- مكتبة الإرسال التلقائي الصامت لـ Gmail في الخلفية (EmailJS SDK) -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+    <!-- خطوط جوجل الشاملة لكل اللغات -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800;900&family=Changa:wght@400;600;700;800&family=Comfortaa:wght@400;700&family=El+Messiri:wght@400;600;700&family=Exo+2:wght@400;700&family=Fira+Code:wght@400;700&family=Harmattan:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700;800&family=Kanit:wght@400;700&family=Lalezar&family=Lateef&family=Lato:wght@400;700&family=Lemonada:wght@400;700&family=Mada:wght@400;700;900&family=Marhey:wght@400;700&family=Markazi+Text:wght@400;700&family=Merriweather:wght@400;700&family=Mirza:wght@400;700&family=Montserrat:wght@400;700;800&family=Noto+Kufi+Arabic:wght@400;600;700;800&family=Noto+Naskh+Arabic:wght@400;700&family=Nunito:wght@400;700&family=Open+Sans:wght@400;700&family=Oswald:wght@400;700&family=Playfair+Display:wght@400;700&family=Poppins:wght@400;600;700;800&family=Quicksand:wght@400;700&family=Raleway:wght@400;700&family=Readex+Pro:wght@400;600;700&family=Reem+Kufi:wght@400;700&family=Roboto:wght@400;700&family=Rubik:wght@400;600;700;800&family=Scheherazade+New:wght@400;700&family=Tajawal:wght@400;700;800&family=Titillium+Web:wght@400;700&family=Ubuntu:wght@400;700&family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet">
+
     <style>
         :root {
             --bg-main: #0b1120;
             --bg-card: #131c31;
+            --bg-input: #0f172a;
+            --bg-sub: #0f172a;
             --primary: #06b6d4;
-            --primary-glow: rgba(6, 182, 212, 0.28);
             --secondary: #8b5cf6;
             --accent: #10b981;
             --warning: #f59e0b;
             --danger: #f43f5e;
-            --text-main: #f8fafc;
+            --text-main: #f1f5f9;
             --text-muted: #94a3b8;
             --border: rgba(148, 163, 184, 0.22);
-            --card-radius: 16px;
             --app-font: 'Cairo', sans-serif;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: var(--app-font);
-            -webkit-user-select: none;
-            user-select: none;
-            -webkit-touch-callout: none;
-        }
-
-        input, select, textarea {
-            -webkit-user-select: text !important;
-            user-select: text !important;
-        }
-
-        html, body { max-width: 100%; overflow-x: hidden; }
-
-        body {
-            background-color: var(--bg-main);
-            background-image: 
-                radial-gradient(circle at 15% 15%, var(--primary-glow), transparent 40%),
-                radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.16), transparent 40%);
-            color: var(--text-main);
-            line-height: 1.7;
-            padding-bottom: 70px;
-            min-height: 100vh;
-            transition: background-color 0.35s ease, color 0.35s ease;
+            --card-radius: 16px;
         }
 
         body.mode-day {
-            --bg-main: #f1f5f9;
+            --bg-main: #f0f4f8;
             --bg-card: #ffffff;
+            --bg-input: #f8fafc;
+            --bg-sub: #e2e8f0;
             --text-main: #0f172a;
             --text-muted: #475569;
             --border: rgba(15, 23, 42, 0.16);
-            background-image: radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.12), transparent 40%);
         }
-
-        body.mode-day .account-top-bar,
-        body.mode-day .settings-drawer,
-        body.mode-day .ai-search-box,
-        body.mode-day .form-control,
-        body.mode-day .sub-accordion,
-        body.mode-day .sub-family,
-        body.mode-day .market-drug-card,
-        body.mode-day .stage-year-card,
-        body.mode-day .subject-pdf-box,
-        body.mode-day .learn-mini-card,
-        body.mode-day .time-slot-card,
-        body.mode-day .sched-local-search,
-        body.mode-day .otc-example-card,
-        body.mode-day .exam-question-card,
-        body.mode-day .drawer-profile-card,
-        body.mode-day .drawer-select-box,
-        body.mode-day .drawer-menu-item,
-        body.mode-day .section-options-dropdown {
-            background: #ffffff !important;
-            color: #0f172a !important;
-            border-color: rgba(15, 23, 42, 0.18) !important;
-        }
-
-        body.mode-day header { background: linear-gradient(135deg, #e0f2fe, #ede9fe) !important; }
-        body.mode-day .tab-btn { background: #ffffff; color: #334155; }
-        body.mode-day .tab-btn.active { background: linear-gradient(135deg, #0284c7, #4f46e5); color: #ffffff; }
 
         @keyframes rainbowShift {
-            0% { background-position: 0% 50%; filter: hue-rotate(0deg); }
-            50% { background-position: 100% 50%; filter: hue-rotate(180deg); }
-            100% { background-position: 0% 50%; filter: hue-rotate(360deg); }
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
         }
-
         body.mode-rainbow {
-            background: linear-gradient(-45deg, #0f172a, #1e1b4b, #311042, #064e3b, #1e3a8a, #4c1d95);
-            background-size: 400% 400%;
-            animation: rainbowShift 14s ease infinite;
+            background: linear-gradient(125deg, #0f172a, #1e1b4b, #311042, #064e3b, #0c4a6e, #3b0764) !important;
+            background-size: 400% 400% !important;
+            animation: rainbowShift 14s ease infinite !important;
+        }
+        body.mode-rainbow .card, body.mode-rainbow .market-drug-card, body.mode-rainbow .stage-year-card {
+            border: 1.5px solid rgba(236, 72, 153, 0.45) !important;
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.22) !important;
         }
 
-        .global-broadcast-bar {
-            background: linear-gradient(90deg, #b45309, #d97706, #b45309);
-            color: #fff;
-            padding: 8px 14px;
-            font-size: 0.83rem;
-            font-weight: 800;
-            text-align: center;
-            display: none;
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--app-font); -webkit-tap-highlight-color: transparent; }
+
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden !important;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.65;
+            padding-bottom: 45px;
+            transition: background-color 0.35s ease, color 0.35s ease;
         }
 
-        /* الشريط العلوي */
-        .account-top-bar {
-            background: rgba(15, 23, 42, 0.96);
-            border-bottom: 1px solid rgba(6, 182, 212, 0.4);
-            padding: 9px 12px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 6px;
+        /* ================= الشريط العلوي المتجاوب ================= */
+        .top-app-bar {
             position: sticky;
             top: 0;
-            z-index: 60;
-            backdrop-filter: blur(10px);
+            z-index: 950;
+            background: rgba(11, 17, 32, 0.94);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
         }
+        body.mode-day .top-app-bar { background: rgba(255, 255, 255, 0.94); }
 
-        .hamburger-btn {
-            background: linear-gradient(135deg, #1e293b, #0f172a);
-            border: 1.5px solid rgba(56, 189, 248, 0.55);
-            color: #38bdf8;
-            width: 39px;
-            height: 37px;
+        .menu-hamburger-btn {
+            background: rgba(6, 182, 212, 0.14);
+            border: 1px solid rgba(6, 182, 212, 0.45);
+            color: var(--primary);
+            width: 38px;
+            height: 38px;
             border-radius: 10px;
             display: flex;
             flex-direction: column;
@@ -142,19 +105,20 @@
             cursor: pointer;
             flex-shrink: 0;
         }
-        .hamburger-btn span { display: block; width: 18px; height: 2.5px; background: #38bdf8; border-radius: 3px; }
+        .menu-hamburger-btn span { display: block; width: 18px; height: 2.2px; background: currentColor; border-radius: 3px; }
 
-        .live-clock-pill {
-            background: rgba(6, 182, 212, 0.15);
-            border: 1px solid rgba(6, 182, 212, 0.4);
-            color: #22d3ee;
+        .live-clock-chip {
+            background: rgba(139, 92, 246, 0.16);
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            color: #c4b5fd;
             padding: 4px 10px;
-            border-radius: 18px;
-            font-size: 0.72rem;
+            border-radius: 20px;
+            font-size: 0.74rem;
             font-weight: 800;
             white-space: nowrap;
-            font-variant-numeric: tabular-nums;
+            direction: ltr;
         }
+        body.mode-day .live-clock-chip { color: #5b21b6; background: rgba(139, 92, 246, 0.12); }
 
         .status-chip {
             padding: 4px 10px;
@@ -162,139 +126,599 @@
             font-weight: 800;
             font-size: 0.72rem;
             white-space: nowrap;
-            font-variant-numeric: tabular-nums;
             cursor: pointer;
+            direction: ltr;
         }
-        .status-trial { background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.5); }
-        .status-active { background: rgba(6, 182, 212, 0.18); color: #22d3ee; border: 1px solid rgba(6, 182, 212, 0.5); }
-        .status-admin { background: linear-gradient(135deg, rgba(245, 158, 11, 0.3), rgba(139, 92, 246, 0.3)); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.7); }
-        .status-expired { background: rgba(244, 63, 94, 0.22); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.55); }
+        .status-trial { background: rgba(245, 158, 11, 0.16); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.45); }
+        .status-active { background: rgba(16, 185, 129, 0.16); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.45); }
+        .status-expired { background: rgba(244, 63, 94, 0.2); color: #f43f5e; border: 1px solid rgba(244, 63, 94, 0.5); }
+        .status-admin { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; border: none; }
 
-        /* قائمة خيارات القسم المصغرة (3 خطوط / ضبط فوق كل قسم لمنع الحذف بالخطأ) */
-        .section-options-wrap {
-            position: relative;
+        /* شريط قيادة المالك الرئيسي */
+        .root-owner-banner {
             display: none;
-            justify-content: flex-end;
+            background: linear-gradient(90deg, rgba(245, 158, 11, 0.22), rgba(139, 92, 246, 0.22));
+            border-bottom: 1px solid rgba(245, 158, 11, 0.5);
+            padding: 7px 14px;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .root-owner-banner.visible { display: flex; }
+
+        .global-broadcast-bar {
+            display: none;
+            background: linear-gradient(90deg, #0284c7, #6d28d9);
+            color: #fff;
+            padding: 7px 12px;
+            text-align: center;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        /* ================= القائمة المنسدلة المصغرة فوق كل قسم ================= */
+        .section-options-wrap {
+            display: none;
+            position: relative;
             margin-bottom: 10px;
+            justify-content: flex-end;
         }
         .section-options-wrap.visible { display: flex; }
 
         .section-gear-trigger {
-            background: linear-gradient(135deg, #1e293b, #0f172a);
-            border: 1.5px solid rgba(251, 191, 36, 0.65);
-            color: #fbbf24;
-            padding: 6px 12px;
-            border-radius: 10px;
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(6, 182, 212, 0.18));
+            border: 1.5px solid rgba(245, 158, 11, 0.55);
+            color: var(--text-main);
+            padding: 6px 13px;
+            border-radius: 11px;
             font-size: 0.78rem;
             font-weight: 800;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
         }
 
         .section-options-dropdown {
+            display: none;
             position: absolute;
             top: 38px;
-            left: 0;
+            inset-inline-end: 0;
             min-width: 245px;
-            background: #0f172a;
-            border: 1.5px solid rgba(56, 189, 248, 0.55);
-            border-radius: 13px;
+            background: #131c31;
+            border: 1.5px solid rgba(245, 158, 11, 0.55);
+            border-radius: 14px;
             padding: 7px;
-            z-index: 80;
-            display: none;
+            z-index: 880;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.65);
             flex-direction: column;
-            gap: 5px;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
+            gap: 4px;
         }
+        body.mode-day .section-options-dropdown { background: #ffffff; }
         .section-options-dropdown.open { display: flex; }
 
         .sec-opt-btn {
-            width: 100%;
-            background: rgba(30, 41, 59, 0.85);
-            border: 1px solid rgba(148, 163, 184, 0.2);
-            color: #f8fafc;
-            padding: 8px 10px;
+            background: rgba(148, 163, 184, 0.08);
+            border: none;
+            color: var(--text-main);
+            padding: 9px 11px;
             border-radius: 9px;
-            text-align: right;
-            font-size: 0.78rem;
-            font-weight: 800;
+            font-size: 0.8rem;
+            font-weight: 700;
             cursor: pointer;
+            text-align: start;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            transition: 0.18s;
+            gap: 8px;
+            width: 100%;
         }
-        .sec-opt-btn:hover { border-color: #38bdf8; }
-        .sec-opt-btn.danger-opt { color: #fda4af; border-color: rgba(244, 63, 94, 0.35); }
-        .sec-opt-btn.restore-opt { color: #6ee7b7; border-color: rgba(16, 185, 129, 0.45); }
+        .sec-opt-btn:hover { background: rgba(6, 182, 212, 0.18); color: var(--primary); }
+        .sec-opt-btn.danger-opt { color: #f43f5e; }
+        .sec-opt-btn.restore-opt { color: #10b981; }
 
-        /* قائمة الإعدادات الجانبية */
-        .settings-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.8); z-index: 9000; display: none; backdrop-filter: blur(4px); }
+        /* ================= القائمة الجانبية للإعدادات ================= */
+        .settings-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.72);
+            backdrop-filter: blur(4px);
+            z-index: 1990;
+        }
         .settings-backdrop.open { display: block; }
-        .settings-drawer { position: fixed; top: 0; right: -380px; width: 350px; max-width: 92vw; height: 100vh; background: linear-gradient(180deg, #0f172a, #1e1b4b); border-left: 1.5px solid rgba(56, 189, 248, 0.45); z-index: 9001; padding: 16px 14px; overflow-y: auto; transition: right 0.28s ease; box-shadow: -10px 0 35px rgba(0, 0, 0, 0.7); display: flex; flex-direction: column; gap: 10px; }
-        .settings-drawer.open { right: 0; }
 
-        .drawer-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(148, 163, 184, 0.25); padding-bottom: 10px; }
-        .drawer-header h3 { font-size: 0.96rem; font-weight: 900; color: #38bdf8; }
-        .drawer-close-btn { background: rgba(244, 63, 94, 0.2); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.45); padding: 5px 12px; border-radius: 9px; font-weight: 800; font-size: 0.78rem; cursor: pointer; }
-
-        .drawer-profile-card { background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 13px; padding: 11px; font-size: 0.79rem; }
-        .live-timer-box { background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.45); border-radius: 9px; padding: 6px 10px; margin-top: 7px; text-align: center; color: #34d399; font-weight: 900; font-size: 0.81rem; font-variant-numeric: tabular-nums; }
-        .drawer-select-box { background: rgba(30, 41, 59, 0.88); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 12px; padding: 10px 11px; }
-        .drawer-select-box label { display: block; font-size: 0.77rem; font-weight: 800; color: #38bdf8; margin-bottom: 5px; }
-
-        .mode-4-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 4px; }
-        .mode-pill-btn { background: #0f172a; border: 1px solid rgba(148, 163, 184, 0.3); color: #e2e8f0; padding: 7px 5px; border-radius: 9px; font-size: 0.74rem; font-weight: 800; cursor: pointer; text-align: center; }
-        .mode-pill-btn.active { background: linear-gradient(135deg, #06b6d4, #6366f1); color: #fff; border-color: transparent; }
-
-        .drawer-menu-item { width: 100%; background: rgba(30, 41, 59, 0.88); border: 1px solid rgba(148, 163, 184, 0.25); color: #f8fafc; padding: 10px 12px; border-radius: 11px; text-align: right; font-weight: 800; font-size: 0.81rem; cursor: pointer; display: flex; align-items: center; justify-content: space-between; }
-        .drawer-menu-item.highlight-audit { background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(5, 150, 105, 0.24)); border-color: rgba(16, 185, 129, 0.6); color: #6ee7b7; display: none; }
-        .drawer-menu-item.highlight-pay { background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(217, 119, 6, 0.24)); border-color: rgba(245, 158, 11, 0.6); color: #fbbf24; }
-        .drawer-menu-item.highlight-admin { background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(109, 40, 217, 0.3)); border-color: rgba(167, 139, 250, 0.7); color: #ddd6fe; display: none; }
-
-        /* شريط القيادة الخاص بحساب المالك الرئيسي فقط */
-        .root-owner-banner { display: none; max-width: 960px; margin: 10px auto 0; padding: 0 14px; }
-        .root-owner-banner.visible { display: block; }
-        .root-owner-card { background: linear-gradient(135deg, rgba(30, 27, 75, 0.96), rgba(15, 23, 42, 0.96)); border: 1.5px solid rgba(251, 191, 36, 0.7); border-radius: 15px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-
-        .admin-add-btn { background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: #fff; border: none; padding: 6px 11px; border-radius: 9px; font-size: 0.77rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
-        .restore-mini-btn { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.55); padding: 4px 10px; border-radius: 8px; font-size: 0.74rem; font-weight: 800; cursor: pointer; margin-top: 6px; display: inline-flex; align-items: center; gap: 4px; }
-
-        /* النوافذ المنبثقة */
-        .gate-overlay { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.96); z-index: 99999; display: none; align-items: center; justify-content: center; padding: 14px; overflow-y: auto; }
-        .gate-overlay.open { display: flex; }
-        .gate-box { background: linear-gradient(155deg, #131c31, #1e1b4b); border: 1.5px solid rgba(6, 182, 212, 0.55); border-radius: 20px; max-width: 520px; width: 100%; padding: 20px 18px; box-shadow: 0 20px 55px rgba(0, 0, 0, 0.8); text-align: center; max-height: 92vh; overflow-y: auto; }
-        .gate-top-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-        .back-pill-btn { background: rgba(148, 163, 184, 0.18); color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.35); padding: 5px 12px; border-radius: 10px; font-size: 0.78rem; font-weight: 800; cursor: pointer; }
-
-        /* تصميم بوابة تسجيل الدخول الرسمية بحساب Gmail فقط */
-        .gmail-official-header {
+        .settings-drawer {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: min(335px, 88vw);
+            height: 100vh;
+            background: var(--bg-card);
+            border-left: 1px solid var(--border);
+            z-index: 2000;
+            padding: 16px;
             display: flex;
             flex-direction: column;
+            gap: 11px;
+            overflow-y: auto;
+            transition: right 0.3s ease;
+        }
+        .settings-drawer.open { right: 0; }
+        html[dir="ltr"] .settings-drawer { right: auto; left: -100%; border-left: none; border-right: 1px solid var(--border); transition: left 0.3s ease; }
+        html[dir="ltr"] .settings-drawer.open { left: 0; }
+
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
             align-items: center;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+        }
+        .drawer-back-btn {
+            background: rgba(244, 63, 94, 0.16);
+            color: #f43f5e;
+            border: 1px solid rgba(244, 63, 94, 0.35);
+            padding: 5px 12px;
+            border-radius: 9px;
+            font-weight: 800;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+        .drawer-section {
+            background: var(--bg-sub);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 11px;
+        }
+        .drawer-section label { display: block; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 5px; font-weight: 700; }
+        .drawer-select {
+            width: 100%;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 8px 10px;
+            border-radius: 9px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            outline: none;
+        }
+        .mode-grid-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+        .mode-pill-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 7px 6px;
+            border-radius: 9px;
+            font-size: 0.77rem;
+            font-weight: 800;
+            cursor: pointer;
+            text-align: center;
+        }
+        .mode-pill-btn.active { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; border-color: transparent; }
+
+        .drawer-action-btn {
+            width: 100%;
+            padding: 9px 11px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: rgba(6, 182, 212, 0.12);
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 0.81rem;
+            cursor: pointer;
+            text-align: start;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .drawer-action-btn.owner-btn { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; border: none; }
+        .drawer-action-btn.audit-btn { background: linear-gradient(135deg, #0284c7, #4f46e5); color: #fff; border: none; }
+
+        /* ================= الهيدر والبحث والتبويبات ================= */
+        header {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.15) 0%, rgba(139, 92, 246, 0.15) 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 18px 14px 22px;
+            text-align: center;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(6, 182, 212, 0.15);
+            color: var(--primary);
+            border: 1px solid rgba(6, 182, 212, 0.35);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.73rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        header h1 {
+            font-size: clamp(1.3rem, 4.5vw, 1.95rem);
+            font-weight: 900;
+            background: linear-gradient(to left, #22d3ee, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+        }
+        header p { color: var(--text-muted); font-size: 0.85rem; max-width: 780px; margin: 0 auto 14px; }
+
+        .search-container { max-width: 720px; margin: 0 auto; position: relative; }
+        .search-input {
+            width: 100%;
+            background: var(--bg-card);
+            border: 2px solid rgba(6, 182, 212, 0.45);
+            color: var(--text-main);
+            padding: 12px 44px 12px 16px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+        .search-icon { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); font-size: 1.05rem; }
+        html[dir="ltr"] .search-icon { right: auto; left: 15px; }
+        html[dir="ltr"] .search-input { padding: 12px 16px 12px 44px; }
+
+        .clear-search-btn {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(244, 63, 94, 0.2);
+            color: #f43f5e;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            display: none;
+            font-weight: bold;
+        }
+        html[dir="ltr"] .clear-search-btn { left: auto; right: 14px; }
+
+        .ai-instant-results {
+            display: none;
+            max-width: 720px;
+            margin: 10px auto 0;
+            background: var(--bg-card);
+            border: 1px solid var(--primary);
+            border-radius: 14px;
+            padding: 12px;
+            text-align: start;
+        }
+        .instant-hit { background: var(--bg-sub); border-inline-start: 4px solid var(--primary); padding: 9px 11px; border-radius: 9px; margin-bottom: 7px; font-size: 0.84rem; }
+        .instant-hit strong { color: var(--primary); display: block; }
+
+        .container { max-width: 1120px; margin: 0 auto; padding: 0 12px; }
+
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: center;
+            margin: -14px auto 16px;
+            position: relative;
+            z-index: 10;
+        }
+        .tab-btn {
+            background: var(--bg-card);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            padding: 8px 13px;
+            border-radius: 12px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            border-color: transparent;
+        }
+
+        .section-content { display: none; animation: fadeIn 0.25s ease; }
+        .section-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--card-radius);
+            padding: 16px;
+            margin-bottom: 14px;
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .card-title { font-size: 1.04rem; font-weight: 800; color: var(--primary); }
+
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+        .form-group { margin-bottom: 11px; }
+        .form-group label { display: block; margin-bottom: 4px; font-weight: 700; font-size: 0.83rem; }
+        .form-control {
+            width: 100%;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            outline: none;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), #0284c7);
+            color: #fff;
+            border: none;
+            padding: 11px 16px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .calc-switcher { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+        .calc-subbtn {
+            flex: 1 1 130px;
+            background: var(--bg-card);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            padding: 9px 10px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.81rem;
+            cursor: pointer;
+            text-align: center;
+        }
+        .calc-subbtn.active { background: linear-gradient(135deg, #0284c7, #6d28d9); color: #fff; border-color: transparent; }
+        .calc-panel, .learn-sub-panel { display: none; }
+        .calc-panel.active, .learn-sub-panel.active { display: block; }
+
+        .result-box {
+            margin-top: 12px;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.45);
+            border-radius: 12px;
+            padding: 13px;
+            display: none;
+        }
+        .formula-box {
+            background: var(--bg-sub);
+            border-inline-start: 4px solid var(--warning);
+            padding: 9px 11px;
+            border-radius: 9px;
+            margin: 9px 0;
+            font-size: 0.82rem;
+        }
+
+        /* ================= سوق الأدوية مع الصور والأسعار ================= */
+        .market-chips-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+        .chip-btn {
+            background: var(--bg-sub);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 5px 11px;
+            border-radius: 18px;
+            font-size: 0.77rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .chip-btn.active { background: var(--primary); color: #fff; border-color: transparent; }
+
+        .market-drugs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+            gap: 12px;
+        }
+        .market-drug-card {
+            background: var(--bg-sub);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .market-drug-img-wrap {
+            position: relative;
+            width: 100%;
+            height: 155px;
+            background: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .market-drug-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .market-drug-img-wrap svg { width: 100%; height: 100%; }
+        .market-price-tag {
+            position: absolute;
+            bottom: 8px;
+            left: 8px;
+            background: rgba(15, 23, 42, 0.92);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.55);
+            padding: 3px 9px;
+            border-radius: 9px;
+            font-weight: 900;
+            font-size: 0.78rem;
+            direction: ltr;
+        }
+        .market-cat-tag {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: rgba(6, 182, 212, 0.92);
+            color: #fff;
+            padding: 2px 8px;
+            border-radius: 8px;
+            font-size: 0.7rem;
+            font-weight: 800;
+        }
+        .market-drug-body { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 5px; }
+        .market-drug-body h4 { font-size: 0.93rem; font-weight: 800; }
+        .market-sci-name { color: var(--primary); font-size: 0.77rem; font-weight: 700; direction: ltr; text-align: start; }
+        .market-local-brand { background: rgba(139, 92, 246, 0.14); border: 1px dashed rgba(139, 92, 246, 0.45); padding: 4px 8px; border-radius: 7px; font-size: 0.76rem; }
+
+        /* ================= المراحل الخمس وملازم PDF + الروابط الرسمية ================= */
+        .stage-year-card {
+            background: var(--bg-sub);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 13px;
             margin-bottom: 12px;
         }
-        .gmail-logo-pill {
-            display: inline-flex;
+        .stage-year-header {
+            display: flex;
+            justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
             gap: 8px;
-            background: #ffffff;
-            color: #1f2937;
-            padding: 6px 16px;
-            border-radius: 50px;
-            font-weight: 900;
-            font-size: 0.82rem;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.35);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 8px;
             margin-bottom: 10px;
         }
+        .year-badge {
+            background: linear-gradient(135deg, #0284c7, #7c3aed);
+            color: #fff;
+            padding: 3px 10px;
+            border-radius: 18px;
+            font-size: 0.73rem;
+            font-weight: 800;
+            display: inline-block;
+        }
+        .subjects-pdf-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+            gap: 9px;
+        }
+        .subject-pdf-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 11px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .subject-pdf-box h6 { font-size: 0.87rem; color: var(--primary); font-weight: 800; }
+        .subject-pdf-box p { font-size: 0.78rem; color: var(--text-muted); }
+        .subject-ref-book { font-size: 0.73rem; color: var(--warning); font-weight: 700; }
+        .dual-action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 4px; }
+        .mini-pdf-btn {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #fff;
+            border: none;
+            padding: 6px 8px;
+            border-radius: 8px;
+            font-size: 0.73rem;
+            font-weight: 800;
+            cursor: pointer;
+            text-align: center;
+        }
+        .official-link-btn {
+            background: rgba(6, 182, 212, 0.16);
+            color: var(--primary);
+            border: 1px solid rgba(6, 182, 212, 0.45);
+            padding: 6px 8px;
+            border-radius: 8px;
+            font-size: 0.73rem;
+            font-weight: 800;
+            text-decoration: none;
+            text-align: center;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ================= الـ 24 Class ================= */
+        .accordion-item { background: var(--bg-sub); border: 1px solid var(--border); border-radius: 13px; margin-bottom: 9px; overflow: hidden; }
+        .accordion-header { width: 100%; background: transparent; border: none; color: var(--text-main); padding: 12px 14px; text-align: start; font-size: 0.92rem; font-weight: 800; display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 8px; }
+        .class-pill { background: rgba(139, 92, 246, 0.2); color: #c4b5fd; border: 1px solid rgba(139, 92, 246, 0.4); padding: 2px 8px; border-radius: 12px; font-size: 0.72rem; margin-inline-end: 6px; }
+        .en-sub { font-size: 0.75rem; color: var(--primary); display: block; font-weight: 600; direction: ltr; text-align: start; }
+        .accordion-body { display: none; padding: 0 13px 13px; border-top: 1px solid var(--border); }
+        .accordion-item.open .accordion-body { display: block; }
+
+        .sub-accordion { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; margin-top: 8px; overflow: hidden; }
+        .sub-accordion-header { width: 100%; background: rgba(6, 182, 212, 0.08); border: none; color: var(--primary); padding: 9px 11px; text-align: start; font-size: 0.84rem; font-weight: 800; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+        .sub-accordion-body { display: none; padding: 10px 11px; border-top: 1px solid var(--border); }
+        .sub-accordion.open .sub-accordion-body { display: block; }
+        .drugs-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+        .drug-tag { background: rgba(16, 185, 129, 0.14); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.35); padding: 2px 8px; border-radius: 7px; font-size: 0.75rem; font-weight: 700; direction: ltr; }
+
+        /* ================= المواعيد والكتب والامتحانات ================= */
+        .time-slots-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 11px; }
+        .time-slot-card { background: var(--bg-sub); border: 1px solid var(--border); border-radius: 13px; padding: 12px; }
+        .time-slot-card h4 { font-size: 0.9rem; margin-bottom: 7px; border-bottom: 1px solid var(--border); padding-bottom: 5px; color: var(--primary); }
+        .time-slot-card ul { padding-inline-start: 16px; font-size: 0.81rem; }
+        .time-slot-card li { margin-bottom: 5px; }
+
+        .sub-family { background: var(--bg-sub); border-inline-start: 4px solid var(--secondary); padding: 11px; border-radius: 10px; margin-bottom: 9px; }
+        .trade-names-pill { background: rgba(6, 182, 212, 0.12); border: 1px dashed rgba(6, 182, 212, 0.4); padding: 4px 8px; border-radius: 7px; font-size: 0.76rem; color: var(--primary); margin: 4px 0; }
+
+        .learn-cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 10px; }
+        .learn-mini-card { background: var(--bg-sub); border: 1px solid var(--border); border-radius: 11px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; }
+        .otc-examples-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; max-height: 440px; overflow-y: auto; }
+        .otc-example-card { background: var(--bg-sub); border: 1px solid var(--border); border-radius: 9px; padding: 9px; font-size: 0.79rem; }
+        .exam-question-card { background: var(--bg-sub); border: 1px solid var(--border); border-radius: 11px; padding: 12px; margin-bottom: 9px; }
+        .exam-option-label { display: flex; align-items: center; gap: 7px; background: var(--bg-card); border: 1px solid var(--border); padding: 7px 10px; border-radius: 8px; margin-top: 5px; cursor: pointer; font-size: 0.82rem; }
+
+        /* ================= النوافذ المنبثقة وسجل الإجراءات والاسترجاع ================= */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.88);
+            backdrop-filter: blur(8px);
+            z-index: 2500;
+            padding: 12px;
+            overflow-y: auto;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-overlay.open { display: flex; }
+
+        .modal-box {
+            background: #131c31;
+            color: #f1f5f9;
+            border: 1px solid rgba(6, 182, 212, 0.45);
+            border-radius: 18px;
+            max-width: 780px;
+            width: 100%;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .gate-box {
+            background: linear-gradient(145deg, #131c31, #0f172a);
+            color: #f1f5f9;
+            border: 1.5px solid rgba(6, 182, 212, 0.5);
+            border-radius: 20px;
+            max-width: 540px;
+            width: 100%;
+            padding: 20px;
+            max-height: 92vh;
+            overflow-y: auto;
+        }
+
         .gmail-input-group {
             display: flex;
             align-items: center;
             background: #0f172a;
-            border: 1.5px solid rgba(56, 189, 248, 0.55);
+            border: 1.5px solid rgba(6, 182, 212, 0.55);
             border-radius: 11px;
             overflow: hidden;
             direction: ltr;
@@ -303,691 +727,583 @@
             flex: 1;
             background: transparent;
             border: none;
-            color: #ffffff;
+            color: #fff;
             padding: 11px 12px;
             font-size: 0.95rem;
             font-weight: 700;
             outline: none;
         }
-        .gmail-domain-tag {
-            background: rgba(56, 189, 248, 0.16);
+        .gmail-domain-suffix {
+            background: rgba(6, 182, 212, 0.18);
             color: #38bdf8;
             padding: 11px 12px;
             font-weight: 900;
-            font-size: 0.88rem;
-            border-left: 1px solid rgba(56, 189, 248, 0.35);
+            font-size: 0.9rem;
+            border-left: 1px solid rgba(6, 182, 212, 0.35);
             user-select: none;
         }
 
-        .gmail-silent-notice {
-            background: rgba(16, 185, 129, 0.15);
-            border: 1px solid rgba(16, 185, 129, 0.45);
-            border-radius: 12px;
-            padding: 12px;
-            margin: 12px 0;
+        .modal-top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+            padding-bottom: 8px;
+        }
+        .modal-back-btn { background: rgba(6, 182, 212, 0.16); color: #22d3ee; border: 1px solid rgba(6, 182, 212, 0.4); padding: 5px 12px; border-radius: 9px; font-weight: 800; font-size: 0.79rem; cursor: pointer; }
+        .modal-close-x { background: rgba(244, 63, 94, 0.2); color: #fda4af; border: none; width: 30px; height: 30px; border-radius: 50%; font-weight: 900; cursor: pointer; }
+
+        .audit-msg-card {
+            background: #0f172a;
+            border-inline-start: 4px solid #06b6d4;
+            border-radius: 11px;
+            padding: 11px 13px;
+            margin-bottom: 9px;
             font-size: 0.82rem;
-            color: #a7f3d0;
-            display: none;
-            text-align: right;
-            line-height: 1.65;
+        }
+        .audit-msg-card.type-add { border-inline-start-color: #10b981; }
+        .audit-msg-card.type-edit { border-inline-start-color: #f59e0b; }
+        .audit-msg-card.type-delete { border-inline-start-color: #f43f5e; }
+        .audit-msg-card.type-security { border-inline-start-color: #ef4444; background: rgba(127, 29, 29, 0.28); }
+        .restore-mini-btn {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #fff;
+            border: none;
+            padding: 4px 10px;
+            border-radius: 7px;
+            font-size: 0.73rem;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 6px;
         }
 
-        .gmail-alert-error {
-            background: rgba(244, 63, 94, 0.18);
-            border: 1px solid rgba(244, 63, 94, 0.5);
-            color: #fecdd3;
-            padding: 9px 11px;
-            border-radius: 10px;
-            font-size: 0.8rem;
-            margin-top: 8px;
-            display: none;
-            text-align: right;
-        }
+        .qicard-box { background: linear-gradient(135deg, #0f172a, #1e1b4b); border: 1.5px solid #f59e0b; border-radius: 14px; padding: 13px; margin: 10px 0; text-align: center; }
+        .qicard-number { font-size: 1.25rem; font-weight: 900; color: #38bdf8; letter-spacing: 1px; direction: ltr; margin: 4px 0; }
+        .copy-btn { background: rgba(6, 182, 212, 0.2); color: #22d3ee; border: 1px solid #06b6d4; padding: 4px 11px; border-radius: 8px; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
 
-        .audit-msg-card { background: rgba(15, 23, 42, 0.94); border: 1px solid rgba(16, 185, 129, 0.38); border-right: 4px solid #10b981; border-radius: 11px; padding: 10px 12px; margin-bottom: 8px; text-align: right; font-size: 0.81rem; }
-        .audit-msg-card.type-delete { border-right-color: #f43f5e; border-color: rgba(244, 63, 94, 0.38); }
-        .audit-msg-card.type-edit { border-right-color: #f59e0b; border-color: rgba(245, 158, 11, 0.38); }
-        .audit-msg-card.type-security { border-right-color: #ef4444; background: rgba(127, 29, 29, 0.35); border-color: #ef4444; }
-
-        .owner-subtabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 11px; }
-        .owner-subbtn { background: #0f172a; border: 1px solid rgba(148, 163, 184, 0.3); color: #cbd5e1; padding: 7px 4px; border-radius: 9px; font-size: 0.74rem; font-weight: 800; cursor: pointer; }
-        .owner-subbtn.active { background: linear-gradient(135deg, #f59e0b, #d97706); color: #0f172a; border-color: transparent; }
-        .owner-panel { display: none; text-align: right; }
+        .owner-subtabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+        .owner-subbtn { flex: 1 1 100px; background: #0f172a; border: 1px solid rgba(148, 163, 184, 0.25); color: #94a3b8; padding: 7px; border-radius: 9px; font-weight: 700; font-size: 0.77rem; cursor: pointer; }
+        .owner-subbtn.active { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; border-color: transparent; }
+        .owner-panel { display: none; }
         .owner-panel.active { display: block; }
 
-        .pay-step-card { background: rgba(15, 23, 42, 0.94); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 14px; padding: 12px; margin-bottom: 10px; text-align: right; }
-        .qicard-chip-box { background: #0b1120; border: 1.5px dashed #fbbf24; border-radius: 11px; padding: 10px; display: flex; justify-content: space-between; align-items: center; }
-        .qicard-chip-box code { color: #fbbf24; font-size: 1.15rem; font-weight: 900; }
-        .copy-mini-btn { background: rgba(251, 191, 36, 0.24); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.55); padding: 5px 11px; border-radius: 8px; font-size: 0.76rem; font-weight: 800; cursor: pointer; }
+        .pdf-sheet { background: #ffffff; color: #0f172a; padding: 20px; overflow-y: auto; flex: 1; }
+        .pdf-box-highlight { background: #f0f9ff; border-right: 4px solid #0284c7; padding: 9px 12px; border-radius: 8px; margin-bottom: 9px; }
 
-        /* الهيدر وشريط البحث */
-        header { background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 27, 75, 0.94)); border-bottom: 1px solid var(--border); padding: 18px 14px 30px; text-align: center; }
-        .ai-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(6, 182, 212, 0.16); border: 1px solid rgba(6, 182, 212, 0.45); color: #22d3ee; padding: 4px 13px; border-radius: 50px; font-size: 0.74rem; font-weight: 700; margin-bottom: 8px; }
-        header h1 { font-size: 1.45rem; font-weight: 900; background: linear-gradient(to left, #22d3ee, #a78bfa, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 4px; }
-        header p { font-size: 0.83rem; color: var(--text-muted); }
-
-        .ai-search-wrapper { max-width: 960px; margin: -18px auto 16px; padding: 0 14px; position: relative; z-index: 20; }
-        .ai-search-box { display: flex; align-items: center; background: #1e293b; border: 1.5px solid rgba(6, 182, 212, 0.55); border-radius: var(--card-radius); padding: 6px 13px; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45); }
-        .ai-search-box input { flex: 1; background: transparent; border: none; color: inherit; font-size: 0.9rem; padding: 8px; outline: none; }
-        .clear-search { background: rgba(255,255,255,0.14); border: none; color: inherit; width: 26px; height: 26px; border-radius: 50%; cursor: pointer; display: none; font-weight: bold; }
-
-        .ai-instant-results { max-width: 960px; margin: 0 auto 16px; padding: 0 14px; display: none; }
-        .ai-instant-card { background: linear-gradient(145deg, #162238, #1e1b4b); border: 1px solid rgba(139, 92, 246, 0.5); border-radius: var(--card-radius); padding: 14px; }
-        .instant-hit { background: rgba(15, 23, 42, 0.8); border-right: 3px solid #22d3ee; padding: 8px 11px; border-radius: 9px; margin-bottom: 7px; font-size: 0.84rem; }
-        .instant-hit strong { color: #38bdf8; display: block; }
-
-        .tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; max-width: 960px; margin: 0 auto 16px; padding: 0 14px; }
-        @media (max-width: 600px) { .tabs { grid-template-columns: repeat(3, 1fr); } }
-        .tab-btn { padding: 10px 4px; border: 1px solid var(--border); border-radius: calc(var(--card-radius) - 3px); background: var(--bg-card); color: var(--text-muted); font-weight: 800; font-size: 0.76rem; cursor: pointer; transition: all 0.25s ease; text-align: center; }
-        .tab-btn.active { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; border-color: transparent; box-shadow: 0 4px 15px var(--primary-glow); }
-
-        .container { max-width: 960px; margin: 0 auto; padding: 0 14px; }
-        .section-content { display: none; animation: fadeUp 0.25s ease; }
-        .section-content.active { display: block; }
-        @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-
-        .card { background: var(--bg-card); border-radius: var(--card-radius); padding: 15px; margin-bottom: 14px; border: 1px solid var(--border); box-shadow: 0 4px 20px rgba(0,0,0,0.22); }
-        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 11px; border-bottom: 1px solid var(--border); padding-bottom: 7px; gap: 8px; flex-wrap: wrap; }
-        .card-title { font-size: 1.02rem; font-weight: 800; color: var(--primary); }
-        .badge { background: rgba(139, 92, 246, 0.22); color: #c4b5fd; border: 1px solid rgba(139, 92, 246, 0.38); padding: 3px 10px; border-radius: 20px; font-size: 0.73rem; font-weight: 700; }
-
-        /* بطاقات سوق الأدوية وصورها */
-        .market-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 13px; margin-top: 10px; }
-        .market-drug-card { background: linear-gradient(160deg, #0f172a, #182238); border: 1px solid rgba(56, 189, 248, 0.32); border-radius: var(--card-radius); overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
-        .market-drug-img-wrap { position: relative; width: 100%; height: 165px; background: #f1f5f9; overflow: hidden; }
-        .market-drug-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .market-drug-img-wrap svg { width: 100%; height: 100%; display: block; }
-        .market-cat-tag { position: absolute; top: 8px; right: 8px; background: rgba(15, 23, 42, 0.92); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.55); padding: 2px 8px; border-radius: 11px; font-size: 0.7rem; font-weight: 800; }
-        .market-price-tag { position: absolute; bottom: 8px; left: 8px; background: linear-gradient(135deg, #10b981, #059669); color: #fff; padding: 3px 9px; border-radius: 11px; font-size: 0.76rem; font-weight: 900; }
-        .market-drug-body { padding: 11px 12px; font-size: 0.82rem; }
-        .market-drug-body h4 { font-size: 0.93rem; font-weight: 900; margin-bottom: 2px; }
-        .market-sci-name { color: var(--primary); font-size: 0.76rem; font-weight: 700; margin-bottom: 5px; display: block; }
-        .market-local-brand { background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.38); color: #fde68a; padding: 4px 8px; border-radius: 8px; font-size: 0.76rem; margin-bottom: 5px; }
-
-        /* بطاقات الدراسة والمراحل */
-        .stage-year-card { background: linear-gradient(160deg, #0f172a, #172038); border: 1px solid rgba(56, 189, 248, 0.35); border-right: 4px solid var(--primary); border-radius: var(--card-radius); padding: 14px; margin-bottom: 13px; }
-        .stage-year-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 9px; border-bottom: 1px solid rgba(148, 163, 184, 0.22); padding-bottom: 7px; }
-        .year-badge { display: inline-block; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; padding: 3px 11px; border-radius: 20px; font-size: 0.75rem; font-weight: 900; }
-        .subjects-pdf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin-top: 9px; }
-        .subject-pdf-box { background: rgba(30, 41, 59, 0.78); border: 1px solid rgba(139, 92, 246, 0.38); border-radius: 12px; padding: 11px; display: flex; flex-direction: column; justify-content: space-between; gap: 7px; }
-        .subject-pdf-box h6 { color: var(--primary); font-size: 0.88rem; font-weight: 800; }
-        .subject-pdf-box p { font-size: 0.78rem; line-height: 1.5; }
-        .subject-ref-book { color: #fbbf24; font-size: 0.74rem; font-weight: 700; }
-
-        .dual-action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 4px; }
-        .mini-pdf-btn { background: rgba(244, 63, 94, 0.2); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.45); padding: 6px 8px; border-radius: 8px; font-size: 0.74rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px; text-decoration: none; }
-        .official-link-btn { background: rgba(6, 182, 212, 0.2); color: #22d3ee; border: 1px solid rgba(6, 182, 212, 0.45); padding: 6px 8px; border-radius: 8px; font-size: 0.74rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px; text-decoration: none; }
-
-        .learn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 11px; margin-top: 10px; }
-        .learn-mini-card { background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(56, 189, 248, 0.3); border-right: 3.5px solid var(--primary); border-radius: 13px; padding: 12px; font-size: 0.83rem; display: flex; flex-direction: column; justify-content: space-between; }
-
-        /* الـ 24 Class */
-        .accordion-item { background: var(--bg-card); border-radius: var(--card-radius); margin-bottom: 10px; border: 1px solid var(--border); overflow: hidden; }
-        .accordion-header { width: 100%; background: transparent; border: none; padding: 13px 15px; text-align: right; font-size: 0.94rem; font-weight: 800; color: var(--text-main); display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 8px; }
-        .class-pill { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; padding: 2px 9px; border-radius: 8px; font-size: 0.74rem; font-weight: 900; margin-left: 6px; display: inline-block; }
-        .en-sub { display: block; font-size: 0.76rem; color: var(--primary); font-weight: 600; }
-        .accordion-body { display: none; padding: 8px 13px 14px; border-top: 1px solid var(--border); }
-        .accordion-item.open > .accordion-body { display: block; }
-
-        .sub-accordion { background: #182236; border: 1px solid rgba(139, 92, 246, 0.32); border-right: 3.5px solid #8b5cf6; border-radius: 11px; margin-top: 8px; overflow: hidden; }
-        .sub-accordion-header { width: 100%; background: transparent; border: none; padding: 10px 13px; text-align: right; color: inherit; font-weight: 800; font-size: 0.85rem; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
-        .sub-accordion-body { display: none; padding: 9px 13px 13px; border-top: 1px solid rgba(148, 163, 184, 0.16); }
-        .sub-accordion.open > .sub-accordion-body { display: block; }
-
-        .sub-family { background: #1e293b; border-right: 3px solid #8b5cf6; padding: 10px 13px; margin-top: 9px; border-radius: 10px; }
-        .trade-names-pill { background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.38); color: #fde68a; padding: 4px 9px; border-radius: 8px; font-size: 0.78rem; margin: 4px 0; display: inline-block; }
-        .drugs-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
-        .drug-tag { background: rgba(15, 23, 42, 0.94); color: #67e8f9; padding: 3px 9px; border-radius: 7px; font-size: 0.77rem; border: 1px solid rgba(6, 182, 212, 0.32); font-weight: 600; }
-
-        /* الحاسبات والنماذج */
-        .calc-subtabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 7px; margin-bottom: 12px; }
-        .calc-subbtn { background: var(--bg-card); border: 1px solid var(--border); padding: 7px 13px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; white-space: nowrap; cursor: pointer; color: var(--text-muted); }
-        .calc-subbtn.active { background: var(--accent); color: #064e3b; border-color: var(--accent); font-weight: 800; }
-
-        .calc-panel, .learn-sub-panel { display: none; }
-        .calc-panel.active, .learn-sub-panel.active { display: block; }
-
-        .form-group { margin-bottom: 10px; }
-        .form-group label { display: block; font-size: 0.81rem; font-weight: 700; margin-bottom: 4px; }
-        .form-control { width: 100%; padding: 9px 10px; border-radius: 10px; border: 1px solid rgba(148, 163, 184, 0.32); font-size: 0.87rem; background: #0f172a; color: white; outline: none; }
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-        .calc-btn { width: 100%; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; border: none; padding: 11px; border-radius: 11px; font-weight: 800; font-size: 0.9rem; cursor: pointer; margin-top: 5px; }
-        .calc-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-        .result-box { margin-top: 12px; background: rgba(16, 185, 129, 0.16); border: 1.5px solid #10b981; padding: 12px; border-radius: 11px; display: none; }
-        .formula-box { background: rgba(59, 130, 246, 0.14); border-right: 3px solid var(--primary); padding: 9px 12px; border-radius: 8px; margin: 8px 0; font-size: 0.82rem; }
-
-        .sched-local-search { background: rgba(15, 23, 42, 0.9); border: 1.5px solid rgba(56, 189, 248, 0.45); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
-        .sched-local-search-row { display: flex; align-items: center; gap: 7px; }
-        .sched-local-search-row input { flex: 1; background: #0b1120; border: 1px solid rgba(148, 163, 184, 0.35); color: inherit; padding: 8px 11px; border-radius: 9px; font-size: 0.87rem; outline: none; }
-        .sched-filter-chips { display: flex; gap: 5px; overflow-x: auto; padding-top: 8px; }
-        .chip-btn { background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(148, 163, 184, 0.3); color: #cbd5e1; padding: 4px 10px; border-radius: 18px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; cursor: pointer; }
-        .chip-btn.active { background: var(--primary); color: #0f172a; font-weight: 900; }
-
-        .time-slot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 11px; margin-top: 12px; }
-        .time-slot-card { background: rgba(15, 23, 42, 0.85); border-radius: 13px; padding: 13px; border: 1px solid var(--border); }
-        .time-slot-card h4 { font-size: 0.93rem; margin-bottom: 7px; color: #38bdf8; }
-        .time-slot-card ul { padding-right: 17px; font-size: 0.83rem; }
-        .time-slot-card li { margin-bottom: 5px; }
-
-        .otc-example-card { background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(56, 189, 248, 0.28); border-right: 3.5px solid #10b981; border-radius: 11px; padding: 10px 12px; margin-bottom: 8px; font-size: 0.82rem; }
-        .exam-question-card { background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(56, 189, 248, 0.32); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
-        .exam-option-label { display: flex; align-items: center; gap: 8px; background: rgba(30, 41, 59, 0.78); border: 1px solid rgba(148, 163, 184, 0.22); padding: 7px 10px; border-radius: 8px; margin-bottom: 5px; cursor: pointer; font-size: 0.83rem; }
-
-        /* عارض PDF */
-        .pdf-modal { display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.96); z-index: 9999; flex-direction: column; padding: 10px; }
-        .pdf-modal.open { display: flex; }
-        .pdf-modal-toolbar { background: #1e293b; color: white; padding: 11px 14px; border-radius: 11px 11px 0 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 7px; }
-        .pdf-viewer-sheet { background: #334155; flex: 1; overflow-y: auto; padding: 14px 8px; border-radius: 0 0 11px 11px; }
-        .pdf-a4-page { background: #ffffff !important; color: #0f172a !important; max-width: 780px; margin: 0 auto; padding: 24px 20px; border-radius: 6px; line-height: 1.8; }
-        .pdf-a4-page * { color: #0f172a !important; background: transparent !important; border-color: #cbd5e1 !important; }
-        .pdf-a4-page .pdf-box-highlight { background: #f1f5f9 !important; border-right: 4px solid #0284c7 !important; padding: 10px 13px !important; margin: 9px 0 !important; border-radius: 6px !important; }
-
-        footer { text-align: center; margin-top: 32px; padding: 14px; color: var(--text-muted); font-size: 0.83rem; border-top: 1px solid var(--border); }
-        footer strong { color: var(--primary); }
+        footer { text-align: center; margin-top: 26px; padding: 15px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.78rem; }
     </style>
 </head>
-<body oncontextmenu="return false;" oncopy="return false;" oncut="return false;" ondragstart="return false;">
+<body>
 
-<div id="globalBroadcastBar" class="global-broadcast-bar"></div>
+    <!-- الشريط العلوي المتجاوب -->
+    <div class="top-app-bar">
+        <button class="menu-hamburger-btn" onclick="openSettingsDrawer()" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+        <div id="liveRegionalClock" class="live-clock-chip">☀️ 12:00:00 PM</div>
+        <div id="subscriptionBadge" class="status-chip status-trial" onclick="handleBadgeClick()">⏳ ...</div>
+    </div>
 
-<!-- الشريط العلوي -->
-<div class="account-top-bar">
-    <button class="hamburger-btn" onclick="openSettingsDrawer()" aria-label="Settings">
-        <span></span><span></span><span></span>
-    </button>
-    <div class="live-clock-pill" id="liveRegionalClock">🕒 --:--:--</div>
-    <span id="subscriptionBadge" class="status-chip status-trial" onclick="handleBadgeClick()">...</span>
-</div>
-
-<!-- شريط القيادة الرئيسي الخاص بحساب المالك فقط -->
-<div id="rootOwnerMainBanner" class="root-owner-banner">
-    <div class="root-owner-card">
-        <div>
-            <strong style="color:#fbbf24; font-size:0.88rem; display:block;" id="lblRootBannerTitle">👑 الواجهة الإدارية الرئيسية للمالك</strong>
-            <span style="font-size:0.76rem; color:#34d399;" id="bannerPaidCount">💳 المشتركون الفعليون: 0</span>
+    <!-- شريط قيادة المالك الرئيسي (مخفي تماماً عن المستخدمين الاعتياديين) -->
+    <div id="rootOwnerMainBanner" class="root-owner-banner">
+        <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+            <span style="background:#f59e0b; color:#0f172a; padding:2px 9px; border-radius:14px; font-weight:900; font-size:0.75rem;">👑 المالك الرئيسي</span>
+            <span id="bannerPaidCount" style="font-size:0.78rem; font-weight:800;">💳 المشتركون: 0</span>
         </div>
         <div style="display:flex; gap:6px;">
-            <button class="admin-add-btn" style="background:linear-gradient(135deg,#10b981,#059669);" onclick="openAuditLogModal()">📜 <span id="lblAuditShort">سجل الإجراءات والاسترجاع</span> (<span id="bannerAuditCount">0</span>)</button>
-            <button class="admin-add-btn" style="background:linear-gradient(135deg,#f59e0b,#d97706); color:#0f172a;" onclick="openRootAdminDirectly()" id="lblManageUsersShort">📊 المشتركين والأدمن</button>
-        </div>
-    </div>
-</div>
-
-<!-- قائمة الإعدادات الجانبية -->
-<div id="settingsBackdrop" class="settings-backdrop" onclick="closeSettingsDrawer()"></div>
-<aside id="settingsDrawer" class="settings-drawer">
-    <div class="drawer-header">
-        <h3 id="drawerSettingsTitle">⚙️ الإعدادات والتخصيص الشامل</h3>
-        <button class="drawer-close-btn" onclick="closeSettingsDrawer()" id="drawerBackText">🔙 رجوع</button>
-    </div>
-
-    <div class="drawer-profile-card">
-        <span style="color:#94a3b8; font-size:0.74rem;" id="lblRegisteredEmail">📧 حساب Gmail المسجل:</span>
-        <div id="displayUserEmail" style="font-weight:800; word-break:break-all; margin:2px 0 6px;">غير مسجل</div>
-        <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(148,163,184,0.18); padding-top:6px;">
-            <span style="color:#94a3b8; font-size:0.72rem;" id="lblDeviceId">📱 معرّف الجهاز المحمي:</span>
-            <code id="drawerDeviceId" style="color:#22d3ee; font-weight:900;">PH-000000</code>
-        </div>
-        <div id="drawerLiveTimer" class="live-timer-box">⏳ ...</div>
-    </div>
-
-    <!-- سجل الإجراءات والاسترجاع (مخفي تماماً عن الحسابات الاعتيادية) -->
-    <button id="drawerAuditLogBtn" class="drawer-menu-item highlight-audit" onclick="openAuditLogFromSettings()">
-        <span id="lblAuditMenuBtn">📜 سجل الإجراءات والاسترجاع (أدمن فقط)</span>
-        <span id="drawerAuditBadge" style="background:#059669; color:#fff; padding:1px 7px; border-radius:10px; font-size:0.72rem;">0</span>
-    </button>
-
-    <div class="drawer-select-box">
-        <label id="lblThemeMode">🌓 وضع الإضاءة والراينبو:</label>
-        <div class="mode-4-grid">
-            <button class="mode-pill-btn" id="btnModeDay" onclick="setLightingMode('day')">☀️ نهاري</button>
-            <button class="mode-pill-btn" id="btnModeNight" onclick="setLightingMode('night')">🌙 ليلي</button>
-            <button class="mode-pill-btn active" id="btnModeAuto" onclick="setLightingMode('auto')">🕒 حسب التوقيت</button>
-            <button class="mode-pill-btn" id="btnModeRainbow" onclick="setLightingMode('rainbow')">🌈 راينبو</button>
+            <button style="background:#0284c7; color:#fff; border:none; padding:5px 10px; border-radius:8px; font-weight:800; font-size:0.75rem; cursor:pointer;" onclick="openAuditLogModal()">📜 السجل والاسترجاع (<span id="bannerAuditCount">0</span>)</button>
+            <button style="background:#f59e0b; color:#0f172a; border:none; padding:5px 10px; border-radius:8px; font-weight:900; font-size:0.75rem; cursor:pointer;" onclick="openRootAdminDirectly()">🛡️ الواجهة الإدارية</button>
         </div>
     </div>
 
-    <div class="drawer-select-box">
-        <label for="appThemeDesignSelect" id="lblThemeDesign">🎨 تصميم وشكل الصفحة (+105 تصميم):</label>
-        <select id="appThemeDesignSelect" class="form-control" onchange="applyPageDesign(this.value)"></select>
-    </div>
+    <div id="globalBroadcastBar" class="global-broadcast-bar"></div>
 
-    <div class="drawer-select-box">
-        <label for="appFontSelect" id="lblFontSelect">✍️ نوع الخط (+105 خط لكل اللغات):</label>
-        <select id="appFontSelect" class="form-control" onchange="applyAppFont(this.value)"></select>
-    </div>
-
-    <div class="drawer-select-box">
-        <label for="appLanguageSelect" id="lblSelectLang">🌐 لغة البرنامج (تترجم كل الأقسام):</label>
-        <select id="appLanguageSelect" class="form-control" onchange="changeAppLanguage(this.value)">
-            <option value="ar">🇮🇶 العربية (Arabic)</option>
-            <option value="ckb">☀️ کوردی سۆرانی (Kurdish Sorani)</option>
-            <option value="kmr">🏔️ کوردی بادینی (Kurdish Badini)</option>
-            <option value="tr">🇹🇷 التركمانية / Türkçe (Turkmen)</option>
-            <option value="en">🇺🇸 English (الإنجليزية)</option>
-        </select>
-    </div>
-
-    <div class="drawer-select-box">
-        <label for="appCountrySelect" id="lblSelectCountry">🌍 الدولة والعملة وأسعار السوق:</label>
-        <select id="appCountrySelect" class="form-control" onchange="changeAppCountry(this.value)">
-            <option value="IQ">🇮🇶 العراق (دينار عراقي IQD)</option>
-            <option value="EG">🇪🇬 مصر (جنيه مصري EGP)</option>
-            <option value="SA">🇸🇦 السعودية (ريال سعودي SAR)</option>
-            <option value="AE">🇦🇪 الإمارات (درهم إماراتي AED)</option>
-            <option value="JO">🇯🇴 الأردن (دينار أردني JOD)</option>
-            <option value="KW">🇰🇼 الكويت (دينار كويتي KWD)</option>
-            <option value="QA">🇶🇦 قطر (ريال قطري QAR)</option>
-            <option value="TR">🇹🇷 تركيا (ليرة تركية TRY)</option>
-            <option value="US">🇺🇸 أمريكا (دولار أمريكي USD)</option>
-            <option value="GB">🇬🇧 بريطانيا (جنيه إسترليني GBP)</option>
-            <option value="DE">🇩🇪 ألمانيا وأوروبا (يورو EUR)</option>
-        </select>
-    </div>
-
-    <button class="drawer-menu-item" onclick="openChangeEmailFromSettings()">
-        <span id="btnChangeEmailText">✉️ تعديل / تغيير حساب Gmail</span>
-        <span style="color:#38bdf8;">←</span>
-    </button>
-
-    <button id="drawerUpgradeBtn" class="drawer-menu-item highlight-pay" onclick="openPaymentFromSettings()">
-        <span id="btnPaySubText">💳 الاشتراك والدفع التلقائي عبر الكي كارد ($1)</span>
-        <span>←</span>
-    </button>
-
-    <button id="drawerAdminBtn" class="drawer-menu-item highlight-admin" onclick="openOwnerFromSettings()">
-        <span id="btnAdminPanelText">🛡️ الواجهة الإدارية والمشتركين والأدمن</span>
-        <span>←</span>
-    </button>
-</aside>
-
-<!-- 1. بوابة التسجيل الرسمية بحساب @gmail.com فقط + إرسال صامت في الخلفية بدون مغادرة التطبيق -->
-<div id="emailGateModal" class="gate-overlay">
-    <div class="gate-box">
-        <div class="gate-top-nav" id="emailBackNav">
-            <button class="back-pill-btn" onclick="closeEmailModal()">🔙 رجوع</button>
-            <span style="font-size:0.74rem; color:#34d399; font-weight:800;">🛡️ Google Gmail Verified</span>
+    <!-- القائمة الجانبية للإعدادات -->
+    <div id="settingsBackdrop" class="settings-backdrop" onclick="closeSettingsDrawer()"></div>
+    <aside id="settingsDrawer" class="settings-drawer">
+        <div class="drawer-header">
+            <strong id="drawerSettingsTitle" style="color:var(--primary); font-size:0.93rem;">⚙️ الإعدادات والتخصيص</strong>
+            <button class="drawer-back-btn" onclick="closeSettingsDrawer()"><span id="drawerBackText">🔙 رجوع</span></button>
         </div>
 
-        <div class="gmail-official-header">
-            <div class="gmail-logo-pill">
-                <span style="color:#ea4335; font-size:1.05rem;">M</span>
-                <span>Sign in with Gmail Only</span>
+        <div class="drawer-section">
+            <label id="lblRegisteredEmail">📧 حساب Gmail المسجل:</label>
+            <div id="displayUserEmail" style="font-weight:800; font-size:0.83rem; word-break:break-all;">...</div>
+            <div id="drawerLiveTimer" style="color:#f59e0b; font-size:0.78rem; font-weight:800; margin-top:4px; direction:ltr;">⏳ ...</div>
+            <div style="margin-top:5px; font-size:0.73rem; color:var(--text-muted);"><span id="lblDeviceId">📱 معرّف الجهاز:</span> <code id="drawerDeviceId" style="color:var(--primary);"></code></div>
+        </div>
+
+        <!-- زر السجل والاسترجاع يظهر للأدمن فقط ويختفي تماماً عن الحسابات الاعتيادية -->
+        <button id="drawerAuditLogBtn" class="drawer-action-btn audit-btn" style="display:none;" onclick="openAuditLogFromSettings()">
+            <span id="lblAuditMenuBtn">📜 سجل الإجراءات والاسترجاع</span>
+            <span id="drawerAuditBadge" style="background:#fff; color:#0284c7; padding:1px 7px; border-radius:10px; font-size:0.72rem;">0</span>
+        </button>
+
+        <div class="drawer-section">
+            <label id="lblThemeMode">🌓 وضع الإضاءة والراينبو:</label>
+            <div class="mode-grid-4">
+                <button class="mode-pill-btn" id="btnModeDay" onclick="setLightingMode('day')">☀️ نهاري</button>
+                <button class="mode-pill-btn" id="btnModeNight" onclick="setLightingMode('night')">🌙 ليلي</button>
+                <button class="mode-pill-btn active" id="btnModeAuto" onclick="setLightingMode('auto')">🕒 حسب التوقيت</button>
+                <button class="mode-pill-btn" id="btnModeRainbow" onclick="setLightingMode('rainbow')">🌈 راينبو</button>
             </div>
-            <h2 style="font-size:1.25rem; margin-bottom:4px;">تسجيل الدخول الرسمي عبر Gmail</h2>
-            <p style="font-size:0.82rem; color:#cbd5e1;">يُسمح بالتسجيل باستخدام حسابات <strong>Gmail (@gmail.com)</strong> فقط. سيصلك رمز التحقق مباشرة في إشعارات تطبيق Gmail بدون مغادرة هذه الصفحة.</p>
         </div>
 
-        <div id="step1EmailBox" style="text-align:right;">
-            <div class="form-group">
-                <label>📧 اسم مستخدم حسابك في Gmail:</label>
-                <div class="gmail-input-group">
-                    <input type="text" id="gmailUsernameInput" placeholder="username" autocomplete="email" autocapitalize="none" spellcheck="false">
-                    <span class="gmail-domain-tag">@gmail.com</span>
+        <div class="drawer-section">
+            <label id="lblThemeDesign">🎨 تصميم وشكل الصفحة (+105 تصميم):</label>
+            <select id="appThemeDesignSelect" class="drawer-select" onchange="applyPageDesign(this.value)"></select>
+        </div>
+
+        <div class="drawer-section">
+            <label id="lblFontSelect">✍️ نوع الخط (+105 خط لكل اللغات):</label>
+            <select id="appFontSelect" class="drawer-select" onchange="applyAppFont(this.value)"></select>
+        </div>
+
+        <div class="drawer-section">
+            <label id="lblSelectLang">🌐 لغة البرنامج (تترجم كل الأقسام):</label>
+            <select id="appLanguageSelect" class="drawer-select" onchange="changeAppLanguage(this.value)">
+                <option value="ar">🇮🇶 العربية (Arabic)</option>
+                <option value="ckb">☀️ کوردی سۆرانی (Kurdish Sorani)</option>
+                <option value="kmr">🏔️ کوردی بادینی / کرمانجی (Kurmanji)</option>
+                <option value="tr">🇹🇷 التركمانية / التركية (Türkmençe / Türkçe)</option>
+                <option value="en">🇬🇧 الإنجليزية (English)</option>
+            </select>
+        </div>
+
+        <div class="drawer-section">
+            <label id="lblSelectCountry">🌍 الدولة والعملة وأسعار السوق:</label>
+            <select id="appCountrySelect" class="drawer-select" onchange="changeAppCountry(this.value)">
+                <option value="IQ">🇮🇶 العراق — دينار عراقي (IQD)</option>
+                <option value="EG">🇪🇬 مصر — جنيه مصري (EGP)</option>
+                <option value="SA">🇸🇦 السعودية — ريال سعودي (SAR)</option>
+                <option value="AE">🇦🇪 الإمارات — درهم إماراتي (AED)</option>
+                <option value="JO">🇯🇴 الأردن — دينار أردني (JOD)</option>
+                <option value="KW">🇰🇼 الكويت — دينار كويتي (KWD)</option>
+                <option value="QA">🇶🇦 قطر — ريال قطري (QAR)</option>
+                <option value="TR">🇹🇷 تركيا — ليرة تركية (TRY)</option>
+                <option value="US">🇺🇸 أمريكا / عالمي — دولار ($ USD)</option>
+                <option value="GB">🇬🇧 بريطانيا — باوند (£ GBP)</option>
+                <option value="DE">🇪🇺 أوروبا — يورو (€ EUR)</option>
+            </select>
+        </div>
+
+        <button class="drawer-action-btn" onclick="openChangeEmailFromSettings()"><span id="btnChangeEmailText">✉️ تعديل / تغيير حساب Gmail</span><span>🔄</span></button>
+        <button id="drawerUpgradeBtn" class="drawer-action-btn" onclick="openPaymentFromSettings()"><span id="btnPaySubText">💳 الاشتراك والدفع عبر الكي كارد ($1)</span><span>💎</span></button>
+        <button id="drawerAdminBtn" class="drawer-action-btn owner-btn" style="display:none;" onclick="openOwnerFromSettings()"><span id="btnAdminPanelText">🛡️ الواجهة الإدارية والمشتركين والأدمن</span><span>👑</span></button>
+    </aside>
+
+    <!-- الهيدر -->
+    <header>
+        <div class="badge" id="hdrBadge">✨ AI PHARMACY ASSISTANT • نظام الحساب الميداني بالسي سي (1 مل = 1 سي سي)</div>
+        <h1 id="hdrMainTitle">أكاديمية الصيدلة والجرعات الذكية</h1>
+        <p id="hdrSubTitle">حساب الجرعات • سوق الأدوية بالصور والأسعار • الـ 24 Class • الدراسة وملازم PDF • مواعيد الأدوية</p>
+
+        <div class="search-container">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="aiSearchInput" class="search-input" placeholder="ابحث فوراً (نشلة، وجع جسم، بنادول، أوگمنتين، BNF، غدة، ضغط، سكر)...">
+            <button id="clearSearchBtn" class="clear-search-btn" onclick="clearAiSearch()">✕</button>
+        </div>
+        <div id="aiInstantResults" class="ai-instant-results"><div id="aiHitsList"></div></div>
+    </header>
+
+    <div class="container">
+        <!-- شريط التبويبات الخمسة الرئيسية -->
+        <div class="nav-tabs" id="mainAppTabsBar">
+            <button class="tab-btn active" id="tabBtnDosage" onclick="switchTab('sec3', this)">🧮 الجرعات</button>
+            <button class="tab-btn" id="tabBtnMarket" onclick="switchTab('secMarket', this)">🏪 سوق الأدوية</button>
+            <button class="tab-btn" id="tabBtnClasses" onclick="switchTab('sec2', this)">🧬 24 Class</button>
+            <button class="tab-btn" id="tabBtnStudy" onclick="switchTab('sec1', this)">🎓 الدراسة</button>
+            <button class="tab-btn" id="tabBtnSchedule" onclick="switchTab('sec4', this)">🕒 المواعيد</button>
+        </div>
+
+        <!-- ================= القسم 1: حساب الجرعات والمحاليل ================= -->
+        <div id="sec3" class="section-content active">
+            <div class="section-options-wrap" id="optBar_sec3">
+                <button class="section-gear-trigger" onclick="toggleSectionMenu('menu_sec3')">☰ خيارات القسم ⚙️</button>
+                <div class="section-options-dropdown" id="menu_sec3">
+                    <button class="sec-opt-btn" onclick="closeAllSectionMenus(); openAddSyrupModal()"><span>➕ إضافة شراب جديد للقاعدة</span><span>🥄</span></button>
+                    <button class="sec-opt-btn" onclick="closeAllSectionMenus(); openAddIvModal()"><span>➕ إضافة محلول وريدي جديد</span><span>💧</span></button>
+                    <button class="sec-opt-btn" onclick="closeAllSectionMenus(); openAddCustomSectionModal()"><span>➕ إضافة قسم رئيسي جديد</span><span>📑</span></button>
+                    <button class="sec-opt-btn danger-opt" onclick="closeAllSectionMenus(); openManageSyrupsModal()"><span>🗑️ حذف شراب من القائمة</span><span>⚠️</span></button>
+                    <button class="sec-opt-btn restore-opt" onclick="closeAllSectionMenus(); openAuditLogModal()"><span>↩️ استرجاع عنصر محذوف</span><span>📜</span></button>
                 </div>
             </div>
-            <div id="gmailErrorBox" class="gmail-alert-error"></div>
-            <button class="calc-btn" id="btnSendSilentGmailOtp" onclick="sendSilentGmailOtp()">📨 إرسال رمز التحقق إلى تطبيق Gmail</button>
-        </div>
 
-        <div id="gmailSilentSentBox" class="gmail-silent-notice">
-            <strong>✅ تم إرسال رمز التحقق بنجاح إلى حسابك:</strong>
-            <div id="otpTargetGmailDisplay" style="color:#fbbf24; font-weight:900; font-size:0.92rem; margin:3px 0;" dir="ltr"></div>
-            <span>📲 اسحب شريط إشعارات هاتفك أو تفقد تطبيق <strong>Gmail</strong> (البريد الوارد أو الرسائل غير المرغوب فيها Spam) وأدخل الرمز المكون من 6 أرقام أدناه:</span>
-        </div>
-
-        <div id="step2OtpBox" style="display:none; margin-top:10px;">
-            <div class="form-group">
-                <label>🔢 رمز التحقق المكون من 6 أرقام:</label>
-                <input type="tel" id="verifyOtpInput" class="form-control" placeholder="• • • • • •" dir="ltr" maxlength="6" style="text-align:center; font-size:1.3rem; font-weight:900; letter-spacing:6px;">
+            <div class="calc-switcher">
+                <button class="calc-subbtn active" id="subBtnSyrup" onclick="switchCalc('panelSyrup', this)">🥄 1. حساب جرعات الشرابات</button>
+                <button class="calc-subbtn" id="subBtnIv" onclick="switchCalc('panelIv', this)">💧 2. المحاليل الوريدية</button>
             </div>
-            <button class="calc-btn" style="background:linear-gradient(135deg,#10b981,#059669);" onclick="verifyOtpAndEnterApp()">✅ تأكيد الرمز وتفعيل الحساب</button>
-            <button class="back-pill-btn" style="margin-top:9px; width:100%;" onclick="resetOtpFlow()">🔄 تعديل اسم حساب Gmail أو إعادة إرسال الرمز</button>
-        </div>
-    </div>
-</div>
 
-<!-- 2. بوابة الدفع بالكي كارد -->
-<div id="paymentGateModal" class="gate-overlay">
-    <div class="gate-box">
-        <div class="gate-top-nav" id="payBackNav">
-            <button class="back-pill-btn" onclick="closePaymentModal()">🔙 رجوع</button>
-            <span style="background:#f59e0b; color:#0f172a; padding:2px 10px; border-radius:14px; font-weight:900; font-size:0.78rem;">1.00 $ / 30 Day</span>
-        </div>
-        <h2>💳 الدفع والتفعيل الأوتوماتيكي عبر الكي كارد</h2>
-        <p>أرسل <strong>1$</strong> إلى معرّف الكي كارد أدناه، ثم أدخل <strong>رقم الحوالة / الوصل</strong> للتفعيل الفوري:</p>
-        <div class="pay-step-card">
-            <div class="qicard-chip-box">
-                <div><span style="display:block; font-size:0.72rem; color:#94a3b8;">QiCard ID:</span><code id="merchantQiCardDisplay">1882627332</code></div>
-                <button class="copy-mini-btn" onclick="copyTextValue('merchantQiCardDisplay')">📋 نسخ</button>
+            <div id="panelSyrup" class="calc-panel active">
+                <div class="card">
+                    <div class="card-header"><span class="card-title" id="syrupCalcTitle">🥄 حاسبة جرعات الشرابات (1 مل = 1 سي سي)</span></div>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label id="lblChildWeight">⚖️ وزن الطفل (كغم):</label>
+                            <input type="number" id="childWeight" class="form-control" placeholder="14" step="0.5" oninput="calculateSyrup()">
+                        </div>
+                        <div class="form-group">
+                            <label id="lblChildAge">🎂 العمر بالسنوات:</label>
+                            <input type="number" id="childAge" class="form-control" placeholder="3" step="0.5" oninput="estimateWeightFromAge()">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label id="lblSelectSyrup">🔍 اختر الشراب:</label>
+                        <select id="presetDrug" class="form-control" onchange="updateSyrupPreview()"></select>
+                    </div>
+                    <div id="activeRuleBanner" class="formula-box"></div>
+                    <div id="customDrugDoseGroup" style="display:none;">
+                        <div class="form-group">
+                            <label>💊 جرعة الدواء (ملغم في كل 5 سي سي):</label>
+                            <input type="number" id="customParaDose" class="form-control" value="120" oninput="calculateSyrup()">
+                        </div>
+                    </div>
+                    <button class="btn-primary" id="btnCalcSyrupNow" onclick="calculateSyrup()">⚡ احسب الجرعة الآن (سي سي / مل)</button>
+                    <div id="syrupResult" class="result-box"></div>
+                </div>
             </div>
-        </div>
-        <div class="pay-step-card">
-            <div class="form-group"><label>🔢 رقم وصل الكي كارد (Transaction Reference):</label><input type="text" id="qiTxnRefInput" class="form-control" placeholder="9482017463" dir="ltr"></div>
-            <div class="form-group"><label>💳 آخر 4 أرقام من بطاقتك:</label><input type="text" id="qiSenderCardInput" class="form-control" placeholder="4821" dir="ltr"></div>
-            <button class="calc-btn" style="background:linear-gradient(135deg,#10b981,#059669);" onclick="processAutomaticQiCardActivation()">⚡ تفعيل 30 يوم أوتوماتيكياً</button>
-        </div>
-    </div>
-</div>
 
-<!-- 3. نافذة سجل الإجراءات الإدارية وسلة الاسترجاع (للأدمن والمالك فقط) -->
-<div id="auditLogModal" class="gate-overlay">
-    <div class="gate-box" style="max-width:600px; text-align:right;">
-        <div class="gate-top-nav">
-            <button class="back-pill-btn" onclick="closeAuditLogModal()">🔙 رجوع</button>
-            <span style="font-size:0.74rem; color:#34d399; font-weight:800;">🔒 سجل محمي + استرجاع التغييرات</span>
-        </div>
-        <h2 style="text-align:center;">📜 سجل الإجراءات، التنبيهات الأمنية، والاسترجاع</h2>
-        <p style="text-align:center; font-size:0.8rem;">يعرض كل عمليات الإضافة والتعديل والحذف ومحاولات الاختراق، مع زر <strong>(↩️ تراجع واسترجاع)</strong> لإعادة أي شيء حُذف أو عُدّل بالخطأ.</p>
-        <div id="auditLogMessagesList" style="max-height:400px; overflow-y:auto; margin-top:10px;"></div>
-    </div>
-</div>
-
-<!-- 4. الواجهة الإدارية الرئيسية للمالك فقط -->
-<div id="ownerDashboardModal" class="gate-overlay">
-    <div class="gate-box" style="max-width:580px; text-align:right;">
-        <div class="gate-top-nav">
-            <button class="back-pill-btn" onclick="closeOwnerDashboard()">🔙 رجوع</button>
-            <span style="font-size:0.74rem; color:#fbbf24; font-weight:800;">👑 Root Owner Only</span>
-        </div>
-        <h2 style="text-align:center;">🛡️ الواجهة الإدارية الرئيسية</h2>
-
-        <div class="owner-subtabs">
-            <button class="owner-subbtn active" onclick="switchOwnerTab('op-subscribers', this)">👥 المشتركون الدافعون</button>
-            <button class="owner-subbtn" onclick="switchOwnerTab('op-admins', this)">🛡️ إضافة أدمن Gmail</button>
-            <button class="owner-subbtn" onclick="switchOwnerTab('op-commands', this)">⚡ الإرسال والكي كارد</button>
-        </div>
-
-        <div id="op-subscribers" class="owner-panel active">
-            <div class="formula-box" style="border-right-color:#10b981; color:#a7f3d0;">
-                <strong>📊 إجمالي المشتركين الدافعين ($1):</strong> <span id="ownerTotalPaidUsers" style="font-weight:900;">0 مشترك</span>
-            </div>
-            <div id="subscribersListContainer" style="max-height:260px; overflow-y:auto; background:#0f172a; padding:10px; border-radius:11px;"></div>
-        </div>
-
-        <div id="op-admins" class="owner-panel">
-            <div class="formula-box">
-                أضف حساب <strong>Gmail</strong> لأي شخص ليصبح <strong>أدمن مساعد</strong>؛ يمكنه تعديل الأقسام والدخول لسجل الإجراءات، بينما <strong>إيميلك الرئيسي والمشتركين والأرباح مخفية عنه تماماً</strong>.
-            </div>
-            <div class="form-group"><label>📧 حساب Gmail للأدمن الجديد:</label><input type="email" id="newAdminEmailInput" class="form-control" placeholder="admin@gmail.com" dir="ltr"></div>
-            <button class="calc-btn" onclick="addNewSubAdminByEmail()">➕ إضافة حساب Gmail كأدمن</button>
-            <div id="subAdminsListContainer" style="margin-top:12px; max-height:180px; overflow-y:auto;"></div>
-        </div>
-
-        <div id="op-commands" class="owner-panel">
-            <div class="form-group"><label>💳 معرّف الكي كارد:</label><input type="text" id="merchantCardEditInput" class="form-control" dir="ltr"></div>
-            <button class="calc-btn" onclick="saveMerchantSettings()">💾 حفظ الكي كارد</button>
-
-            <div class="formula-box" style="margin-top:10px;">
-                <strong>📨 ربط الإرسال الفعلي إلى تطبيق Gmail في الخلفية (EmailJS API):</strong><br>
-                <span style="font-size:0.76rem; color:#cbd5e1;">ضع مفاتيح حسابك المجاني من <a href="https://www.emailjs.com/" target="_blank" style="color:#38bdf8;">EmailJS.com</a> ليصل رمز OTP فوراً في الخلفية لأي مستخدم دون مغادرة التطبيق:</span>
-            </div>
-            <div class="grid-2">
-                <div class="form-group"><label>Service ID:</label><input type="text" id="ejsServiceId" class="form-control" dir="ltr" placeholder="service_xxxxxxx"></div>
-                <div class="form-group"><label>Template ID:</label><input type="text" id="ejsTemplateId" class="form-control" dir="ltr" placeholder="template_xxxxxxx"></div>
-            </div>
-            <div class="form-group"><label>Public Key:</label><input type="text" id="ejsPublicKey" class="form-control" dir="ltr" placeholder="xxxxxxxxxxxxxxx"></div>
-            <button class="calc-btn" style="background:#0284c7;" onclick="saveEmailJsSettings()">💾 حفظ وتفعيل الإرسال التلقائي لـ Gmail</button>
-
-            <div class="form-group" style="margin-top:10px;"><label>📢 إرسال تعميم أعلى التطبيق:</label><input type="text" id="broadcastMsgInput" class="form-control"></div>
-            <div class="grid-2"><button class="calc-btn" onclick="publishBroadcastCommand()">🚀 نشر</button><button class="calc-btn" style="background:#475569;" onclick="clearBroadcastCommand()">🗑️ إيقاف</button></div>
-        </div>
-    </div>
-</div>
-
-<!-- 5. نافذة الإضافة والتعديل الديناميكية -->
-<div id="adminCrudModal" class="gate-overlay">
-    <div class="gate-box" style="max-width:500px; text-align:right;">
-        <div class="gate-top-nav">
-            <button class="back-pill-btn" onclick="closeAdminCrudModal()">🔙 إلغاء</button>
-            <span style="font-size:0.74rem; color:#fbbf24; font-weight:800;">🛡️ محرر محمي + حفظ تلقائي للسجل</span>
-        </div>
-        <h2 id="crudModalTitle" style="text-align:center;">➕ تعديل / إضافة</h2>
-        <div id="crudFormFields"></div>
-        <button class="calc-btn" onclick="saveAdminCrudAction()">💾 حفظ التغييرات</button>
-    </div>
-</div>
-
-<header>
-    <div class="ai-badge" id="hdrBadge">✨ AI PHARMACY ASSISTANT • نظام الحساب الميداني بالسي سي (1 مل = 1 سي سي)</div>
-    <h1 id="hdrMainTitle">أكاديمية الصيدلة والجرعات الذكية</h1>
-    <p id="hdrSubTitle">حساب الجرعات • سوق الأدوية بالصور والأسعار • الـ 24 Class • الدراسة وملازم PDF • مواعيد الأدوية</p>
-</header>
-
-<div class="ai-search-wrapper">
-    <div class="ai-search-box">
-        <span style="font-size:1.15rem; margin-left:6px;">🤖</span>
-        <input type="text" id="aiSearchInput" placeholder="ابحث فوراً (نشلة، وجع جسم، بنادول، أوگمنتين، BNF، غدة، ضغط، سكر)...">
-        <button id="clearSearchBtn" class="clear-search" onclick="clearAiSearch()">✕</button>
-    </div>
-</div>
-
-<div id="aiInstantResults" class="ai-instant-results">
-    <div class="ai-instant-card"><div id="aiHitsList"></div></div>
-</div>
-
-<div class="tabs" id="mainAppTabsBar">
-    <button class="tab-btn active" id="tabBtnDosage" onclick="switchTab('sec3', this)">🧮 الجرعات</button>
-    <button class="tab-btn" id="tabBtnMarket" onclick="switchTab('sec5', this)">🏪 سوق الأدوية</button>
-    <button class="tab-btn" id="tabBtnClasses" onclick="switchTab('sec2', this)">🧬 24 Class</button>
-    <button class="tab-btn" id="tabBtnStudy" onclick="switchTab('sec1', this)">🎓 الدراسة</button>
-    <button class="tab-btn" id="tabBtnSchedule" onclick="switchTab('sec4', this)">🕒 المواعيد</button>
-</div>
-
-<div class="container" id="mainSectionsContainer">
-
-    <!-- 1. قسم حساب الجرعات -->
-    <div id="sec3" class="section-content active">
-        <div class="section-options-wrap" data-admin-bar="drugs">
-            <button class="section-gear-trigger" onclick="toggleSectionMenu('menu_sec3')">☰ خيارات قسم الجرعات والأقسام ⚙️</button>
-            <div class="section-options-dropdown" id="menu_sec3">
-                <button class="sec-opt-btn" onclick="closeAllSectionMenus(); openAddSyrupModal()"><span>➕ إضافة شراب جديد</span><span>🥄</span></button>
-                <button class="sec-opt-btn" onclick="closeAllSectionMenus(); openManageSyrupsModal()"><span>✏️ تعديل / حذف الشرابات</span><span>⚙️</span></button>
-                <button class="sec-opt-btn" onclick="closeAllSectionMenus(); openAddIvModal()"><span>➕ إضافة محلول وريدي</span><span>💧</span></button>
-                <button class="sec-opt-btn" onclick="closeAllSectionMenus(); openAddCustomSectionModal()"><span>➕ إضافة قسم رئيسي جديد</span><span>📑</span></button>
-                <button class="sec-opt-btn restore-opt" onclick="closeAllSectionMenus(); openAuditLogModal()"><span>↩️ استرجاع آخر حذف / تعديل</span><span>📜</span></button>
+            <div id="panelIv" class="calc-panel">
+                <div class="card">
+                    <div class="card-header"><span class="card-title" id="ivCalcTitle">💧 حاسبة المحاليل الوريدية</span></div>
+                    <div class="form-group">
+                        <label id="lblSelectIv">🧪 اختر المحلول الوريدي:</label>
+                        <select id="ivSolutionSelect" class="form-control" onchange="updateIvHint()"></select>
+                    </div>
+                    <div id="ivSolutionHint" class="formula-box"></div>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label id="ivDoseInputLabel">💧 الحجم المطلوب (سي سي):</label>
+                            <input type="number" id="ivRequestedDose" class="form-control" value="500" oninput="calculateSelectedIV()">
+                        </div>
+                        <div class="form-group">
+                            <label id="lblIvHours">⏱️ المدة (ساعة):</label>
+                            <input type="number" id="ivDurationHrs" class="form-control" value="4" step="0.5" oninput="calculateSelectedIV()">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label id="lblIvDrop">🔬 معامل التقطير:</label>
+                        <select id="ivDropFactor" class="form-control" onchange="calculateSelectedIV()">
+                            <option value="20">جهاز إعطاء البالغين (20 قطرة/مل)</option>
+                            <option value="60">جهاز الأطفال الدقيق (60 قطرة/مل)</option>
+                        </select>
+                    </div>
+                    <button class="btn-primary" id="btnCalcIvNow" onclick="calculateSelectedIV()">⚡ احسب طريقة إعطاء المحلول</button>
+                    <div id="ivResult" class="result-box"></div>
+                </div>
             </div>
         </div>
 
-        <div class="calc-subtabs">
-            <button class="calc-subbtn active" id="subBtnSyrup" onclick="switchCalc('calc-syrup', this)">🥄 1. حساب جرعات الشرابات</button>
-            <button class="calc-subbtn" id="subBtnIv" onclick="switchCalc('calc-iv', this)">💧 2. المحاليل الوريدية</button>
-        </div>
+        <!-- ================= القسم 2: سوق الأدوية بالصور والأسعار ================= -->
+        <div id="secMarket" class="section-content">
+            <div class="section-options-wrap" id="optBar_secMarket">
+                <button class="section-gear-trigger" onclick="toggleSectionMenu('menu_secMarket')">☰ خيارات القسم ⚙️</button>
+                <div class="section-options-dropdown" id="menu_secMarket">
+                    <button class="sec-opt-btn" onclick="closeAllSectionMenus(); openAddMarketDrugModal()"><span>➕ إضافة دواء + صورة (رابط أو جهاز)</span><span>🖼️</span></button>
+                    <button class="sec-opt-btn" onclick="closeAllSectionMenus(); openSelectMarketDrugToEditModal()"><span>✏️ تعديل دواء أو تغيير صورته</span><span>🎨</span></button>
+                    <button class="sec-opt-btn danger-opt" onclick="closeAllSectionMenus(); openSelectMarketDrugToDeleteModal()"><span>🗑️ حذف دواء من السوق</span><span>⚠️</span></button>
+                    <button class="sec-opt-btn restore-opt" onclick="closeAllSectionMenus(); openAuditLogModal()"><span>↩️ استرجاع دواء محذوف</span><span>📜</span></button>
+                </div>
+            </div>
 
-        <div id="calc-syrup" class="calc-panel active">
             <div class="card">
                 <div class="card-header">
-                    <span class="card-title" id="syrupCalcTitle">🥄 حاسبة جرعات الشرابات (1 مل = 1 سي سي)</span>
-                    <span class="badge">1 mL = 1 CC</span>
+                    <span class="card-title" id="marketSectionTitle">🏪 دليل أدوية الصيدليات بالصور والأسعار</span>
+                    <span class="badge" id="activeCountryMarketBadge" style="margin:0;">🇮🇶 العراق (IQD)</span>
                 </div>
-                <div class="grid-2">
-                    <div class="form-group"><label id="lblChildWeight">⚖️ وزن الطفل (كغم):</label><input type="number" id="childWeight" class="form-control" placeholder="10 / 15 / 20" oninput="calculateSyrup()"></div>
-                    <div class="form-group"><label id="lblChildAge">🎂 العمر بالسنوات:</label><input type="number" id="childAge" class="form-control" placeholder="2 / 5 / 10" oninput="estimateWeightFromAge()"></div>
+
+                <div class="form-group">
+                    <input type="text" id="marketDrugSearch" class="form-control" placeholder="ابحث عن علاج (نشلة، زكام، وجع جسم، بنادول، أوگمنتين، حموضة، سعال، ضغط، سكر)..." oninput="renderMarketDrugs()">
                 </div>
-                <div class="form-group"><label id="lblSelectSyrup">🔍 اختر الشراب:</label><select id="presetDrug" class="form-control" onchange="updateSyrupPreview()"></select></div>
-                <div class="form-group" id="customDrugDoseGroup" style="display:none;"><label id="lblCustomPara">🧪 جرعة الباراسيتامول (120 / 240 / 250):</label><input type="number" id="customParaDose" class="form-control" value="120" oninput="calculateSyrup()"></div>
-                <div id="activeRuleBanner" class="formula-box"></div>
-                <button class="calc-btn" id="btnCalcSyrupNow" onclick="calculateSyrup()">⚡ احسب الجرعة الآن (سي سي / مل)</button>
-                <div id="syrupResult" class="result-box"></div>
+
+                <div class="market-chips-bar" id="marketCategoryChips"></div>
+                <div class="formula-box" id="marketCountryNote"></div>
+                <div class="market-drugs-grid" id="marketDrugsGrid"></div>
             </div>
         </div>
 
-        <div id="calc-iv" class="calc-panel">
-            <div class="card">
-                <div class="card-header"><span class="card-title" id="ivCalcTitle">💧 حاسبة المحاليل الوريدية</span><span class="badge">IV Drip</span></div>
-                <div class="form-group"><label id="lblSelectIv">🧪 اختر المحلول الوريدي:</label><select id="ivSolutionSelect" class="form-control" onchange="updateIvHint()"></select></div>
-                <div class="grid-2">
-                    <div class="form-group"><label id="ivDoseInputLabel">💉 الحجم (سي سي):</label><input type="number" id="ivRequestedDose" class="form-control" value="500" oninput="calculateSelectedIV()"></div>
-                    <div class="form-group"><label id="lblIvHours">⏱️ المدة (ساعة):</label><input type="number" id="ivDurationHrs" class="form-control" value="4" step="0.25" oninput="calculateSelectedIV()"></div>
+        <!-- ================= القسم 3: الـ 24 Class الشاملة ================= -->
+        <div id="sec2" class="section-content">
+            <div class="section-options-wrap" id="optBar_sec2">
+                <button class="section-gear-trigger" onclick="toggleSectionMenu('menu_sec2')">☰ خيارات القسم ⚙️</button>
+                <div class="section-options-dropdown" id="menu_sec2">
+                    <button class="sec-opt-btn" onclick="closeAllSectionMenus(); openAddClassModal()"><span>➕ إضافة كلاس دوائي جديد</span><span>🧬</span></button>
+                    <button class="sec-opt-btn" onclick="closeAllSectionMenus(); openAddFamilyModal()"><span>➕ إضافة عائلة دوائية لكلاس</span><span>💊</span></button>
+                    <button class="sec-opt-btn danger-opt" onclick="closeAllSectionMenus(); openSelectClassToDeleteModal()"><span>🗑️ حذف كلاس دوائي</span><span>⚠️</span></button>
+                    <button class="sec-opt-btn restore-opt" onclick="closeAllSectionMenus(); openAuditLogModal()"><span>↩️ استرجاع كلاس محذوف</span><span>📜</span></button>
                 </div>
-                <div class="form-group"><label id="lblIvDrop">🔬 معامل التقطير:</label><select id="ivDropFactor" class="form-control" onchange="calculateSelectedIV()"><option value="20">20 drops/mL (Macro)</option><option value="60">60 drops/mL (Micro)</option></select></div>
-                <div id="ivSolutionHint" class="formula-box"></div>
-                <button class="calc-btn" id="btnCalcIvNow" onclick="calculateSelectedIV()">⚡ احسب طريقة إعطاء المحلول</button>
-                <div id="ivResult" class="result-box"></div>
             </div>
-        </div>
-    </div>
 
-    <!-- 2. قسم سوق الأدوية بالصور والأسعار -->
-    <div id="sec5" class="section-content">
-        <div class="section-options-wrap" data-admin-bar="drugs">
-            <button class="section-gear-trigger" onclick="toggleSectionMenu('menu_sec5')">☰ خيارات سوق الأدوية والصور ⚙️</button>
-            <div class="section-options-dropdown" id="menu_sec5">
-                <button class="sec-opt-btn" onclick="closeAllSectionMenus(); openAddMarketDrugModal()"><span>➕ إضافة دواء مع صورة من الإنترنت</span><span>🖼️</span></button>
-                <button class="sec-opt-btn" onclick="closeAllSectionMenus(); openSelectMarketDrugToEditModal()"><span>✏️ تعديل دواء أو تغيير صورته</span><span>🔄</span></button>
-                <button class="sec-opt-btn danger-opt" onclick="closeAllSectionMenus(); openSelectMarketDrugToDeleteModal()"><span>🗑️ حذف دواء (قابل للاسترجاع)</span><span>⚠️</span></button>
-                <button class="sec-opt-btn restore-opt" onclick="closeAllSectionMenus(); openAuditLogModal()"><span>↩️ استرجاع دواء محذوف</span><span>📜</span></button>
-            </div>
-        </div>
-
-        <div class="card">
-            <div class="card-header">
-                <span class="card-title" id="marketSectionTitle">🏪 دليل أدوية الصيدليات بالصور والأسعار</span>
-                <span class="badge" id="activeCountryMarketBadge">🇮🇶 العراق (IQD)</span>
-            </div>
-            <div class="formula-box" id="marketCountryNote"></div>
-            <div class="sched-local-search">
-                <div class="sched-local-search-row"><span>🔎</span><input type="text" id="marketDrugSearch" placeholder="ابحث عن علاج (نشلة، زكام، وجع جسم، بنادول، أوگمنتين، حموضة، سعال، ضغط، سكر)..." oninput="renderMarketDrugs()"></div>
-                <div class="sched-filter-chips" id="marketCategoryChips"></div>
-            </div>
-            <div id="marketDrugsGrid" class="market-grid"></div>
-        </div>
-    </div>
-
-    <!-- 3. قسم الـ 24 Class -->
-    <div id="sec2" class="section-content">
-        <div class="section-options-wrap" data-admin-bar="drugs">
-            <button class="section-gear-trigger" onclick="toggleSectionMenu('menu_sec2')">☰ خيارات الـ 24 Class ⚙️</button>
-            <div class="section-options-dropdown" id="menu_sec2">
-                <button class="sec-opt-btn" onclick="closeAllSectionMenus(); openAddClassModal()"><span>➕ إضافة كلاس جديد</span><span>🧬</span></button>
-                <button class="sec-opt-btn" onclick="closeAllSectionMenus(); openAddFamilyModal()"><span>➕ إضافة عائلة دوائية</span><span>📂</span></button>
-                <button class="sec-opt-btn danger-opt" onclick="closeAllSectionMenus(); openSelectClassToDeleteModal()"><span>🗑️ حذف كلاس (قابل للاسترجاع)</span><span>⚠️</span></button>
-                <button class="sec-opt-btn restore-opt" onclick="closeAllSectionMenus(); openAuditLogModal()"><span>↩️ استرجاع كلاس محذوف</span><span>📜</span></button>
-            </div>
-        </div>
-
-        <div class="card">
-            <div class="card-header">
-                <span class="card-title" id="classesBarTitle">🧬 موسوعة التصنيف الدوائي الشاملة (24 Class)</span>
-                <button class="mini-pdf-btn" onclick="openAllFamiliesPdf()" id="btnAllClassesPdf">👁️ فتح PDF الموسوعة</button>
-            </div>
-            <div style="display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap;">
-                <input type="text" id="classTreeSearchInput" class="form-control" style="flex:1; min-width:200px;" placeholder="🔎 ابحث داخل الـ 24 كلاس والعوائل والأدوية..." oninput="filterClassesTree()">
-                <button class="chip-btn" onclick="expandCollapseAllClasses(true)" id="btnExpandAll">📂 فتح الكل</button>
-                <button class="chip-btn" onclick="expandCollapseAllClasses(false)" id="btnCollapseAll">📁 طي الكل</button>
-            </div>
-            <div id="familiesContainer"></div>
-        </div>
-    </div>
-
-    <!-- 4. قسم الدراسة -->
-    <div id="sec1" class="section-content">
-        <div class="section-options-wrap" data-admin-bar="drugs">
-            <button class="section-gear-trigger" onclick="toggleSectionMenu('menu_sec1')">☰ خيارات قسم الدراسة والكتب ⚙️</button>
-            <div class="section-options-dropdown" id="menu_sec1">
-                <button class="sec-opt-btn" onclick="closeAllSectionMenus(); openAddStageSubjectModal()"><span>➕ إضافة مادة ورابط PDF لمرحلة</span><span>📘</span></button>
-                <button class="sec-opt-btn" onclick="closeAllSectionMenus(); openAddStudyBookModal()"><span>➕ إضافة كتاب مرجعي للمكتبة</span><span>📚</span></button>
-                <button class="sec-opt-btn danger-opt" onclick="closeAllSectionMenus(); openSelectStudyItemToDeleteModal()"><span>🗑️ حذف مادة أو كتاب</span><span>⚠️</span></button>
-                <button class="sec-opt-btn restore-opt" onclick="closeAllSectionMenus(); openAuditLogModal()"><span>↩️ استرجاع محذوفات الدراسة</span><span>📜</span></button>
-            </div>
-        </div>
-
-        <div class="calc-subtabs">
-            <button class="calc-subbtn active" id="subStudyYears" onclick="switchLearnSub('learn-part1', this)">🎓 1. المراحل الخمس وملازم وروابط PDF</button>
-            <button class="calc-subbtn" id="subStudyExams" onclick="switchLearnSub('learn-part2', this)">🤖 2. امتحانات AI</button>
-            <button class="calc-subbtn" id="subStudyBooks" onclick="switchLearnSub('learn-part3', this)">📚 3. مكتبة الكتب الرسمية</button>
-            <button class="calc-subbtn" id="subStudyOtc" onclick="switchLearnSub('learn-part4', this)">💊 4. أساسيات الصرف (+520)</button>
-        </div>
-
-        <div id="learn-part1" class="learn-sub-panel active">
             <div class="card">
                 <div class="card-header">
-                    <span class="card-title" id="study5YearsTitle">🎓 دليل طالب الصيدلة (5 سنوات) — ملزمة PDF + الرابط الرسمي للكتاب</span>
-                    <span class="badge">PDF + Official Links</span>
+                    <span class="card-title" id="classesBarTitle">🧬 موسوعة التصنيف الدوائي الشاملة (24 Class)</span>
+                    <button style="background:#10b981; color:#fff; border:none; padding:6px 12px; border-radius:9px; font-weight:800; font-size:0.78rem; cursor:pointer;" onclick="openAllFamiliesPdf()" id="btnAllClassesPdf">👁️ فتح PDF الموسوعة</button>
                 </div>
-                <div class="formula-box" id="study5YearsIntro">
-                    💡 لكل مادة زران: <strong>(📄 ملزمة PDF الذكية)</strong> لقراءة الملخص والقوانين وحفظها PDF، وزر <strong>(🔗 الرابط الرسمي للكتاب)</strong> للانتقال مباشرة إلى موقع الكتاب والمصدر العلمي الأصلي على الإنترنت.
+                <div class="form-group">
+                    <input type="text" id="classTreeSearchInput" class="form-control" placeholder="🔎 ابحث داخل الـ 24 كلاس والعوائل والأدوية..." oninput="filterClassesTree()">
                 </div>
-                <div id="fiveStagesContainer"></div>
+                <div style="display:flex; gap:7px; margin-bottom:10px;">
+                    <button class="calc-subbtn" id="btnExpandAll" onclick="expandCollapseAllClasses(true)">📂 فتح الكل</button>
+                    <button class="calc-subbtn" id="btnCollapseAll" onclick="expandCollapseAllClasses(false)">📁 طي الكل</button>
+                </div>
+                <div id="familiesContainer"></div>
             </div>
         </div>
 
-        <div id="learn-part2" class="learn-sub-panel">
-            <div class="card">
-                <div class="card-header"><span class="card-title" id="aiExamTitle">🤖 امتحانات الصيدلة بالذكاء الاصطناعي</span><span class="badge">AI Exam</span></div>
-                <div class="grid-2" style="margin-bottom:10px;">
-                    <select id="aiExamCategorySelect" class="form-control" onchange="generateAiExam()">
-                        <option value="all">🌟 امتحان شامل</option>
-                        <option value="clinical">🏥 الصيدلة السريرية</option>
-                        <option value="dosage">🧮 حساب الجرعات</option>
-                        <option value="otc">💊 الصرف الميداني</option>
-                    </select>
-                    <button class="calc-btn" style="margin-top:0;" id="btnNewQuestions" onclick="generateAiExam()">🔄 أسئلة جديدة</button>
+        <!-- ================= القسم 4: الدراسة والملازم والروابط الرسمية ================= -->
+        <div id="sec1" class="section-content">
+            <div class="section-options-wrap" id="optBar_sec1">
+                <button class="section-gear-trigger" onclick="toggleSectionMenu('menu_sec1')">☰ خيارات القسم ⚙️</button>
+                <div class="section-options-dropdown" id="menu_sec1">
+                    <button class="sec-opt-btn" onclick="closeAllSectionMenus(); openAddStageSubjectModal()"><span>➕ إضافة مادة دراسية ورابط PDF</span><span>📘</span></button>
+                    <button class="sec-opt-btn" onclick="closeAllSectionMenus(); openAddStudyBookModal()"><span>➕ إضافة كتاب رسمي للمكتبة</span><span>📚</span></button>
+                    <button class="sec-opt-btn danger-opt" onclick="closeAllSectionMenus(); openSelectStudyItemToDeleteModal()"><span>🗑️ حذف كتاب أو مادة</span><span>⚠️</span></button>
+                    <button class="sec-opt-btn restore-opt" onclick="closeAllSectionMenus(); openAuditLogModal()"><span>↩️ استرجاع عنصر محذوف</span><span>📜</span></button>
                 </div>
-                <div id="aiExamQuestionsContainer"></div>
-                <button class="calc-btn" id="btnFinishExam" onclick="gradeAiExam()">✅ إنهاء الامتحان وعرض النتيجة</button>
-                <div id="aiExamReportBox" style="display:none; margin-top:12px;"></div>
+            </div>
+
+            <div class="calc-switcher">
+                <button class="calc-subbtn active" id="subStudyYears" onclick="switchLearnSub('panelStudyYears', this)">🎓 1. المراحل الخمس وملازم وروابط PDF</button>
+                <button class="calc-subbtn" id="subStudyExams" onclick="switchLearnSub('panelStudyExams', this)">🤖 2. امتحانات AI</button>
+                <button class="calc-subbtn" id="subStudyBooks" onclick="switchLearnSub('panelStudyBooks', this)">📚 3. مكتبة الكتب الرسمية</button>
+                <button class="calc-subbtn" id="subStudyOtc" onclick="switchLearnSub('panelStudyOtc', this)">💊 4. أساسيات الصرف (+520)</button>
+            </div>
+
+            <div id="panelStudyYears" class="learn-sub-panel active">
+                <div class="card">
+                    <div class="card-header"><span class="card-title" id="study5YearsTitle">🎓 دليل طالب الصيدلة (5 سنوات) — ملزمة PDF + الرابط الرسمي للكتاب</span></div>
+                    <div id="fiveStagesContainer"></div>
+                </div>
+            </div>
+
+            <div id="panelStudyExams" class="learn-sub-panel">
+                <div class="card">
+                    <div class="card-header"><span class="card-title">🤖 امتحانات الذكاء الاصطناعي التفاعلية للصيادلة</span></div>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <select id="aiExamCategorySelect" class="form-control">
+                                <option value="all">🌐 امتحان شامل لكل الأقسام</option>
+                                <option value="clinical">🏥 الحالات السريرية والحمل والضغط</option>
+                                <option value="dosage">🧮 حساب الجرعات بالسي سي</option>
+                                <option value="otc">💊 أساسيات الصرف في الصيدلية</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <button class="btn-primary" onclick="generateAiExam()">⚡ توليد أسئلة جديدة الآن</button>
+                        </div>
+                    </div>
+                    <div id="aiExamQuestionsContainer"></div>
+                    <button class="btn-primary" style="background:linear-gradient(135deg, #10b981, #059669); margin-top:10px;" onclick="gradeAiExam()">✅ تصحيح الإجابات</button>
+                    <div id="aiExamReportBox" style="display:none; margin-top:12px;"></div>
+                </div>
+            </div>
+
+            <div id="panelStudyBooks" class="learn-sub-panel">
+                <div class="card">
+                    <div class="card-header"><span class="card-title">📚 مكتبة الكتب المرجعية الرسمية (روابط مباشرة)</span></div>
+                    <div class="form-group">
+                        <input type="text" id="booksSearchInput" class="form-control" placeholder="ابحث عن كتاب (BNF, Lippincott, Katzung, OpenStax, Merck)..." oninput="renderPharmacyBooks()">
+                    </div>
+                    <div class="learn-cards-grid" id="pharmacyBooksGrid"></div>
+                </div>
+            </div>
+
+            <div id="panelStudyOtc" class="learn-sub-panel">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">💊 أساسيات الصرف الميداني (+520 حالة)</span>
+                        <span class="badge" id="otcTotalBadge" style="margin:0;">520</span>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="otcExamplesSearch" class="form-control" placeholder="ابحث في الحالات (حامل، ضغط، سكر، مضاد حيوي، أطفال)..." oninput="renderOtcExamples()">
+                    </div>
+                    <div class="otc-examples-grid" id="otcExamplesContainer"></div>
+                </div>
             </div>
         </div>
 
-        <div id="learn-part3" class="learn-sub-panel">
-            <div class="card">
-                <div class="card-header"><span class="card-title" id="booksLibraryTitle">📚 مكتبة كتب الصيدلة العالمية بالروابط الرسمية</span><span class="badge">Official Sources</span></div>
-                <input type="text" id="booksSearchInput" class="form-control" style="margin-bottom:10px;" placeholder="🔎 ابحث عن كتاب..." oninput="renderPharmacyBooks()">
-                <div id="pharmacyBooksGrid" class="learn-grid"></div>
+        <!-- ================= القسم 5: مواعيد الأدوية وتداخلاتها ================= -->
+        <div id="sec4" class="section-content">
+            <div class="section-options-wrap" id="optBar_sec4">
+                <button class="section-gear-trigger" onclick="toggleSectionMenu('menu_sec4')">☰ خيارات القسم ⚙️</button>
+                <div class="section-options-dropdown" id="menu_sec4">
+                    <button class="sec-opt-btn" onclick="closeAllSectionMenus(); openAddScheduleMedModal()"><span>➕ إضافة موعد دواء جديد</span><span>🕒</span></button>
+                    <button class="sec-opt-btn danger-opt" onclick="closeAllSectionMenus(); openSelectScheduleToDeleteModal()"><span>🗑️ حذف موعد دواء</span><span>⚠️</span></button>
+                    <button class="sec-opt-btn restore-opt" onclick="closeAllSectionMenus(); openAuditLogModal()"><span>↩️ استرجاع عنصر محذوف</span><span>📜</span></button>
+                </div>
+            </div>
+
+            <div class="card" id="medScheduleCard">
+                <div class="card-header">
+                    <span class="card-title" id="schedSectionTitle">🕒 الدليل الذكي لمواعيد الأدوية وتداخلاتها</span>
+                    <button style="background:#10b981; color:#fff; border:none; padding:6px 12px; border-radius:9px; font-weight:800; font-size:0.78rem; cursor:pointer;" onclick="openPdfViewer('medScheduleCard', 'مواعيد_الأدوية')" id="btnSchedPdf">📄 فتح PDF مواعيد الأدوية</button>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="scheduleDrugSearch" class="form-control" placeholder="ابحث بالاسم العلمي أو التجاري (Euthyrox, Lipitor, Concor, Nexium, Augmentin)..." oninput="searchScheduleMedication()">
+                </div>
+                <div id="scheduleSearchResults" style="display:none; margin-bottom:12px;"></div>
+                <div id="dynamicScheduleCardsContainer"></div>
+                <div class="time-slots-grid" id="dailyTimeSlotsGrid"></div>
             </div>
         </div>
 
-        <div id="learn-part4" class="learn-sub-panel">
-            <div class="card">
-                <div class="card-header"><span class="card-title" id="otcEncyclopediaTitle">💊 موسوعة أساسيات الصرف (+520 مثال)</span><span class="badge" id="otcTotalBadge">520</span></div>
-                <input type="text" id="otcExamplesSearch" class="form-control" style="margin-bottom:9px;" placeholder="🔎 ابحث في الـ 520 مثال..." oninput="renderOtcExamples()">
-                <div id="otcExamplesContainer" style="max-height:460px; overflow-y:auto;"></div>
+        <div id="customUserSectionsContainer"></div>
+    </div>
+
+    <!-- ================= نافذة سجل الإجراءات والاسترجاع (أدمن فقط) ================= -->
+    <div id="auditLogModal" class="modal-overlay">
+        <div class="modal-box">
+            <div style="background:#0f172a; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(148,163,184,0.2);">
+                <strong style="color:#38bdf8; font-size:0.93rem;">📜 سجل الإجراءات وسلة التراجع والاسترجاع (خاص بالإدارة)</strong>
+                <button class="modal-close-x" onclick="closeAuditLogModal()">✕</button>
+            </div>
+            <div style="padding:14px; overflow-y:auto; flex:1;" id="auditLogMessagesList"></div>
+        </div>
+    </div>
+
+    <!-- ================= نافذة التعديل ورفع الصور من الإنترنت أو الجهاز ================= -->
+    <div id="adminCrudModal" class="modal-overlay">
+        <div class="gate-box">
+            <div class="modal-top-nav">
+                <button class="modal-back-btn" onclick="closeAdminCrudModal()">🔙 رجوع</button>
+                <button class="modal-close-x" onclick="closeAdminCrudModal()">✕</button>
+            </div>
+            <h3 id="crudModalTitle" style="color:#f59e0b; margin-bottom:10px; font-size:1rem;">✏️ إدارة المحتوى</h3>
+            <div id="crudFormFields"></div>
+            <div style="display:flex; gap:8px; margin-top:12px;">
+                <button class="btn-primary" style="background:linear-gradient(135deg, #10b981, #059669);" onclick="saveAdminCrudAction()">💾 حفظ التغييرات</button>
+                <button class="btn-primary" style="background:#334155;" onclick="closeAdminCrudModal()">إلغاء</button>
             </div>
         </div>
     </div>
 
-    <!-- 5. قسم مواعيد الأدوية -->
-    <div id="sec4" class="section-content">
-        <div class="section-options-wrap" data-admin-bar="drugs">
-            <button class="section-gear-trigger" onclick="toggleSectionMenu('menu_sec4')">☰ خيارات قسم مواعيد الأدوية ⚙️</button>
-            <div class="section-options-dropdown" id="menu_sec4">
-                <button class="sec-opt-btn" onclick="closeAllSectionMenus(); openAddScheduleMedModal()"><span>➕ إضافة موعد دواء جديد</span><span>🕒</span></button>
-                <button class="sec-opt-btn danger-opt" onclick="closeAllSectionMenus(); openSelectScheduleToDeleteModal()"><span>🗑️ حذف موعد دواء</span><span>⚠️</span></button>
-                <button class="sec-opt-btn restore-opt" onclick="closeAllSectionMenus(); openAuditLogModal()"><span>↩️ استرجاع موعد محذوف</span><span>📜</span></button>
+    <!-- ================= بوابة التحقق عبر Gmail فقط (@gmail.com) — إرسال صامت في الخلفية ================= -->
+    <div id="emailGateModal" class="modal-overlay">
+        <div class="gate-box">
+            <div class="modal-top-nav" id="emailBackNav" style="display:none;">
+                <button class="modal-back-btn" onclick="closeEmailModal()">🔙 رجوع</button>
+                <button class="modal-close-x" onclick="closeEmailModal()">✕</button>
             </div>
-        </div>
+            <div style="text-align:center; margin-bottom:12px;">
+                <div style="font-size:2.2rem;">📧</div>
+                <h2 style="color:#22d3ee; font-size:1.12rem; margin-top:4px;">التسجيل الرسمي عبر Gmail فقط</h2>
+                <p style="color:#cbd5e1; font-size:0.81rem;">يقبل البرنامج حسابات <strong>Gmail (@gmail.com)</strong> حصراً. سيصلك رمز التحقق فوراً في إشعارات تطبيق Gmail بدون مغادرة هذه الصفحة.</p>
+            </div>
 
-        <div class="card" id="sec4-card">
-            <div class="card-header"><span class="card-title" id="schedSectionTitle">🕒 الدليل الذكي لمواعيد الأدوية وتداخلاتها</span><span class="badge">عراقي + دولي</span></div>
-            <div class="sched-local-search">
-                <div class="sched-local-search-row"><span>🔎</span><input type="text" id="scheduleDrugSearch" placeholder="ابحث بالاسم العلمي أو التجاري (Euthyrox, Lipitor, Concor, Nexium, Augmentin)..." oninput="searchScheduleMedication()"></div>
-                <div id="scheduleSearchResults" style="display:none; margin-top:10px;"></div>
+            <div id="gmailErrorBox" style="display:none; background:rgba(244,63,94,0.18); border:1px solid #f43f5e; color:#fecdd3; padding:9px 11px; border-radius:10px; font-size:0.8rem; font-weight:700; margin-bottom:10px;"></div>
+
+            <div id="step1EmailBox">
+                <div class="form-group">
+                    <label>✉️ اكتب اسم حسابك في Gmail فقط (بدون @gmail.com):</label>
+                    <div class="gmail-input-group">
+                        <input type="text" id="gmailUsernameInput" placeholder="username" autocomplete="off" autocapitalize="none" spellcheck="false">
+                        <span class="gmail-domain-suffix">@gmail.com</span>
+                    </div>
+                </div>
+                <button id="btnSendSilentGmailOtp" class="btn-primary" onclick="sendSilentGmailOtp()">📨 إرسال رمز التحقق إلى تطبيق Gmail</button>
             </div>
-            <div id="dynamicScheduleCardsContainer"></div>
-            <div class="time-slot-grid" id="dailyTimeSlotsGrid"></div>
-            <button class="mini-pdf-btn" style="margin-top:12px;" id="btnSchedPdf" onclick="openPdfViewer('sec4-card', 'مواعيد_الأدوية')">📄 فتح PDF مواعيد الأدوية</button>
+
+            <div id="step2OtpBox" style="display:none;">
+                <div id="gmailSilentSentBox" style="background:rgba(16,185,129,0.16); border:1px solid #10b981; border-radius:11px; padding:11px; text-align:center; margin-bottom:10px;">
+                    <div style="color:#34d399; font-weight:900; font-size:0.88rem;">✅ تم إرسال رمز التحقق بنجاح!</div>
+                    <p style="font-size:0.79rem; color:#e2e8f0; margin-top:3px;">افتح إشعارات تطبيق <strong>Gmail</strong> في هاتفك على الحساب <strong id="otpTargetGmailDisplay" style="color:#38bdf8;"></strong> وانسخ الرمز المكون من 6 أرقام.</p>
+                </div>
+                <div class="form-group">
+                    <label>🔢 أدخل رمز التحقق المكون من 6 أرقام:</label>
+                    <input type="text" id="verifyOtpInput" class="form-control" maxlength="6" placeholder="000000" style="text-align:center; font-size:1.3rem; font-weight:900; letter-spacing:4px;" dir="ltr">
+                </div>
+                <button class="btn-primary" style="background:linear-gradient(135deg, #10b981, #059669);" onclick="verifyOtpAndEnterApp()">✅ تأكيد الرمز والدخول للتطبيق</button>
+                <button style="background:transparent; border:none; color:#94a3b8; font-size:0.77rem; margin-top:8px; width:100%; cursor:pointer;" onclick="resetOtpFlow()">🔄 تعديل اسم حساب Gmail أو إعادة الإرسال</button>
+            </div>
         </div>
     </div>
 
-    <div id="customUserSectionsContainer"></div>
-</div>
-
-<!-- عارض ملفات PDF -->
-<div id="pdfModal" class="pdf-modal">
-    <div class="pdf-modal-toolbar">
-        <h3 id="pdfModalTitle">📄 معاينة مستند PDF</h3>
-        <div style="display:flex; gap:6px;">
-            <button class="admin-add-btn" style="background:#10b981;" onclick="downloadRealPdfFile()">⬇️ حفظ كملف PDF</button>
-            <button class="admin-add-btn" style="background:#f43f5e;" onclick="closePdfViewer()">✖ إغلاق</button>
+    <!-- ================= نافذة الدفع عبر الكي كارد ================= -->
+    <div id="paymentGateModal" class="modal-overlay">
+        <div class="gate-box">
+            <div class="modal-top-nav" id="payBackNav">
+                <button class="modal-back-btn" onclick="closePaymentModal()">🔙 رجوع</button>
+                <button class="modal-close-x" onclick="closePaymentModal()">✕</button>
+            </div>
+            <div style="text-align:center;">
+                <h2 style="color:#f59e0b; font-size:1.15rem;">💳 الاشتراك الشهري ($1 دولار فقط)</h2>
+                <p style="color:#cbd5e1; font-size:0.82rem;">حوّل $1 (أو 1,500 د.ع) إلى بطاقة الكي كارد التالية ثم أدخل رقم الوصل:</p>
+            </div>
+            <div class="qicard-box">
+                <div style="font-size:0.77rem; color:#fbbf24; font-weight:700;">💳 رقم بطاقة الكي كارد (QiCard)</div>
+                <div class="qicard-number" id="merchantQiCardDisplay">1882627332</div>
+                <button class="copy-btn" onclick="copyTextValue('merchantQiCardDisplay')">📋 نسخ الرقم</button>
+            </div>
+            <div class="form-group"><label>🧾 رقم عملية التحويل (الوصل):</label><input type="text" id="qiTxnRefInput" class="form-control" placeholder="TXN98451230" dir="ltr"></div>
+            <div class="form-group"><label>💳 آخر 4 أرقام من بطاقتك:</label><input type="text" id="qiSenderCardInput" class="form-control" placeholder="4512" dir="ltr"></div>
+            <button class="btn-primary" style="background:linear-gradient(135deg, #10b981, #059669);" onclick="processAutomaticQiCardActivation()">⚡ تفعيل الاشتراك أوتوماتيكياً (30 يوماً)</button>
         </div>
     </div>
-    <div class="pdf-viewer-sheet"><div id="pdfRenderArea" class="pdf-a4-page"></div></div>
-</div>
 
-<footer>
-    <p id="footerCreditText">تم التصميم والتطوير بواسطة <strong>إبراهيم إسماعيل</strong> | #Made_by_Ibrahim_Ismail</p>
-</footer>
+    <!-- ================= الواجهة الإدارية للمالك الرئيسي ================= -->
+    <div id="ownerDashboardModal" class="modal-overlay">
+        <div class="gate-box" style="max-width:650px;">
+            <div class="modal-top-nav">
+                <button class="modal-back-btn" onclick="closeOwnerDashboard()">🔙 رجوع</button>
+                <strong style="color:#f59e0b; font-size:0.9rem;">🛡️ الواجهة الإدارية الرئيسية</strong>
+                <button class="modal-close-x" onclick="closeOwnerDashboard()">✕</button>
+            </div>
+            <div class="owner-subtabs">
+                <button class="owner-subbtn active" onclick="switchOwnerTab('ownTabSubs', this)">💳 المشتركون</button>
+                <button class="owner-subbtn" onclick="switchOwnerTab('ownTabAdmins', this)">🛡️ إضافة أدمن</button>
+                <button class="owner-subbtn" onclick="switchOwnerTab('ownTabSettings', this)">⚡ الإرسال والكي كارد</button>
+            </div>
+
+            <div id="ownTabSubs" class="owner-panel active">
+                <div class="formula-box"><strong>💰 إجمالي المشتركين:</strong> <span id="ownerTotalPaidUsers" style="color:#34d399; font-weight:900;">0</span></div>
+                <div id="subscribersListContainer" style="max-height:240px; overflow-y:auto;"></div>
+            </div>
+
+            <div id="ownTabAdmins" class="owner-panel">
+                <div class="form-group"><label>➕ إضافة حساب Gmail كأدمن مساعد:</label><input type="email" id="newAdminEmailInput" class="form-control" placeholder="friend@gmail.com" dir="ltr"></div>
+                <button class="btn-primary" style="background:#f59e0b; color:#0f172a; margin-bottom:10px;" onclick="addNewSubAdminByEmail()">👑 منح صلاحيات الأدمن</button>
+                <div id="subAdminsListContainer"></div>
+            </div>
+
+            <div id="ownTabSettings" class="owner-panel">
+                <div style="background:rgba(16,185,129,0.12); border:1px solid #10b981; padding:10px; border-radius:10px; margin-bottom:10px;">
+                    <strong style="color:#34d399; font-size:0.83rem;">✅ الإرسال التلقائي الصامت لـ Gmail مفعّل وجاهز!</strong>
+                    <div class="form-group" style="margin-top:6px;"><label>Service ID:</label><input type="text" id="ejsServiceId" class="form-control" dir="ltr"></div>
+                    <div class="form-group"><label>Template ID:</label><input type="text" id="ejsTemplateId" class="form-control" dir="ltr"></div>
+                    <div class="form-group"><label>Public Key:</label><input type="text" id="ejsPublicKey" class="form-control" dir="ltr"></div>
+                    <button class="btn-primary" style="background:#0284c7; margin-bottom:8px;" onclick="saveEmailJsSettings()">💾 تحديث وحفظ مفاتيح Gmail</button>
+                </div>
+
+                <div class="form-group"><label>💳 رقم بطاقة الكي كارد:</label><input type="text" id="merchantCardEditInput" class="form-control" dir="ltr"></div>
+                <button class="btn-primary" style="background:#10b981; margin-bottom:10px;" onclick="saveMerchantSettings()">💾 حفظ الكي كارد</button>
+                <div class="form-group"><label>📢 إرسال تعميم عام:</label><input type="text" id="broadcastMsgInput" class="form-control"></div>
+                <div style="display:flex; gap:7px;">
+                    <button class="btn-primary" onclick="publishBroadcastCommand()">🚀 نشر التعميم</button>
+                    <button class="btn-primary" style="background:#334155;" onclick="clearBroadcastCommand()">🗑️ مسح</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- عارض PDF -->
+    <div id="pdfModal" class="modal-overlay">
+        <div class="modal-box">
+            <div style="background:#0f172a; padding:11px 15px; display:flex; justify-content:space-between; align-items:center;">
+                <strong id="pdfModalTitle" style="color:#22d3ee; font-size:0.9rem;">📄 معاينة PDF</strong>
+                <div style="display:flex; gap:7px;">
+                    <button style="background:#10b981; color:#fff; border:none; padding:5px 11px; border-radius:8px; font-weight:800; cursor:pointer;" onclick="downloadRealPdfFile()">📥 تنزيل PDF</button>
+                    <button class="modal-close-x" onclick="closePdfViewer()">✕</button>
+                </div>
+            </div>
+            <div class="pdf-sheet" id="pdfRenderArea"></div>
+        </div>
+    </div>
+
+    <footer>
+        <strong>أكاديمية الصيدلة والجرعات الذكية</strong> • المالك الرئيسي: <code>iboibo4422@gmail.com</code> • 1 مليلتر (mL) = 1 سي سي (CC)
+    </footer>
+
 <script>
     /* ================= 1. درع الحماية الشامل ضد الفيروسات وحقن الأكواد والاختراق (Cyber-Shield) ================= */
     const CyberShield = {
@@ -1009,7 +1325,7 @@
         },
         logSecurityIncident(reason, details) {
             try {
-                const logs = JSON.parse(localStorage.getItem("ai_pharm_audit_immutable_v14") || "[]");
+                const logs = JSON.parse(localStorage.getItem("ai_pharm_audit_immutable_v15") || "[]");
                 logs.unshift({
                     id: "SEC-" + Date.now(),
                     type: "security",
@@ -1019,7 +1335,7 @@
                     timestamp: new Date().toLocaleString('ar-IQ', { hour12: true }),
                     snapshot: null
                 });
-                localStorage.setItem("ai_pharm_audit_immutable_v14", JSON.stringify(logs));
+                localStorage.setItem("ai_pharm_audit_immutable_v15", JSON.stringify(logs));
                 updateAuditCounters();
             } catch (e) {}
         }
@@ -1049,25 +1365,32 @@
     })();
 
     const ROOT_ADMIN_EMAIL = "iboibo4422@gmail.com";
-    const _0xINTEGRITY_PEPPER = "IBRAHIM_PHARM_GMAIL_ONLY_2026_#9981_ULTRA";
+    const _0xINTEGRITY_PEPPER = "IBRAHIM_PHARM_GMAIL_VERIFIED_2026_#9981";
     const DEFAULT_QICARD_ID = "1882627332";
 
-    const STORAGE_KEY_USER = "ai_pharm_user_v14";
-    const STORAGE_KEY_DEVICE = "ai_pharm_dev_v14";
-    const STORAGE_KEY_DEVICE_ANCHOR = "ai_pharm_anchor_v14";
-    const STORAGE_KEY_MERCHANT_CARD = "ai_pharm_qicard_v14";
-    const STORAGE_KEY_EJS_CFG = "ai_pharm_emailjs_v14";
-    const STORAGE_KEY_SUBSCRIBERS = "ai_pharm_subs_v14";
-    const STORAGE_KEY_USED_TXNS = "ai_pharm_txns_v14";
-    const STORAGE_KEY_SUBADMINS = "ai_pharm_admins_v14";
-    const STORAGE_KEY_AUDIT_LOG = "ai_pharm_audit_immutable_v14";
-    const STORAGE_KEY_BROADCAST = "ai_pharm_broadcast_v14";
-    const STORAGE_KEY_CUSTOM_DATA = "ai_pharm_db_v14";
-    const STORAGE_KEY_LANG = "ai_pharm_lang_v14";
-    const STORAGE_KEY_COUNTRY = "ai_pharm_country_v14";
-    const STORAGE_KEY_FONT = "ai_pharm_font_v14";
-    const STORAGE_KEY_DESIGN = "ai_pharm_design_v14";
-    const STORAGE_KEY_LIGHTING = "ai_pharm_lighting_v14";
+    /* مفاتيح الإرسال الرسمي الصامت لـ Gmail المدمجة والمفعّلة تلقائياً */
+    const EMBEDDED_EJS_CONFIG = {
+        serviceId: "service_wh34him",
+        templateId: "template_oe63wyp",
+        publicKey: "gA6yjEm8576JYYzCe"
+    };
+
+    const STORAGE_KEY_USER = "ai_pharm_user_v15";
+    const STORAGE_KEY_DEVICE = "ai_pharm_dev_v15";
+    const STORAGE_KEY_DEVICE_ANCHOR = "ai_pharm_anchor_v15";
+    const STORAGE_KEY_MERCHANT_CARD = "ai_pharm_qicard_v15";
+    const STORAGE_KEY_EJS_CFG = "ai_pharm_emailjs_v15";
+    const STORAGE_KEY_SUBSCRIBERS = "ai_pharm_subs_v15";
+    const STORAGE_KEY_USED_TXNS = "ai_pharm_txns_v15";
+    const STORAGE_KEY_SUBADMINS = "ai_pharm_admins_v15";
+    const STORAGE_KEY_AUDIT_LOG = "ai_pharm_audit_immutable_v15";
+    const STORAGE_KEY_BROADCAST = "ai_pharm_broadcast_v15";
+    const STORAGE_KEY_CUSTOM_DATA = "ai_pharm_db_v15";
+    const STORAGE_KEY_LANG = "ai_pharm_lang_v15";
+    const STORAGE_KEY_COUNTRY = "ai_pharm_country_v15";
+    const STORAGE_KEY_FONT = "ai_pharm_font_v15";
+    const STORAGE_KEY_DESIGN = "ai_pharm_design_v15";
+    const STORAGE_KEY_LIGHTING = "ai_pharm_lighting_v15";
     const DAY_MS = 24 * 60 * 60 * 1000;
 
     let currentRoleState = { isRoot: false, isSubAdmin: false, canEditDrugs: false, actorLabel: "مستخدم" };
@@ -1497,23 +1820,23 @@
     /* ================= 6. التسجيل الرسمي عبر Gmail فقط + إرسال صامت في الخلفية بدون مغادرة الصفحة ================= */
     function getEmailJsConfig() {
         try {
-            return JSON.parse(localStorage.getItem(STORAGE_KEY_EJS_CFG) || "null") || {
-                serviceId: "",
-                templateId: "",
-                publicKey: ""
-            };
-        } catch (e) { return { serviceId: "", templateId: "", publicKey: "" }; }
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_EJS_CFG) || "null");
+            if (saved && saved.publicKey && saved.serviceId && saved.templateId) {
+                return saved;
+            }
+        } catch (e) {}
+        return EMBEDDED_EJS_CONFIG;
     }
 
     function saveEmailJsSettings() {
         const cfg = {
-            serviceId: document.getElementById('ejsServiceId').value.trim(),
-            templateId: document.getElementById('ejsTemplateId').value.trim(),
-            publicKey: document.getElementById('ejsPublicKey').value.trim()
+            serviceId: document.getElementById('ejsServiceId').value.trim() || EMBEDDED_EJS_CONFIG.serviceId,
+            templateId: document.getElementById('ejsTemplateId').value.trim() || EMBEDDED_EJS_CONFIG.templateId,
+            publicKey: document.getElementById('ejsPublicKey').value.trim() || EMBEDDED_EJS_CONFIG.publicKey
         };
         localStorage.setItem(STORAGE_KEY_EJS_CFG, JSON.stringify(cfg));
-        recordAdminAuditAction('edit', '📨 تم تفعيل مفاتيح الإرسال التلقائي لـ Gmail', `Service: ${cfg.serviceId}`);
-        alert("✅ تم حفظ مفاتيح الإرسال التلقائي! الآن سيصل رمز التحقق لأي مستخدم في تطبيق Gmail بالخلفية بدون مغادرة التطبيق.");
+        recordAdminAuditAction('edit', '📨 تم تحديث مفاتيح الإرسال التلقائي لـ Gmail', `Service: ${cfg.serviceId}`);
+        alert("✅ تم حفظ وتفعيل الإرسال التلقائي لـ Gmail بنجاح!");
     }
 
     function showGmailGateError(msg) {
@@ -1538,7 +1861,6 @@
             return;
         }
 
-        // إذا كتب المستخدم @gmail.com يدوياً نقوم بتنظيفها واستخدام النطاق الرسمي @gmail.com فقط
         if (rawUser.includes('@')) {
             if (!rawUser.endsWith('@gmail.com')) {
                 showGmailGateError("⛔ عذراً، هذا النظام يدعم حسابات <strong>Gmail (@gmail.com)</strong> فقط. لا يُسمح بـ Yahoo أو Hotmail أو غيرها.");
@@ -1547,7 +1869,6 @@
             rawUser = rawUser.replace(/@gmail\.com$/, '');
         }
 
-        // التحقق من صيغة اسم مستخدم Gmail الصحيحة (حروف إنجليزية، أرقام، نقاط فقط)
         if (!/^[a-z0-9.]{3,30}$/.test(rawUser) || rawUser.startsWith('.') || rawUser.endsWith('.') || rawUser.includes('..')) {
             showGmailGateError("⚠️ اسم مستخدم Gmail غير صالح. استخدم حروفاً إنجليزية وأرقاماً ونقاطاً فقط.");
             return;
@@ -1556,16 +1877,10 @@
         const fullGmail = `${rawUser}@gmail.com`;
         const ejs = getEmailJsConfig();
 
-        if (!ejs.publicKey || !ejs.serviceId || !ejs.templateId || typeof emailjs === 'undefined') {
-            showGmailGateError("⚙️ <strong>تنبيه للمالك:</strong> يرجى إدخال مفاتيح <code>EmailJS</code> المجانية في (الواجهة الإدارية -> الإرسال والكي كارد) لتفعيل الإرسال التلقائي الصامت إلى Gmail في الخلفية دون مغادرة التطبيق.");
-            return;
-        }
-
         const btn = document.getElementById('btnSendSilentGmailOtp');
         btn.disabled = true;
         btn.innerText = "⏳ جاري إرسال رمز التحقق إلى تطبيق Gmail في الخلفية...";
 
-        // توليد كود آمن مشفر (لا يظهر في الصفحة ولا يخرج المستخدم من البرنامج)
         const arr = new Uint32Array(1);
         crypto.getRandomValues(arr);
         const otpCode = String(100000 + (arr[0] % 900000));
@@ -1576,6 +1891,8 @@
             await emailjs.send(ejs.serviceId, ejs.templateId, {
                 to_email: fullGmail,
                 user_email: fullGmail,
+                email: fullGmail,
+                name: "أكاديمية الصيدلة الذكية",
                 otp_code: otpCode,
                 app_name: "أكاديمية الصيدلة الذكية (AI Pharmacy Academy)"
             });
@@ -1595,7 +1912,7 @@
             document.getElementById('verifyOtpInput').focus();
         } catch (err) {
             console.error("Silent Gmail Delivery Error:", err);
-            showGmailGateError("❌ تعذر إرسال الرمز إلى سيرفر Gmail حالياً. تأكد من اتصال الإنترنت وصحة مفاتيح EmailJS في لوحة المالك.");
+            showGmailGateError("❌ تعذر إرسال الرمز حالياً. تأكد من اتصال الإنترنت أو من ضبط حقل To Email في EmailJS على {{to_email}}.");
         } finally {
             btn.disabled = false;
             btn.innerText = "📨 إرسال رمز التحقق إلى تطبيق Gmail";
