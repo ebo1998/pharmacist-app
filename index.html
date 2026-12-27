@@ -5,165 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' https: data: blob:; img-src 'self' data: https: blob:;" />
   <title>أكاديمية الصيدلة والجرعات الذكية | إبراهيم إسماعيل</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;700;800&family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg-main: #0b1120;
-      --bg-card: #131c31;
-      --bg-input: #0f172a;
-      --bg-sub: #0f172a;
-      --primary: #06b6d4;
-      --secondary: #8b5cf6;
-      --accent: #10b981;
-      --warning: #f59e0b;
-      --danger: #f43f5e;
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --border: rgba(148, 163, 184, 0.22);
-      --app-font: 'Cairo', sans-serif;
-      --card-radius: 16px;
-    }
-    body.mode-day {
-      --bg-main: #f0f4f8;
-      --bg-card: #ffffff;
-      --bg-input: #f8fafc;
-      --bg-sub: #e2e8f0;
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --border: rgba(15, 23, 42, 0.16);
-    }
-    @keyframes rainbowShift {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-    body.mode-rainbow {
-      background: linear-gradient(125deg, #0f172a, #1e1b4b, #311042, #064e3b, #0c4a6e, #3b0764) !important;
-      background-size: 400% 400% !important;
-      animation: rainbowShift 14s ease infinite !important;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--app-font); -webkit-tap-highlight-color: transparent; }
-    html, body {
-      width: 100%; max-width: 100%; overflow-x: hidden !important;
-      background-color: var(--bg-main); color: var(--text-main);
-      line-height: 1.65; padding-bottom: 50px;
-      transition: background-color 0.3s ease, color 0.3s ease;
-    }
 
-    /* الشريط العلوي */
-    .top-app-bar {
-      position: sticky; top: 0; z-index: 950;
-      background: rgba(11, 17, 32, 0.94); backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border); padding: 8px 12px;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    }
-    body.mode-day .top-app-bar { background: rgba(255, 255, 255, 0.95); }
-    .menu-btn {
-      background: rgba(6, 182, 212, 0.15); border: 1px solid rgba(6, 182, 212, 0.45);
-      color: var(--primary); padding: 6px 12px; border-radius: 10px;
-      font-weight: 800; font-size: 0.82rem; cursor: pointer;
-    }
-    .clock-chip {
-      background: rgba(139, 92, 246, 0.16); border: 1px solid rgba(139, 92, 246, 0.4);
-      color: #c4b5fd; padding: 4px 10px; border-radius: 20px;
-      font-size: 0.74rem; font-weight: 800; direction: ltr;
-    }
-    body.mode-day .clock-chip { color: #5b21b6; }
-
-    /* القائمة الجانبية */
-    .settings-backdrop { display: none; position: fixed; inset: 0; background: rgba(2,6,23,0.72); z-index: 1990; }
-    .settings-backdrop.open { display: block; }
-    .settings-drawer {
-      position: fixed; top: 0; right: -100%; width: min(325px, 88vw); height: 100vh;
-      background: var(--bg-card); border-left: 1px solid var(--border); z-index: 2000;
-      padding: 16px; display: flex; flex-direction: column; gap: 11px; overflow-y: auto;
-      transition: right 0.3s ease;
-    }
-    .settings-drawer.open { right: 0; }
-    html[dir="ltr"] .settings-drawer { right: auto; left: -100%; border-left: none; border-right: 1px solid var(--border); transition: left 0.3s ease; }
-    html[dir="ltr"] .settings-drawer.open { left: 0; }
-    .drawer-section { background: var(--bg-sub); border: 1px solid var(--border); border-radius: 12px; padding: 10px; }
-    .drawer-section label { display: block; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 5px; font-weight: 700; }
-    .drawer-select { width: 100%; background: var(--bg-card); border: 1px solid var(--border); color: var(--text-main); padding: 8px; border-radius: 8px; font-weight: 700; font-size: 0.84rem; }
-    .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .mode-pill { background: var(--bg-card); border: 1px solid var(--border); color: var(--text-main); padding: 7px; border-radius: 8px; font-size: 0.78rem; font-weight: 800; cursor: pointer; }
-    .mode-pill.active { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; border-color: transparent; }
-
-    /* الهيدر */
-    header {
-      background: linear-gradient(135deg, rgba(6, 182, 212, 0.16), rgba(139, 92, 246, 0.16));
-      border-bottom: 1px solid var(--border); padding: 16px 14px 20px; text-align: center;
-    }
-    .badge { display: inline-block; background: rgba(6, 182, 212, 0.15); color: var(--primary); border: 1px solid rgba(6, 182, 212, 0.35); padding: 3px 12px; border-radius: 20px; font-size: 0.73rem; font-weight: 800; margin-bottom: 6px; }
-    header h1 { font-size: clamp(1.25rem, 4.5vw, 1.85rem); font-weight: 900; background: linear-gradient(to left, #22d3ee, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 4px; }
-    header p { color: var(--text-muted); font-size: 0.83rem; max-width: 780px; margin: 0 auto 12px; }
-
-    /* التبويبات والحاوية */
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 12px; }
-    .nav-tabs { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: -12px auto 16px; position: relative; z-index: 10; }
-    .tab-btn { background: var(--bg-card); color: var(--text-muted); border: 1px solid var(--border); padding: 8px 12px; border-radius: 12px; font-size: 0.8rem; font-weight: 800; cursor: pointer; transition: 0.2s; }
-    .tab-btn.active { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; border-color: transparent; box-shadow: 0 4px 12px rgba(6, 182, 212, 0.25); }
-
-    .section-content { display: none; animation: fadeIn 0.25s ease; }
-    .section-content.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
-
-    /* الكروت والعناصر */
-    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--card-radius); padding: 15px; margin-bottom: 14px; }
-    .card-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
-    .card-title { font-size: 1.03rem; font-weight: 800; color: var(--primary); }
-    .search-box { width: 100%; background: var(--bg-input); border: 1px solid var(--border); color: var(--text-main); padding: 10px 14px; border-radius: 10px; font-size: 0.88rem; margin-bottom: 12px; outline: none; }
-    .search-box:focus { border-color: var(--primary); }
-
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
-    .mini-card { background: var(--bg-sub); border: 1px solid var(--border); border-radius: 11px; padding: 11px; font-size: 0.86rem; }
-    .mini-card strong { color: var(--primary); display: block; margin-bottom: 3px; font-size: 0.92rem; }
-
-    /* خلطاتي الخاصة والصور */
-    .case-img { width: 100%; max-height: 240px; object-fit: cover; border-radius: 12px; margin-bottom: 12px; border: 1px solid var(--border); }
-    .step { background: var(--bg-sub); border-inline-start: 4px solid var(--primary); border-radius: 9px; padding: 10px 12px; margin-bottom: 9px; font-size: 0.86rem; }
-    .step h4 { color: var(--text-main); margin-bottom: 3px; font-size: 0.94rem; }
-    .brands { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; align-items: center; }
-    .brand-tag { background: var(--bg-card); border: 1px solid var(--border); padding: 3px 8px; border-radius: 7px; font-size: 0.77rem; display: inline-flex; align-items: center; gap: 6px; }
-    .brand-thumb { width: 32px; height: 32px; border-radius: 5px; object-fit: cover; border: 1px solid var(--border); }
-
-    .note-box { background: rgba(244, 63, 94, 0.14); border: 1px solid rgba(244, 63, 94, 0.4); border-inline-start: 4px solid var(--danger); color: #fda4af; padding: 10px 12px; border-radius: 9px; font-size: 0.84rem; margin-top: 9px; font-weight: 700; }
-    body.mode-day .note-box { color: #be123c; }
-    .warn-box { background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.4); border-inline-start: 4px solid var(--warning); color: #fcd34d; padding: 10px 12px; border-radius: 9px; font-size: 0.84rem; margin-top: 9px; font-weight: 700; }
-    body.mode-day .warn-box { color: #b45309; }
-
-    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .copy-btn { background: var(--primary); color: #fff; border: none; padding: 5px 11px; border-radius: 8px; font-size: 0.76rem; font-weight: 800; cursor: pointer; }
-    .print-btn { background: var(--accent); color: #fff; border: none; padding: 5px 11px; border-radius: 8px; font-size: 0.76rem; font-weight: 800; cursor: pointer; }
-    .result-box { margin-top: 12px; background: rgba(16, 185, 129, 0.14); border: 2px solid var(--accent); border-radius: 12px; padding: 14px; text-align: center; }
-    .result-main { font-size: 1.65rem; font-weight: 900; color: var(--accent); }
-
-    footer { text-align: center; padding: 20px 12px; font-size: 0.83rem; color: var(--text-muted); border-top: 1px solid var(--border); margin-top: 24px; }
-    footer strong { color: var(--primary); }
-
-    /* الطباعة الحرارية */
-    @media print {
-      body * { visibility: hidden; }
-      #printArea, #printArea * { visibility: visible; }
-      #printArea { position: absolute; left: 0; top: 0; width: 100%; background: #fff; color: #000; padding: 10px; font-size: 13px; }
-    }
-  </style>
+  <!-- ربط ملف التصميم -->
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
+  <!-- الشريط العلوي -->
   <div class="top-app-bar">
     <button class="menu-btn" onclick="toggleDrawer()">⚙️ الإعدادات</button>
     <div class="clock-chip" id="liveClock">--:--</div>
   </div>
 
+  <!-- القائمة الجانبية للإعدادات -->
   <div class="settings-backdrop" id="backdrop" onclick="toggleDrawer()"></div>
   <div class="settings-drawer" id="drawer">
     <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:8px;">
       <strong style="color:var(--primary)">⚙️ الإعدادات والتخصيص</strong>
       <button class="copy-btn" style="background:var(--danger)" onclick="toggleDrawer()">🔙 رجوع</button>
     </div>
+
     <div class="drawer-section">
       <label>🌐 اللغة (5 لغات):</label>
       <select class="drawer-select" id="langSelect" onchange="applyLang(this.value)">
@@ -174,19 +39,22 @@
         <option value="en">English</option>
       </select>
     </div>
+
     <div class="drawer-section">
       <label>🌓 وضع الإضاءة:</label>
       <div class="mode-grid">
-        <button class="mode-pill" onclick="setMode('day')">☀️ نهاري</button>
-        <button class="mode-pill active" onclick="setMode('night')">🌙 ليلي</button>
-        <button class="mode-pill" onclick="setMode('rainbow')">🌈 راينبو</button>
-        <button class="mode-pill" onclick="setMode('auto')">🕒 تلقائي</button>
+        <button class="mode-pill" data-mode="day" onclick="setMode('day')">☀️ نهاري</button>
+        <button class="mode-pill active" data-mode="night" onclick="setMode('night')">🌙 ليلي</button>
+        <button class="mode-pill" data-mode="rainbow" onclick="setMode('rainbow')">🌈 راينبو</button>
+        <button class="mode-pill" data-mode="auto" onclick="setMode('auto')">🕒 تلقائي</button>
       </div>
     </div>
+
     <div class="drawer-section">
       <label>🎨 تصميم وألوان الصفحة:</label>
       <select class="drawer-select" id="designSelect" onchange="applyDesign(this.value)"></select>
     </div>
+
     <div class="drawer-section">
       <label>✍️ نوع الخط:</label>
       <select class="drawer-select" id="fontSelect" onchange="applyFont(this.value)">
@@ -198,12 +66,14 @@
     </div>
   </div>
 
+  <!-- الهيدر الرئيسي -->
   <header>
     <span class="badge" id="hdrBadge">✨ AI PHARMACY ASSISTANT • نظام الحساب الميداني (1 مل = 1 سي سي)</span>
     <h1 id="hdrTitle">أكاديمية الصيدلة والجرعات الذكية</h1>
     <p id="hdrSub">حساب الجرعات والمغذيات • خلطاتي الخاصة بالصور • أدوية الحمل • 24 Class • المراحل الدراسية • المواعيد والفيتامينات</p>
   </header>
 
+  <!-- المحتوى الرئيسي والتبويبات -->
   <div class="container">
     <div class="nav-tabs">
       <button class="tab-btn active" onclick="openTab('tabDosage', this)" id="tDosage">🧮 الجرعات والمغذيات</button>
@@ -249,7 +119,7 @@
     <!-- 2. خلطاتي الخاصة -->
     <div id="tabMixes" class="section-content">
       <div class="warn-box" style="margin-bottom:12px;">
-        🖼️ <strong>ملاحظة الصور:</strong> لعرض الصور الفعلية داخل الكروت على GitHub Pages، ضع صورك داخل مجلد باسم <code>images</code> بجانب ملف <code>index.html</code> (مثل <code>eczema.jpg</code>, <code>tinea.jpg</code>, <code>pigmentation.jpg</code>, <code>fungal.jpg</code>, <code>vitiligo.jpg</code>, <code>scabies.jpg</code>, <code>diaper.jpg</code>).
+        🖼️ <strong>ملاحظة الصور:</strong> لعرض الصور الفعلية داخل الكروت، ضع صورك داخل مجلد <code>images</code> بجانب ملف <code>index.html</code> (<code>eczema.jpg</code>, <code>tinea.jpg</code>, <code>pigmentation.jpg</code>, <code>fungal.jpg</code>, <code>vitiligo.jpg</code>, <code>scabies.jpg</code>, <code>diaper.jpg</code>).
       </div>
       <input type="text" class="search-box" id="mixSearch" placeholder="ابحث في خلطاتي الخاصة (اكزيما، سعفة، تصبغات، فطريات، بهاق، جرب، مشك)..." />
       <div id="mixesContainer"></div>
@@ -291,20 +161,26 @@
         <div class="card-header"><div class="card-title">🕒 أوقات الأدوية اليومية</div></div>
         <div class="grid-2" id="dailySlotsGrid"></div>
       </div>
+
       <div class="card">
         <div class="card-header"><div class="card-title">⏱️ أوقات تناول الفيتامينات والمعادن للرياضيين</div></div>
         <div class="grid-2" id="timingGrid"></div>
         <div class="warn-box">✅ المكمل اسمه مكمل وليس بديلاً عن الأكل؛ تجنب أخذ كل شيء مرة واحدة.</div>
       </div>
+
       <div class="card">
         <div class="card-header"><div class="card-title">💡 معلومة طبية: حمض الترانيكساميك (Tranexamic Acid)</div></div>
-        <p style="font-size:0.89rem; color:var(--text-muted);">يُستخدم في أغلب حالات النزيف (Bleeding) عند النساء وتكتبه معظم طبيبات النسائية؛ بالصدفة لاحظ العلماء أنه يصفي البشرة ويفتحها، فدخل عالم العناية بالبشرة (Skincare) وتتوفر حالياً سيرومات للتصبغات تحتوي عليه.</p>
+        <p style="font-size:0.89rem; color:var(--text-muted);">
+          يُستخدم في أغلب حالات النزيف (Bleeding) عند النساء وتكتبه معظم طبيبات النسائية؛ بالصدفة لاحظ العلماء أنه يصفي البشرة ويفتحها، فدخل عالم العناية بالبشرة (Skincare) وتتوفر حالياً سيرومات للتصبغات تحتوي عليه.
+        </p>
       </div>
+
       <div class="card">
         <div class="card-header"><div class="card-title">❓ أسئلة وأجوبة — الأسباب والعلاج (16 عرضاً)</div></div>
         <input type="text" class="search-box" id="qaSearch" placeholder="ابحث عن عرض (تعب، قشرة، تنميل، تشنج، أظافر...)..." />
         <div class="grid-2" id="qaGrid"></div>
       </div>
+
       <div class="card">
         <div class="card-header"><div class="card-title">🧬 دليل أنواع الفيتامينات (الذائبة في الماء والدهون + المكملات)</div></div>
         <div class="grid-2" id="vitGrid"></div>
@@ -312,329 +188,21 @@
     </div>
   </div>
 
+  <!-- منطقة الطباعة الحرارية -->
   <div id="printArea" style="display:none;"></div>
 
   <footer>
     صنع من قبل <strong>إبراهيم إسماعيل</strong> • #made_by_Ibrahim_Ismail<br>
     <span style="font-size:0.76rem;">هذا الدليل مرجعي مساعد ولا يغني عن تقييم الطبيب المختص.</span>
   </footer>
-  <script>
-    /* ======= 1. الساعة والإعدادات واللغات الخمس ======= */
-    function updateClock() {
-      const now = new Date();
-      document.getElementById('liveClock').textContent = now.toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit' });
-    }
-    setInterval(updateClock, 1000); updateClock();
 
-    function toggleDrawer() {
-      document.getElementById('drawer').classList.toggle('open');
-      document.getElementById('backdrop').classList.toggle('open');
-    }
-    function setMode(mode) {
-      document.body.classList.remove('mode-day', 'mode-rainbow');
-      if (mode === 'day') document.body.classList.add('mode-day');
-      else if (mode === 'rainbow') document.body.classList.add('mode-rainbow');
-      else if (mode === 'auto') {
-        const h = new Date().getHours();
-        if (h >= 6 && h < 18) document.body.classList.add('mode-day');
-      }
-    }
-    function applyFont(f) { document.documentElement.style.setProperty('--app-font', f); }
-
-    const designs = [
-      { name: "1. السماوي الداكن (Cyber Teal)", bg: "#0b1120", card: "#131c31", pri: "#06b6d4", sec: "#8b5cf6" },
-      { name: "2. الزمردي الطبي (Medical Emerald)", bg: "#061814", card: "#0d2822", pri: "#10b981", sec: "#0ea5e9" },
-      { name: "3. الملكي البنفسجي (Royal Amethyst)", bg: "#120b24", card: "#1d1338", pri: "#a855f7", sec: "#ec4899" },
-      { name: "4. الذهبي الفاخر (Obsidian Gold)", bg: "#111111", card: "#1c1917", pri: "#f59e0b", sec: "#d97706" },
-      { name: "5. الأزرق المحيطي (Deep Ocean)", bg: "#071326", card: "#0f2342", pri: "#38bdf8", sec: "#2563eb" }
-    ];
-    document.getElementById('designSelect').innerHTML = designs.map((d, i) => `<option value="${i}">${d.name}</option>`).join('');
-    function applyDesign(i) {
-      const d = designs[i] || designs[0];
-      document.documentElement.style.setProperty('--bg-main', d.bg);
-      document.documentElement.style.setProperty('--bg-card', d.card);
-      document.documentElement.style.setProperty('--primary', d.pri);
-      document.documentElement.style.setProperty('--secondary', d.sec);
-    }
-
-    const i18n = {
-      ar: { dir:"rtl", title:"أكاديمية الصيدلة والجرعات الذكية", tDosage:"🧮 الجرعات والمغذيات", tMixes:"🧪 خلطاتي الخاصة (7)", tPreg:"🤰 أدوية الحمل", tClasses:"🧬 24 Class", tStudy:"🎓 الدراسة (5 مراحل)", tSched:"🕒 المواعيد والفيتامينات" },
-      ckb: { dir:"rtl", title:"ئەکادیمیای دەرمانسازی و ژەمی زیرەک", tDosage:"🧮 ژەم و موغەزی", tMixes:"🧪 تێکەڵەکانم (7)", tPreg:"🤰 دەرمانی دووگیانی", tClasses:"🧬 24 کڵاس", tStudy:"🎓 خوێندن (٥ قۆناغ)", tSched:"🕒 کات و ڤیتامین" },
-      kmr: { dir:"rtl", title:"ئەکادیمیا دەرمانسازیێ و ژەمێن زیرەک", tDosage:"🧮 ژەم و موغەزی", tMixes:"🧪 تێکەڵێن من (7)", tPreg:"🤰 دەرمانێن دووگیانیێ", tClasses:"🧬 24 کڵاس", tStudy:"🎓 خواندن (٥ قۆناغ)", tSched:"🕒 دەم و ڤیتامین" },
-      tr: { dir:"ltr", title:"Akıllı Eczacılık ve Dozaj Akademisi", tDosage:"🧮 Dozaj & IV", tMixes:"🧪 Özel Karışımlar (7)", tPreg:"🤰 Gebelik İlaçları", tClasses:"🧬 24 Sınıf", tStudy:"🎓 Eğitim (5 Yıl)", tSched:"🕒 Saatler & Vitamin" },
-      en: { dir:"ltr", title:"Smart Pharmacy & Dosage Academy", tDosage:"🧮 Dosage & IV", tMixes:"🧪 My Mixes (7)", tPreg:"🤰 Pregnancy Safe", tClasses:"🧬 24 Classes", tStudy:"🎓 Study (5 Years)", tSched:"🕒 Timing & Vitamins" }
-    };
-    function applyLang(l) {
-      const t = i18n[l] || i18n.ar;
-      document.documentElement.dir = t.dir;
-      document.documentElement.lang = l;
-      document.getElementById('hdrTitle').textContent = t.title;
-      document.getElementById('tDosage').textContent = t.tDosage;
-      document.getElementById('tMixes').textContent = t.tMixes;
-      document.getElementById('tPreg').textContent = t.tPreg;
-      document.getElementById('tClasses').textContent = t.tClasses;
-      document.getElementById('tStudy').textContent = t.tStudy;
-      document.getElementById('tSched').textContent = t.tSched;
-    }
-
-    function openTab(id, btn) {
-      document.querySelectorAll('.section-content').forEach(s => s.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-      btn.classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function copyText(txt, btn) {
-      navigator.clipboard.writeText(txt).then(() => {
-        const old = btn.textContent; btn.textContent = '✅ تم النسخ';
-        setTimeout(() => btn.textContent = old, 1400);
-      });
-    }
-    function printReceipt(title, body) {
-      const area = document.getElementById('printArea');
-      area.style.display = 'block';
-      area.innerHTML = `<h3 style="text-align:center;border-bottom:1px dashed #000;padding-bottom:6px;">${title}</h3><pre style="white-space:pre-wrap;font-family:inherit;margin-top:8px;">${body}</pre><p style="text-align:center;margin-top:10px;border-top:1px dashed #000;padding-top:6px;font-size:11px;">صنع من قبل إبراهيم إسماعيل</p>`;
-      window.print();
-      area.style.display = 'none';
-    }
-
-    /* ======= 2. الجرعات والمغذيات ======= */
-    const ivData = [
-      { n:"باراسيتامول وريدي (Paracetamol IV)", d:"الوزن × 1.5 مل (1 مل = 1 سي سي) — أقصى جرعة 15 ملغ/كغ" },
-      { n:"ميترونيدازول وريدي (Metronidazole IV)", d:"الوزن × 2 مل (1 مل = 1 سي سي) — أو 1.5 مل/كغ للجرعة القياسية" }
-    ];
-    document.getElementById('ivGrid').innerHTML = ivData.map(x => `<div class="mini-card"><strong>${x.n}</strong>${x.d}</div>`).join('');
-
-    const syrups = [
-      { id:"p120", n:"باراسيتامول (Paracetamol) 120mg/5ml", f:50/120, eq:"(5×10×الوزن)÷120", t:"كل 6 ساعات عند اللزوم" },
-      { id:"p250", n:"باراسيتامول (Paracetamol) 250mg/5ml", f:50/250, eq:"(5×10×الوزن)÷250", t:"كل 6 ساعات عند اللزوم" },
-      { id:"m125", n:"ميترونيدازول (Metronidazole) 125mg/5ml", f:0.4, eq:"الوزن × 0.4", t:"كل 8 ساعات (3 مرات باليوم)" },
-      { id:"m250", n:"ميترونيدازول (Metronidazole) 250mg/5ml", f:0.25, eq:"الوزن × 0.25", t:"كل 8 ساعات (3 مرات باليوم)" },
-      { id:"cefix", n:"سيفيكسيم (Cefixime) 100mg/5ml", f:0.4, eq:"الوزن × 0.4", t:"مرة واحدة باليوم" },
-      { id:"ibu100", n:"بروفين (Ibuprofen) 100mg/5ml", f:0.5, eq:"الوزن ÷ 2 (أو × 0.25 للخفيفة)", t:"كل 8 ساعات" },
-      { id:"ibu200", n:"بروفين (Ibuprofen) 200mg/5ml", f:0.25, eq:"الوزن ÷ 4", t:"كل 8 ساعات" },
-      { id:"azi200", n:"أزيثرومايسين (Azithromycin) 200mg/5ml", f:0.25, eq:"الوزن × 0.25", t:"مرة واحدة باليوم (3 أيام)" },
-      { id:"azi300", n:"أزيثرومايسين (Azithromycin) 300mg/5ml", f:0.167, eq:"الوزن × 0.167", t:"مرة واحدة باليوم (3 أيام)" },
-      { id:"aug156", n:"أوكمنتين (Augmentin) 156mg/5ml", f:0.533, eq:"الوزن × 0.533", t:"كل 8 ساعات" },
-      { id:"aug312", n:"أوكمنتين (Augmentin) 312mg/5ml", f:0.266, eq:"الوزن × 0.266 (تم التصحيح)", t:"كل 8 ساعات" },
-      { id:"aug228", n:"أوكمنتين (Augmentin) 228mg/5ml", f:0.5, eq:"الوزن × 0.5", t:"كل 12 ساعة" },
-      { id:"aug457", n:"أوكمنتين (Augmentin) 457mg/5ml", f:0.28, eq:"الوزن × 0.28", t:"كل 12 ساعة" },
-      { id:"amox125", n:"أموكسيسيلين (Amoxicillin) 125mg/5ml", f:0.4, eq:"الوزن × 0.4", t:"كل 8 ساعات" },
-      { id:"amox250", n:"أموكسيسيلين (Amoxicillin) 250mg/5ml", f:0.2, eq:"الوزن × 0.2", t:"كل 8 ساعات" },
-      { id:"cefdin", n:"سيفدينير (Cefdinir) 125mg/5ml", f:0.28, eq:"الوزن × 0.28", t:"كل 12 ساعة (مرتان باليوم)" },
-      { id:"ceph125", n:"سيفاليكسين (Cephalexin) 125mg/5ml", f:0.66, eq:"الوزن × 0.66 (تم التصحيح)", t:"كل 8 ساعات" },
-      { id:"ceph250", n:"سيفاليكسين (Cephalexin) 250mg/5ml", f:0.33, eq:"الوزن × 0.33 (تم التصحيح)", t:"كل 8 ساعات" },
-      { id:"cefadr", n:"سيفادروكسيل (Cefadroxil) 250mg/5ml", f:0.6, eq:"الوزن × 0.6", t:"كل 12 ساعة" },
-      { id:"cefac125", n:"سيفاكلور (Cefaclor) 125mg/5ml", f:0.24, eq:"الوزن × 0.24", t:"كل 8 ساعات" },
-      { id:"cefac250", n:"سيفاكلور (Cefaclor) 250mg/5ml", f:0.12, eq:"الوزن × 0.12", t:"كل 8 ساعات" },
-      { id:"cefur125", n:"سيفيوروكزيم (Cefuroxime) 125mg/5ml", f:0.4, eq:"الوزن × 0.4", t:"كل 12 ساعة" },
-      { id:"cefur250", n:"سيفيوروكزيم (Cefuroxime) 250mg/5ml", f:0.2, eq:"الوزن × 0.2", t:"كل 12 ساعة" },
-      { id:"cefp50", n:"سيفبودوكسيم (Cefpodoxime) 50mg/5ml", f:0.5, eq:"الوزن × 0.5", t:"كل 12 ساعة" },
-      { id:"cefp100", n:"سيفبودوكسيم (Cefpodoxime) 100mg/5ml", f:0.25, eq:"الوزن × 0.25", t:"كل 12 ساعة" },
-      { id:"clari", n:"كلاريثروميسين (Clarithromycin) 125mg/5ml", f:0.3, eq:"الوزن × 0.3", t:"كل 12 ساعة" },
-      { id:"eryth", n:"إريثرومايسين (Erythromycin) 200mg/5ml", f:0.25, eq:"الوزن × 0.25", t:"كل 6 ساعات" },
-      { id:"novom", n:"No-Vomit (دومبيريدون) 5mg/5ml", f:0.2, eq:"الوزن × 0.2", t:"كل 8 ساعات قبل الأكل" },
-      { id:"ondan", n:"⭐ أوندانسيترون (Zofran) 4mg/5ml", f:0.187, eq:"0.15 ملغ/كغ", t:"كل 8 ساعات للقيء الشديد" },
-      { id:"cetir", n:"⭐ سيتريزين شراب (Cetirizine) 5mg/5ml", f:0.25, eq:"2.5 مل (2-5س) / 5-10 مل (+6س)", t:"مرة ليلاً للحساسية" },
-      { id:"lorat", n:"⭐ لوراتادين شراب (Loratadine) 5mg/5ml", f:0.2, eq:"5 مل (<30كغ) / 10 مل (>30كغ)", t:"مرة باليوم" },
-      { id:"ambrox", n:"⭐ أمبروكسول (Ambroxol) 15mg/5ml", f:0.2, eq:"2.5-5 مل حسب العمر", t:"مذيب بلغم بعد الأكل" }
-    ];
-    const ds = document.getElementById('drugSelect');
-    syrups.forEach(s => ds.innerHTML += `<option value="${s.id}">${s.n}</option>`);
-    function calcDose() {
-      const w = parseFloat(document.getElementById('childWeight').value) || 0;
-      const s = syrups.find(x => x.id === ds.value);
-      const ml = (w * s.f).toFixed(2);
-      const txt = `${s.n}\nالوزن: ${w} كغ\nالجرعة: ${ml} مل (سي سي)\nالوقت: ${s.t}`;
-      document.getElementById('calcResult').innerHTML = `
-        <div class="result-main">${ml} مل (cc)</div>
-        <div style="font-weight:700;margin:4px 0;">${s.t}</div>
-        <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:8px;">المعادلة: ${s.eq}</div>
-        <div class="btn-row" style="justify-content:center;">
-          <button class="copy-btn" onclick='copyText(${JSON.stringify(txt)}, this)'>📋 نسخ الجرعة</button>
-          <button class="print-btn" onclick='printReceipt("جرعة طفل", ${JSON.stringify(txt)})'>🖨️ طباعة</button>
-        </div>`;
-    }
-    document.getElementById('childWeight').addEventListener('input', calcDose);
-    ds.addEventListener('change', calcDose); calcDose();
-
-    function renderSyrups(q='') {
-      document.getElementById('syrupGrid').innerHTML = syrups.filter(s=>s.n.toLowerCase().includes(q.toLowerCase())).map(s=>`<div class="mini-card"><strong>${s.n}</strong>المعادلة: ${s.eq}<br><small style="color:var(--text-muted)">${s.t}</small></div>`).join('');
-    }
-    renderSyrups();
-    document.getElementById('syrupSearch').addEventListener('input', e=>renderSyrups(e.target.value));
-
-    /* ======= 3. خلطاتي الخاصة (7 خلطات + صور الحالة والأدوية) ======= */
-    const mixes = [
-      { t:"1. علاج الأكزيما (Eczema Treatment)", img:"images/eczema.jpg", s:[
-        {h:"كريم هايدروكورتيزون 1% (Hydrocortisone)", p:"طبقة خفيفة مرة أو مرتين باليوم لمدة 5-7 أيام.", b:["HYDROCORTISONE-MDI 1% (15g)"]},
-        {h:"حب سيتريزين 10 ملغ (Cetirizine)", p:"حبة واحدة ليلاً لمدة 5-7 أيام.", b:["Zetrizin 10"]},
-        {h:"كريم مرطب (Moisturizing Cream)", p:"مرتان باليوم وخاصة بعد الاستحمام.", b:["CeraVe","Bioderma Atoderm","NIVEA Creme","COSRX Snail 92"]},
-        {h:"كلامين لوشن (Calamine Lotion)", p:"2-3 مرات باليوم لتهدئة الحكة.", b:["Elegant CALARISE (100ml)"]}
-      ], n:"⚠️ ممنوع الحليب ومشتقات الألبان كلها، والبهارات، والبيبسي ومشتقاتها حتى اكتمال المعالجة." },
-      { t:"2. علاج سعفة الرأس (Tinea Capitis)", img:"images/tinea.jpg", s:[
-        {h:"حب تيربينافين 250 ملغ (Terbinafine)", p:"حبة واحدة مرة واحدة باليوم لمدة 4-6 أسابيع.", b:["Terbina 250 (السعد)"]},
-        {h:"شامبو كيتوكونازول 2% (Ketoconazole)", p:"من 3 إلى 4 مرات بالأسبوع حتى 4 أسابيع.", b:["KETORAL 2% (bilim)","Ketonaz 2% (Pharmaline)"]},
-        {h:"حب سيتريزين 10 ملغ (Cetirizine)", p:"حبة واحدة ليلاً عند زيادة الحكة.", b:["Zetrizin 10"]}
-      ], n:"⚠️ يجب تنظيف المشط وغطاء وسادة النوم بانتظام لتجنب تكرار العدوى." },
-      { t:"3. علاج تصبغات بشرة الوجه", img:"images/pigmentation.jpg", s:[
-        {h:"حمض الأزيليك 10% (Azelaic Acid)", p:"طبقة خفيفة ليلاً (بالبداية يوماً بعد يوم).", b:["Anua Azelaic Acid 10 + Hyaluron"]},
-        {h:"سيروم نياسيناميد 5% (Niacinamide)", p:"كل صباح.", b:["The Purest Solutions 5%","The Ordinary 5%"]},
-        {h:"واقي شمس (SPF 50+)", p:"كل صباح، وإذا خارج البيت يُجدد كل ساعتين إلى 3 ساعات.", b:["Avène Fluide SPF 50+","Eucerin Sensitive Protect SPF 50+"]},
-        {h:"غسول ومرطب وجه", p:"غسل الوجه مرتين باليوم مع ترطيب مناسب.", b:["CeraVe","Bioderma","NIVEA","COSRX Snail 92"]}
-      ] },
-      { t:"4. علاج الفطريات الجلدية (Fungal Infection)", img:"images/fungal.jpg", s:[
-        {h:"كريم تيربينافين 1% (Terbinafine)", p:"مرة على المنطقة ومرتان على أطرافها لمدة أسبوعين.", b:["LAMIFEN 1% (جمجوم فارما)"]},
-        {h:"حب سيتريزين 10 ملغ (Cetirizine)", p:"حبة واحدة ليلاً لتخفيف الحكة.", b:["Zetrizin 10"]},
-        {h:"بودرة كلوتريمازول 1% (Clotrimazole)", p:"مرة واحدة باليوم لامتصاص الرطوبة.", b:["CLOTRIMAZOLE 1% (العاصي)"]}
-      ], n:"⚠️ حافظ على المنطقة المصابة جافة ونظيفة مرتين باليوم." },
-      { t:"5. علاج البهاق (Vitiligo Treatment)", img:"images/vitiligo.jpg", s:[
-        {h:"مرهم تاكروليموس 0.1% (Tacrolimus)", p:"مرتان باليوم على المناطق المصابة.", b:["Protopic 0.1%","Talimus 0.1%"]},
-        {h:"مرهم موميتازون 0.1% (Mometasone)", p:"مرتان باليوم حتى 4 أسابيع.", b:["إليكا (Elica) 0.1%"]},
-        {h:"واقي شمس (SPF 50+)", p:"كل صباح لحماية البشرة.", b:["Avène SPF 50+","Eucerin SPF 50+"]},
-        {h:"العلاج الضوئي (NB-UVB Phototherapy)", p:"مرتان إلى 3 مرات بالأسبوع. النتائج بعد 3 أشهر، المدة 6-12 شهراً.", b:["جهاز NB-UVB"]}
-      ] },
-      { t:"6. خلطة علاج الجرب (Scabies Treatment)", img:"images/scabies.jpg", s:[
-        {h:"الخلطة الثلاثية الأساسية", p:"تُخلط وتُدهن مرتين باليوم لمدة 3 أيام.", b:["Huarax (هيوراكس)","Permethrin 5% (بيرمثرين)","Hydrocortisone (aquax-H)"]},
-        {h:"كريم/مرهم الكبريت (Sulfur)", p:"10% للكبار و5% للأطفال.", b:["De La Cruz 10% Sulfur"]},
-        {h:"الاستحمام بعد 3 أيام", p:"يستحم المريض بصابون الكبريت.", b:["أوتال صابون كبريت (OTACI)"]}
-      ] },
-      { t:"7. خلطة احمرار وتسلخ بين الرجلين — المشك", img:"images/diaper.jpg", s:[
-        {h:"الخلطة الثلاثية (SDI العراق)", p:"كميات متساوية لعلاج الاحمرار والالتهاب والبكتيريا والفطريات.", b:["Hydrocortone (SDI)","Fugidin (SDI)","Nystacort (SDI)"]}
-      ] }
-    ];
-    function renderMixes(q='') {
-      document.getElementById('mixesContainer').innerHTML = mixes.filter(m=>m.t.includes(q)||JSON.stringify(m.s).includes(q)).map(m=>{
-        const plain = [m.t, ...m.s.map(x=>`- ${x.h}: ${x.p}`), m.n||''].filter(Boolean).join('\n');
-        return `<div class="card">
-          <div class="card-header">
-            <div class="card-title">${m.t}</div>
-            <div class="btn-row">
-              <button class="copy-btn" onclick='copyText(${JSON.stringify(plain)}, this)'>📋 نسخ</button>
-              <button class="print-btn" onclick='printReceipt(${JSON.stringify(m.t)}, ${JSON.stringify(plain)})'>🖨️ طباعة</button>
-            </div>
-          </div>
-          <img class="case-img" src="${m.img}" alt="${m.t}" onerror="this.style.display='none'">
-          ${m.s.map(s=>`<div class="step"><h4>${s.h}</h4><p>${s.p}</p><div class="brands">${s.b.map(b=>`<span class="brand-tag">${b}</span>`).join('')}</div></div>`).join('')}
-          ${m.n ? `<div class="note-box">${m.n}</div>` : ''}
-        </div>`;
-      }).join('');
-    }
-    renderMixes();
-    document.getElementById('mixSearch').addEventListener('input', e=>renderMixes(e.target.value));
-
-    /* ======= 4. أدوية الحمل، الـ 24 Class، الدراسة، المواعيد ======= */
-    const preg = [
-      "1- باراسيتامول (Paracetamol): مسكن ألم وخافض حرارة.", "2- أموكسيسيلين (Amoxicillin): مضاد حيوي آمن.",
-      "3- أزيثرومايسين (Azithromycin): لمن تتحسس من البنسلين.", "4- الأنسولين (Insulin): علاج السكري.",
-      "5- ألفا ميثيل دوبا (Methyldopa): خافض لضغط الدم.", "6- رانيتيدين / فاموتيدين / أوميبرازول: للحموضة والقرحة.",
-      "7- ميترونيدازول (Metronidazole): مطهر أمعاء (تجنبه بالثلث الأول إلا للضرورة).", "8- ميكليزين (Meclizine): للغثيان والتقيؤ.",
-      "9- لوراتادين (Loratadine): مضاد حساسية (بعد الأشهر 3 الأولى).", "10- لاكتولوز (Lactulose): ملين للإمساك.",
-      "11- نيتروفورانتوين (Nitrofurantoin): للمسالك البولية (بعد 6 أشهر).", "12- باسكوبان (Buscopan): للمغص والتشنجات.",
-      "13- فينتولين (Ventolin): للربو وضيق التنفس.", "14- فوليك أسيد (Folic Acid): فقر الدم والأنبوب العصبي.",
-      "15- سيميثيكون (Simethicone): للنفخة والغازات.", "16- الفيتامينات: حديد، كالسيوم، أوميغا 3 (ممنوع فيتامين A).",
-      "17- سيفاليكسين (Cephalexin) [إضافة]: مضاد حيوي آمن للمسالك والجلد.", "18- لابيتالول / نيفيديبين [إضافة]: خافض ضغط آمن.",
-      "19- فيتامين B6 (Pyridoxine) [إضافة]: خيار أول لغثيان الحمل.", "20- جافيسكون (Gaviscon) [إضافة]: لحرقة المعدة السريعة."
-    ];
-    function renderPreg(q='') { document.getElementById('pregGrid').innerHTML = preg.filter(x=>x.includes(q)).map(x=>`<div class="mini-card"><strong>${x.split(':')[0]}</strong>${x.split(':')[1]||''}</div>`).join(''); }
-    renderPreg();
-    document.getElementById('pregSearch').addEventListener('input', e=>renderPreg(e.target.value));
-
-    const classes24 = [
-      {n:"1. المسكنات وخافضات الحرارة", d:"Paracetamol, Ibuprofen, Diclofenac, Meloxicam"},
-      {n:"2. المضادات الحيوية (Antibiotics)", d:"Amoxicillin, Augmentin, Azithromycin, Cefixime, Cefdinir"},
-      {n:"3. مضادات الفطريات (Antifungals)", d:"Terbinafine, Ketoconazole, Clotrimazole, Fluconazole"},
-      {n:"4. مضادات الفيروسات والطفيليات", d:"Acyclovir, Metronidazole, Albendazole, Permethrin"},
-      {n:"5. مضادات الهيستامين والحساسية", d:"Cetirizine, Loratadine, Fexofenadine, Chlorpheniramine"},
-      {n:"6. أدوية الجهاز التنفسي والسعال", d:"Salbutamol, Ambroxol, Bromhexine, Montelukast"},
-      {n:"7. أدوية المعدة والحموضة", d:"Omeprazole, Esomeprazole, Pantoprazole, Famotidine"},
-      {n:"8. أدوية القيء والإسهال والقولون", d:"Domperidone, Ondansetron, Loperamide, Hyoscine"},
-      {n:"9. أدوية الضغط والقلب", d:"Amlodipine, Bisoprolol, Losartan, Captopril, Methyldopa"},
-      {n:"10. مدرات البول (Diuretics)", d:"Furosemide (Lasix), Spironolactone, Hydrochlorothiazide"},
-      {n:"11. أدوية الكوليسترول والدهون", d:"Atorvastatin (Lipitor), Rosuvastatin (Crestor), Simvastatin"},
-      {n:"12. أدوية السكري (Antidiabetics)", d:"Metformin, Glimepiride, Empagliflozin, Insulin"},
-      {n:"13. مميعات الدم (Anticoagulants)", d:"Aspirin, Clopidogrel, Ticagrelor (Brilinta), Rivaroxaban"},
-      {n:"14. الغدة الدرقية والهرمونات", d:"Levothyroxine (Euthyrox), Carbimazole, Progesterone"},
-      {n:"15. الكورتيكوستيرويدات", d:"Hydrocortisone, Mometasone, Prednisolone, Dexamethasone"},
-      {n:"16. أدوية المفاصل والنقرس", d:"Allopurinol, Colchicine, Glucosamine, Chondroitin"},
-      {n:"17. أدوية الجلدية والموضعية", d:"Tacrolimus, Azelaic Acid, Sulfur, Calamine, Fusidic Acid"},
-      {n:"18. أدوية العيون والأذن والأنف", d:"Tobramycin, Ofloxacin, Xylometazoline, Fluticasone"},
-      {n:"19. أدوية الأعصاب والصرع", d:"Levetiracetam, Pregabalin, Carbamazepine, Gabapentin"},
-      {n:"20. مضادات الاكتئاب والقلق", d:"Escitalopram, Sertraline, Fluoxetine, Amitriptyline"},
-      {n:"21. المسالك البولية والبروستات", d:"Tamsulosin, Nitrofurantoin, Solifenacin, Finasteride"},
-      {n:"22. الأدوية النسائية", d:"Tranexamic Acid, Folic Acid, Clomiphene, Dydrogesterone"},
-      {n:"23. الفيتامينات والمعادن", d:"Vitamin D3, B12, C, Iron, Calcium, Magnesium, Zinc"},
-      {n:"24. المحاليل الوريدية والطوارئ", d:"Normal Saline, Ringer Lactate, Paracetamol IV, Adrenaline"}
-    ];
-    function renderClasses(q='') { document.getElementById('classesGrid').innerHTML = classes24.filter(c=>c.n.includes(q)||c.d.toLowerCase().includes(q.toLowerCase())).map(c=>`<div class="mini-card"><strong>${c.n}</strong>${c.d}</div>`).join(''); }
-    renderClasses();
-    document.getElementById('classSearch').addEventListener('input', e=>renderClasses(e.target.value));
-
-    const studyYears = [
-      { y:"المرحلة الأولى", d:"التشريح (Anatomy)، الأحياء، الكيمياء العامة، الرياضيات الطبية، مبادئ الصيدلة." },
-      { y:"المرحلة الثانية", d:"علم وظائف الأعضاء (Physiology)، الكيمياء العضوية، الصيدلانيات، العقاقير." },
-      { y:"المرحلة الثالثة", d:"الكيمياء الحياتية، الأحياء المجهرية، علم الأدوية 1، تكنولوجيا الصيدلة." },
-      { y:"المرحلة الرابعة", d:"علم الأدوية 2، الكيمياء الصيدلانية، الصيدلة السريرية، علم السموم." },
-      { y:"المرحلة الخامسة", d:"الصيدلة العلاجية (Therapeutics)، التدريب السريري والمستشفيات، مشروع التخرج." }
-    ];
-    document.getElementById('studyGrid').innerHTML = studyYears.map(s=>`<div class="mini-card"><strong>${s.y}</strong>${s.d}</div>`).join('');
-
-    const slots = [
-      { t:"🌅 صباحاً على الريق (قبل الفطور بـ 30-60 دقيقة)", i:"Levothyroxine (Euthyrox)، PPIs (Nexium/Controloc)، Alendronate." },
-      { t:"🍳 صباحاً بعد الفطور", i:"فيتامين B وC والحديد، مدرات البول (Lasix)، أدوية الضغط (Concor/Exforge)." },
-      { t:"☀️ الظهيرة مع الغداء", i:"الكالسيوم وفيتامين D3، Orlistat (Xenical)، Metformin (Glucophage)." },
-      { t:"🌙 ليلاً وقبل النوم", i:"الستاتينات (Lipitor/Crestor)، مضادات الحساسية المهدئة (Allermine)، Montelukast." }
-    ];
-    document.getElementById('dailySlotsGrid').innerHTML = slots.map(s=>`<div class="mini-card"><strong>${s.t}</strong>${s.i}</div>`).join('');
-
-    const timing = [
-      "فيتامين D: مع وجبة دهنية (فطار أو غداء) — للقوة والمناعة.", "أوميغا 3: مع وجبة رئيسية — للمفاصل والالتهابات.",
-      "فيتامين C: الصبح أو بعد التمرين (تجنب جرعات كبيرة جداً بعد التمرين).", "المغنيسيوم: بالليل قبل النوم — للاسترخاء والشد العضلي.",
-      "الزنك: قبل النوم (ممنوع مع الكالسيوم أو الحديد).", "الحديد: الصبح على معدة فاضية مع فيتامين C (بعيداً عن القهوة واللبن).",
-      "الكالسيوم: بالليل مع الأكل (ممنوع مع الحديد).", "فيتامينات B: الصبح — للطاقة والأداء."
-    ];
-    document.getElementById('timingGrid').innerHTML = timing.map(t=>`<div class="mini-card"><strong>${t.split(':')[0]}</strong>${t.split(':')[1]}</div>`).join('');
-
-    const qas = [
-      "تعب وإرهاق مستمر: نقص فيتامين D. العلاج: شمس + مكمل D3 مع وجبة دهنية.",
-      "بقع زرقاء على الجلد: نقص فيتامين C والصفائح. العلاج: حمضيات + فحص CBC.",
-      "تشنجات عضلة الساق: نقص الكالسيوم والمغنيسيوم. العلاج: مغنيسيوم قبل النوم وماء.",
-      "بقع بيضاء على الأظافر: نقص الزنك وحمض المعدة. العلاج: مكمل زنك ومكسرات.",
-      "الشعر الأبيض المبكر: نقص النحاس. العلاج: كبدة، مكسرات، شوكولاتة داكنة.",
-      "قشرة في الشعر: نقص أوميغا 3. العلاج: أوميغا 3 + شامبو طبي عند الحاجة.",
-      "خشونة وجفاف الجلد: نقص الزنك وفيتامين A. العلاج: ترطيب يومي + جزر وزنك.",
-      "تشقق الشفاه: نقص فيتامين B12 (وB2). العلاج: فيتامينات B + ترطيب.",
-      "ضعف الشعر وهشاشته: نقص حمض الفوليك. العلاج: سبانخ وفوليت.",
-      "تنميل الأطراف [إضافة]: نقص B12/B6. العلاج: تعويض B12 بإشراف طبي.",
-      "ضعف الرؤية الليلية [إضافة]: نقص فيتامين A. العلاج: جزر، كبدة، بيض.",
-      "تساقط الشعر الشديد [إضافة]: نقص الحديد (فيريتين)، D3، الزنك، البيوتين.",
-      "شحوب الوجه والدوخة [إضافة]: نقص الحديد (فقر الدم).",
-      "نزيف اللثة وتأخر التئام الجروح [إضافة]: نقص فيتامين C (وللنزيف العام فيتامين K).",
-      "آلام المفاصل والظهر [إضافة]: نقص فيتامين D3 والكالسيوم.",
-      "تقصف وتكسر الأظافر [إضافة]: نقص البيوتين (B7) والحديد والبروتين."
-    ];
-    function renderQA(q='') { document.getElementById('qaGrid').innerHTML = qas.filter(x=>x.includes(q)).map(x=>`<div class="mini-card"><strong>${x.split(':')[0]}</strong>${x.split(':')[1]}</div>`).join(''); }
-    renderQA();
-    document.getElementById('qaSearch').addEventListener('input', e=>renderQA(e.target.value));
-
-    const vits = [
-      "B1 (الثيامين) - ماء: نقصه البري بري. للمخ والطاقة (التمن، المكسرات، الشوفان).",
-      "B2 (الرايبوفلافين) - ماء: للمناعة والبشرة والطاقة (الحليب، البيض، اللحم، السبانخ).",
-      "B3 (النياسين) - ماء: تحويل الطعام لطاقة (الدجاج، السمك، البقوليات).",
-      "B5 (البانتوثينيك) - ماء: بناء العضلات والهرمونات (البيض، الأفوكادو، الفطر).",
-      "B6 (البيريدوكسين) - ماء: للأعصاب والنوم والمزاج (السمك، البطاطا، الموز).",
-      "B7 (البيوتين) - ماء: للشعر والأظافر (البيض، الكبدة، الأفوكادو).",
-      "B9 (الفوليت) - ماء: للحامل وتكوين الدم (السبانخ، البرتقال، المكسرات).",
-      "B12 (الكوبالامين) - ماء: للدماغ والأعصاب (كبدة الغنم، التونة، اللحم).",
-      "C (الأسكوربيك) - ماء: نقصه الاسقربوط. للمناعة والكولاجين (الفلفل، الكيوي، الحمضيات).",
-      "A (الريتينول) - دهون: للنظر والمناعة (الجزر، البطاطا الحلوة، البيض).",
-      "D (كالسيفيرول) - دهون: للعظام والنفسية (السمك، البيض، الشمس).",
-      "E - دهون: مضاد أكسدة وشيخوخة (اللوز، السبانخ، الكيوي).",
-      "K - دهون: تخثر الدم والتئام الجروح (السبانخ، البقدونس، البروكلي).",
-      "كولاجين + فيتامين C: شد البشرة وتقليل التجاعيد وتقوية المفاصل والأظافر."
-    ];
-    document.getElementById('vitGrid').innerHTML = vits.map(v=>`<div class="mini-card"><strong>${v.split(':')[0]}</strong>${v.split(':')[1]}</div>`).join('');
-  </script>
+  <!-- ربط كل ملفات البيانات والمحرك الرئيسي -->
+  <script src="data-dosages.js"></script>
+  <script src="data-mixes.js"></script>
+  <script src="data-pregnancy.js"></script>
+  <script src="data-classes.js"></script>
+  <script src="data-study.js"></script>
+  <script src="data-schedule.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
