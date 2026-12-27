@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;700;800&family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- ربط ملف التصميم -->
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=2" />
 </head>
 <body>
 
@@ -83,13 +83,7 @@
       <button class="tab-btn" onclick="openTab('tabStudy', this)" id="tStudy">🎓 الدراسة (5 مراحل)</button>
       <button class="tab-btn" onclick="openTab('tabSched', this)" id="tSched">🕒 المواعيد والفيتامينات</button>
     </div>
-    <!-- 1. الجرعات والمغذيات -->
-    <div id="tabDosage" class="section-content active">
-      <!-- أزرار فرعية للتنقل داخل القسم -->
-      <div class="nav-tabs" style="margin:0 0 14px 0;">
-        <button class="tab-btn active" id="btnSubSyrup" onclick="switchDosageSub('subSyrupBox', this)">🥄 1. حاسبة جرعات الشرابات</button>
-        <button class="tab-btn" id="btnSubIv" onclick="switchDosageSub('subIvBox', this)">💧 2. حاسبة وموسوعة المحاليل الوريدية</button>
-      </div>
+
     <!-- 1. الجرعات والمغذيات -->
     <div id="tabDosage" class="section-content active">
       <!-- أزرار التبديل الفرعية بين الشرابات والمحاليل -->
@@ -166,16 +160,6 @@
             </div>
           </div>
           <div class="result-box" id="ivCalcResult"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-header"><div class="card-title">🏥 موسوعة كل المحاليل والمغذيات الوريدية (14 نوعاً)</div></div>
-          <input type="text" class="search-box" id="ivSearch" placeholder="ابحث عن محلول (Normal Saline, Ringer, Dextrose, Mannitol, Albumin...)..." />
-          <div class="grid-2" id="ivGrid"></div>
-        </div>
-      </div>
-    </div>
-
         </div>
 
         <div class="card">
@@ -267,12 +251,12 @@
   </footer>
 
   <!-- ربط كل ملفات البيانات والمحرك الرئيسي -->
-  <script src="data-dosages.js"></script>
-  <script src="data-mixes.js"></script>
-  <script src="data-pregnancy.js"></script>
-  <script src="data-classes.js"></script>
-  <script src="data-study.js"></script>
-  <script src="data-schedule.js"></script>
-  <script src="app.js"></script>
+  <script src="data-dosages.js?v=2"></script>
+  <script src="data-mixes.js?v=2"></script>
+  <script src="data-pregnancy.js?v=2"></script>
+  <script src="data-classes.js?v=2"></script>
+  <script src="data-study.js?v=2"></script>
+  <script src="data-schedule.js?v=2"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
