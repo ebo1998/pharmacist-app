@@ -90,6 +90,13 @@
         <button class="tab-btn active" id="btnSubSyrup" onclick="switchDosageSub('subSyrupBox', this)">🥄 1. حاسبة جرعات الشرابات</button>
         <button class="tab-btn" id="btnSubIv" onclick="switchDosageSub('subIvBox', this)">💧 2. حاسبة وموسوعة المحاليل الوريدية</button>
       </div>
+    <!-- 1. الجرعات والمغذيات -->
+    <div id="tabDosage" class="section-content active">
+      <!-- أزرار التبديل الفرعية بين الشرابات والمحاليل -->
+      <div class="nav-tabs" style="margin:0 0 14px 0;">
+        <button class="tab-btn active" id="btnSubSyrup" onclick="switchDosageSub('subSyrupBox', this)">🥄 1. حاسبة جرعات الشرابات</button>
+        <button class="tab-btn" id="btnSubIv" onclick="switchDosageSub('subIvBox', this)">💧 2. حاسبة وموسوعة المحاليل الوريدية</button>
+      </div>
 
       <!-- القسم الفرعي الأول: الشرابات -->
       <div id="subSyrupBox">
@@ -159,6 +166,16 @@
             </div>
           </div>
           <div class="result-box" id="ivCalcResult"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><div class="card-title">🏥 موسوعة كل المحاليل والمغذيات الوريدية (14 نوعاً)</div></div>
+          <input type="text" class="search-box" id="ivSearch" placeholder="ابحث عن محلول (Normal Saline, Ringer, Dextrose, Mannitol, Albumin...)..." />
+          <div class="grid-2" id="ivGrid"></div>
+        </div>
+      </div>
+    </div>
+
         </div>
 
         <div class="card">
