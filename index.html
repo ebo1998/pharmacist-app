@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;700;800&family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- ربط ملف التصميم -->
-  <link rel="stylesheet" href="style.css?v=2" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
 
@@ -86,13 +86,12 @@
 
     <!-- 1. الجرعات والمغذيات -->
     <div id="tabDosage" class="section-content active">
-      <!-- أزرار التبديل الفرعية بين الشرابات والمحاليل -->
       <div class="nav-tabs" style="margin:0 0 14px 0;">
-        <button class="tab-btn active" id="btnSubSyrup" onclick="switchDosageSub('subSyrupBox', this)">🥄 1. حاسبة جرعات الشرابات</button>
-        <button class="tab-btn" id="btnSubIv" onclick="switchDosageSub('subIvBox', this)">💧 2. حاسبة وموسوعة المحاليل الوريدية</button>
+        <button class="tab-btn active" id="btnSubSyrup" onclick="switchDosageSub('subSyrupBox', this)">🥄 1. حاسبة الشرابات</button>
+        <button class="tab-btn" id="btnSubIv" onclick="switchDosageSub('subIvBox', this)">💧 2. المحاليل الوريدية</button>
+        <button class="tab-btn" id="btnSubCart" onclick="switchDosageSub('subCartBox', this)">🧺 3. قائمة صرف متعددة</button>
       </div>
 
-      <!-- القسم الفرعي الأول: الشرابات -->
       <div id="subSyrupBox">
         <div class="card">
           <div class="card-header">
@@ -101,14 +100,14 @@
           </div>
           <div class="grid-2">
             <div>
-              <label style="font-size:0.84rem; font-weight:700;">⚖️ وزن الطفل (كغم - kg):</label>
+              <label style="font-size:0.84rem;font-weight:700;">⚖️ الوزن (كغم):</label>
               <input type="number" class="search-box" id="childWeight" value="10" min="1" max="120" step="0.5" />
             </div>
             <div>
-              <label style="font-size:0.84rem; font-weight:700;">🎂 العمر (مع اختيار وحدة العمر):</label>
-              <div style="display:flex; gap:6px;">
+              <label style="font-size:0.84rem;font-weight:700;">🎂 العمر:</label>
+              <div style="display:flex;gap:6px;">
                 <input type="number" class="search-box" id="childAge" value="2" min="0" max="120" step="1" style="margin-bottom:0;" />
-                <select class="search-box" id="childAgeUnit" style="width:120px; margin-bottom:0;">
+                <select class="search-box" id="childAgeUnit" style="width:120px;margin-bottom:0;">
                   <option value="years">سنة</option>
                   <option value="months">شهر</option>
                 </select>
@@ -116,46 +115,42 @@
             </div>
           </div>
           <div style="margin-top:10px;">
-            <label style="font-size:0.84rem; font-weight:700;">🔍 اختر الشراب / التركيز:</label>
+            <label style="font-size:0.84rem;font-weight:700;">🔍 الشراب:</label>
             <select class="search-box" id="drugSelect"></select>
           </div>
           <div class="result-box" id="calcResult"></div>
         </div>
 
         <div class="card">
-          <div class="card-header"><div class="card-title">📋 جدول كل معادلات الشرابات</div></div>
-          <input type="text" class="search-box" id="syrupSearch" placeholder="ابحث عن شراب (سيفدينير، أوكمنتين، بروفين، أموكسيسيلين...)..." />
+          <div class="card-header"><div class="card-title">📋 جدول الشرابات</div></div>
+          <input type="text" class="search-box" id="syrupSearch" placeholder="ابحث عن شراب..." />
           <div class="grid-2" id="syrupGrid"></div>
         </div>
       </div>
 
-      <!-- القسم الفرعي الثاني: المحاليل الوريدية -->
       <div id="subIvBox" style="display:none;">
         <div class="card">
-          <div class="card-header">
-            <div class="card-title">💧 حاسبة معدل تقطير المغذيات الوريدية (IV Drip Rate)</div>
-            <span class="badge">قطرة/دقيقة + مل/ساعة</span>
-          </div>
+          <div class="card-header"><div class="card-title">💧 حاسبة معدل تقطير المغذيات</div></div>
           <div class="grid-2">
             <div>
-              <label style="font-size:0.84rem; font-weight:700;">🧪 اختر المحلول الوريدي:</label>
+              <label style="font-size:0.84rem;font-weight:700;">🧪 المحلول:</label>
               <select class="search-box" id="ivSelect"></select>
             </div>
             <div>
-              <label style="font-size:0.84rem; font-weight:700;">📦 حجم المحلول الكلي (مل / cc):</label>
+              <label style="font-size:0.84rem;font-weight:700;">📦 الحجم (مل):</label>
               <input type="number" class="search-box" id="ivVolume" value="500" min="10" step="50" />
             </div>
             <div>
-              <label style="font-size:0.84rem; font-weight:700;">⏱️ مدة الإعطاء (بالساعات):</label>
+              <label style="font-size:0.84rem;font-weight:700;">⏱️ المدة (ساعات):</label>
               <input type="number" class="search-box" id="ivHours" value="8" min="0.5" step="0.5" />
             </div>
             <div>
-              <label style="font-size:0.84rem; font-weight:700;">🔬 معامل التقطير (Drop Factor):</label>
+              <label style="font-size:0.84rem;font-weight:700;">🔬 معامل التقطير:</label>
               <select class="search-box" id="ivDropFactor">
-                <option value="20">20 قطرة/مل (عادي للبالغين - Macrodrip)</option>
-                <option value="60">60 قطرة/مل (دقيق للأطفال - Microdrip)</option>
-                <option value="15">15 قطرة/مل (مخصص لبعض الأجهزة)</option>
-                <option value="10">10 قطرة/مل (مخصص لنقل الدم غالباً)</option>
+                <option value="20">20 قطرة/مل</option>
+                <option value="60">60 قطرة/مل (أطفال)</option>
+                <option value="15">15 قطرة/مل</option>
+                <option value="10">10 قطرة/مل</option>
               </select>
             </div>
           </div>
@@ -163,9 +158,51 @@
         </div>
 
         <div class="card">
-          <div class="card-header"><div class="card-title">🏥 موسوعة كل المحاليل والمغذيات الوريدية (14 نوعاً)</div></div>
-          <input type="text" class="search-box" id="ivSearch" placeholder="ابحث عن محلول (Normal Saline, Ringer, Dextrose, Mannitol, Albumin...)..." />
+          <div class="card-header"><div class="card-title">🏥 موسوعة المحاليل الوريدية (14)</div></div>
+          <input type="text" class="search-box" id="ivSearch" placeholder="ابحث عن محلول..." />
           <div class="grid-2" id="ivGrid"></div>
+        </div>
+      </div>
+
+      <div id="subCartBox" style="display:none;">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🧺 قائمة صرف متعددة وكشف التعارض</div>
+            <span class="badge" id="cartCountBadge">0 دواء</span>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label style="font-size:0.84rem;font-weight:700;">⚖️ الوزن (كغم):</label>
+              <input type="number" class="search-box" id="cartWeight" value="14.2" min="1" max="130" step="0.1" />
+            </div>
+            <div>
+              <label style="font-size:0.84rem;font-weight:700;">🎂 العمر (سنة):</label>
+              <input type="number" class="search-box" id="cartAgeYears" value="3" min="0" max="18" step="0.5" />
+            </div>
+          </div>
+          <div class="btn-row" style="margin-bottom:10px;">
+            <button class="copy-btn" onclick="setQuickAge(0.5, 7.5)">6 أشهر</button>
+            <button class="copy-btn" onclick="setQuickAge(0.75, 9)">9 أشهر</button>
+            <button class="copy-btn" onclick="setQuickAge(3, 14.2)">3 سنوات</button>
+            <button class="copy-btn" onclick="setQuickAge(5, 18.1)">5 سنوات</button>
+            <button class="copy-btn" style="background:var(--secondary)" onclick="setQuickAge(18, 70)">بالغ</button>
+          </div>
+          <div class="btn-row" style="margin-bottom:12px;">
+            <button class="tab-btn active" onclick="filterCartCatalog('all', this)">الكل</button>
+            <button class="tab-btn" onclick="filterCartCatalog('fever', this)">حرارة</button>
+            <button class="tab-btn" onclick="filterCartCatalog('cold', this)">زكام</button>
+            <button class="tab-btn" onclick="filterCartCatalog('abx', this)">مضاد</button>
+            <button class="tab-btn" onclick="filterCartCatalog('cough', this)">كحة</button>
+            <button class="tab-btn" onclick="filterCartCatalog('gi', this)">هضم</button>
+          </div>
+          <div id="cartConflictBox"></div>
+          <div class="btn-row" style="margin:10px 0;">
+            <button class="print-btn" onclick="printCartList()">🖨️ طباعة القائمة</button>
+            <button class="copy-btn" style="background:var(--danger)" onclick="clearCartList()">🗑️ مسح</button>
+          </div>
+          <div class="grid-2" id="selectedCartGrid" style="margin-bottom:14px;"></div>
+          <div class="card-header"><div class="card-title">➕ إضافة دواء</div></div>
+          <div class="grid-2" id="catalogCartGrid"></div>
         </div>
       </div>
     </div>
@@ -173,7 +210,7 @@
     <!-- 2. خلطاتي الخاصة -->
     <div id="tabMixes" class="section-content">
       <div class="warn-box" style="margin-bottom:12px;">
-        🖼️ <strong>ملاحظة الصور:</strong> لعرض الصور الفعلية داخل الكروت، ضع صورك داخل مجلد <code>images</code> بجانب ملف <code>index.html</code> (<code>eczema.jpg</code>, <code>tinea.jpg</code>, <code>pigmentation.jpg</code>, <code>fungal.jpg</code>, <code>vitiligo.jpg</code>, <code>scabies.jpg</code>, <code>diaper.jpg</code>).
+        🖼️ <strong>ملاحظة الصور:</strong> ضع صورك داخل مجلد <code>images</code> بجانب ملف <code>index.html</code> (<code>eczema.jpg</code>, <code>tinea.jpg</code>, <code>pigmentation.jpg</code>, <code>fungal.jpg</code>, <code>vitiligo.jpg</code>, <code>scabies.jpg</code>, <code>diaper.jpg</code>).
       </div>
       <input type="text" class="search-box" id="mixSearch" placeholder="ابحث في خلطاتي الخاصة (اكزيما، سعفة، تصبغات، فطريات، بهاق، جرب، مشك)..." />
       <div id="mixesContainer"></div>
@@ -251,12 +288,12 @@
   </footer>
 
   <!-- ربط كل ملفات البيانات والمحرك الرئيسي -->
-  <script src="data-dosages.js?v=2"></script>
-  <script src="data-mixes.js?v=2"></script>
-  <script src="data-pregnancy.js?v=2"></script>
-  <script src="data-classes.js?v=2"></script>
-  <script src="data-study.js?v=2"></script>
-  <script src="data-schedule.js?v=2"></script>
-  <script src="app.js?v=2"></script>
+  <script src="data-dosages.js?v=3"></script>
+  <script src="data-mixes.js?v=3"></script>
+  <script src="data-pregnancy.js?v=3"></script>
+  <script src="data-classes.js?v=3"></script>
+  <script src="data-study.js?v=3"></script>
+  <script src="data-schedule.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
