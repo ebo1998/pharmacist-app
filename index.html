@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;700;800&family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link rel="stylesheet" href="style.css?v=5" />
 </head>
 <body>
   <div class="top-app-bar">
@@ -63,21 +63,20 @@
 
     <div class="drawer-section">
       <label>💾 النسخ الاحتياطي والاسترجاع:</label>
-      <div class="btn-row">
-        <button class="btn-warn btn-sm" onclick="restoreAllDefaults()">♻️ استعادة الافتراضي</button>
-      </div>
+      <button class="btn-warn btn-sm" onclick="restoreAllDefaults()">♻️ استعادة كل الأقسام للافتراضي</button>
     </div>
   </aside>
 
   <header class="hero">
     <span class="badge">✨ AI PHARMACY ASSISTANT • صنع من قبل إبراهيم إسماعيل</span>
     <h1 id="hdrTitle">أكاديمية الصيدلة والجرعات الذكية</h1>
-    <p id="hdrSub">قائمة الصرف والحاملة • 24 Class بالعوائل والصور • الخلطات متعددة الصور • أدوية الحمل • الدراسة والمواعيد</p>
+    <p id="hdrSub">قائمة الصرف والحاملة • الشركات الدوائية في العراق • 24 Class • الخلطات • أدوية الحمل • الدراسة والمواعيد</p>
   </header>
 
   <main class="container">
     <nav class="nav-tabs" aria-label="الأقسام الرئيسية">
       <button class="tab-btn active" id="tDosage" onclick="openTab('tabDosage', this)">🧮 الجرعات والصرف</button>
+      <button class="tab-btn" id="tCompanies" onclick="openTab('tabCompanies', this)">🏢 الشركات الدوائية</button>
       <button class="tab-btn" id="tMixes" onclick="openTab('tabMixes', this)">🧪 الخلطات</button>
       <button class="tab-btn" id="tPreg" onclick="openTab('tabPreg', this)">🤰 أدوية الحمل</button>
       <button class="tab-btn" id="tClasses" onclick="openTab('tabClasses', this)">🧬 24 Class</button>
@@ -231,7 +230,47 @@
       </div>
     </section>
 
-    <!-- 2. الخلطات -->
+    <!-- 2. الشركات الدوائية -->
+    <section id="tabCompanies" class="section-content">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🏢 الشركات الدوائية في العراق (ترقيم تلقائي + علاجات + صور)</div>
+          <div class="btn-row">
+            <button class="btn-warn btn-sm" onclick="undoCompanyAction()">↩️ تراجع</button>
+            <button class="btn-muted btn-sm" onclick="resetCompaniesDefault()">♻️ استعادة</button>
+          </div>
+        </div>
+
+        <div class="btn-row mb-10" id="companyFilterBar">
+          <button class="chip-btn active" onclick="filterCompaniesCat('all', this)">الكل</button>
+          <button class="chip-btn" onclick="filterCompaniesCat('عالمية', this)">عالمية</button>
+          <button class="chip-btn" onclick="filterCompaniesCat('عربية', this)">عربية</button>
+          <button class="chip-btn" onclick="filterCompaniesCat('إقليمية', this)">إقليمية/تركية</button>
+          <button class="chip-btn" onclick="filterCompaniesCat('عراقية', this)">عراقية</button>
+        </div>
+
+        <input type="text" class="search-box" id="companySearch" placeholder="ابحث عن شركة (أسترازينيكا، فايزر، سامراء، بايونير، الحكمة...) أو علاج..." />
+
+        <details class="editor-box mb-14">
+          <summary>➕ إضافة شركة دوائية جديدة</summary>
+          <div class="grid-2 mt-10">
+            <input type="text" class="search-box" id="newCompanyName" placeholder="اسم الشركة (مثال: Novartis / الصفا)" />
+            <input type="text" class="search-box" id="newCompanyOrigin" placeholder="المنشأ (مثال: سويسرا / العراق)" />
+            <select class="search-box" id="newCompanyCat">
+              <option value="عالمية">عالمية</option>
+              <option value="عربية">عربية</option>
+              <option value="إقليمية">إقليمية</option>
+              <option value="عراقية">عراقية</option>
+            </select>
+          </div>
+          <button class="btn-accent btn-sm" onclick="addCompanyItem()">💾 حفظ الشركة</button>
+        </details>
+
+        <div id="companiesList" class="stack-list"></div>
+      </div>
+    </section>
+
+    <!-- 3. الخلطات -->
     <section id="tabMixes" class="section-content">
       <div class="card">
         <div class="card-header">
@@ -261,7 +300,7 @@
       </div>
     </section>
 
-    <!-- 3. أدوية الحمل -->
+    <!-- 4. أدوية الحمل -->
     <section id="tabPreg" class="section-content">
       <div class="card">
         <div class="card-header"><div class="card-title">🤰 الأدوية الآمنة خلال الحمل والإرضاع</div></div>
@@ -273,7 +312,7 @@
       </div>
     </section>
 
-    <!-- 4. 24 Class -->
+    <!-- 5. 24 Class -->
     <section id="tabClasses" class="section-content">
       <div class="card">
         <div class="card-header">
@@ -300,7 +339,7 @@
       </div>
     </section>
 
-    <!-- 5. الدراسة -->
+    <!-- 6. الدراسة -->
     <section id="tabStudy" class="section-content">
       <div class="card">
         <div class="card-header"><div class="card-title">🎓 دليل طالب الصيدلة (5 مراحل)</div></div>
@@ -308,7 +347,7 @@
       </div>
     </section>
 
-    <!-- 6. المواعيد -->
+    <!-- 7. المواعيد -->
     <section id="tabSched" class="section-content">
       <div class="card">
         <div class="card-header"><div class="card-title">🕒 أوقات الأدوية اليومية</div></div>
@@ -348,7 +387,7 @@
     </div>
   </section>
 
-  <!-- نافذة تعديل الكلاس أو الخلطة -->
+  <!-- نافذة تعديل موحدة (الشركات / علاجات الشركات / 24 Class / الخلطات) -->
   <div class="carrier-backdrop" id="editBackdrop" onclick="closeEditModal()"></div>
   <section class="carrier-modal" id="editModal" aria-label="تعديل العنصر">
     <div class="carrier-head">
@@ -364,12 +403,13 @@
     صنع من قبل <strong>إبراهيم إسماعيل</strong> • #made_by_Ibrahim_Ismail
   </footer>
 
-  <script src="data-dosages.js?v=4"></script>
-  <script src="data-classes.js?v=4"></script>
-  <script src="data-mixes.js?v=4"></script>
-  <script src="data-pregnancy.js?v=4"></script>
-  <script src="data-study.js?v=4"></script>
-  <script src="data-schedule.js?v=4"></script>
-  <script src="app.js?v=4"></script>
+  <script src="data-dosages.js?v=5"></script>
+  <script src="data-companies.js?v=5"></script>
+  <script src="data-classes.js?v=5"></script>
+  <script src="data-mixes.js?v=5"></script>
+  <script src="data-pregnancy.js?v=5"></script>
+  <script src="data-study.js?v=5"></script>
+  <script src="data-schedule.js?v=5"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>
