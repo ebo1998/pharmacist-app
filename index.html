@@ -3,38 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' https: data: blob:; img-src 'self' data: https: blob:;" />
   <title>أكاديمية الصيدلة والجرعات الذكية | إبراهيم إسماعيل</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;700;800&family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- ربط ملف التصميم -->
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=4" />
 </head>
 <body>
-
-  <!-- الشريط العلوي -->
   <div class="top-app-bar">
     <button class="menu-btn" onclick="toggleDrawer()">⚙️ الإعدادات</button>
-    <div class="clock-chip" id="liveClock">--:--</div>
+    <div class="top-actions">
+      <button class="carrier-btn" onclick="openCarrierPage()">🧺 حاملة (<span id="carrierCount">0</span>)</button>
+      <div class="clock-chip" id="liveClock">--:--</div>
+    </div>
   </div>
 
-  <!-- القائمة الجانبية للإعدادات -->
   <div class="settings-backdrop" id="backdrop" onclick="toggleDrawer()"></div>
-  <div class="settings-drawer" id="drawer">
-    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:8px;">
-      <strong style="color:var(--primary)">⚙️ الإعدادات والتخصيص</strong>
-      <button class="copy-btn" style="background:var(--danger)" onclick="toggleDrawer()">🔙 رجوع</button>
+  <aside class="settings-drawer" id="drawer">
+    <div class="drawer-head">
+      <strong>⚙️ الإعدادات والتخصيص</strong>
+      <button class="btn-danger btn-sm" onclick="toggleDrawer()">🔙 رجوع</button>
     </div>
 
     <div class="drawer-section">
       <label>🌐 اللغة (5 لغات):</label>
       <select class="drawer-select" id="langSelect" onchange="applyLang(this.value)">
-        <option value="ar">العربية (Arabic)</option>
-        <option value="ckb">کوردی سۆرانی (Sorani)</option>
-        <option value="kmr">کوردی بادینی (Badini)</option>
+        <option value="ar">العربية</option>
+        <option value="ckb">کوردی سۆرانی</option>
+        <option value="kmr">کوردی بادینی</option>
         <option value="tr">Türkmençe / Türkçe</option>
         <option value="en">English</option>
       </select>
@@ -58,66 +54,136 @@
     <div class="drawer-section">
       <label>✍️ نوع الخط:</label>
       <select class="drawer-select" id="fontSelect" onchange="applyFont(this.value)">
-        <option value="'Cairo', sans-serif">Cairo (القاهرة - افتراضي)</option>
-        <option value="'Tajawal', sans-serif">Tajawal (تجوال)</option>
-        <option value="'Vazirmatn', sans-serif">Vazirmatn (كردي/عربي واضح)</option>
-        <option value="sans-serif">خط النظام الافتراضي</option>
+        <option value="'Cairo', sans-serif">Cairo</option>
+        <option value="'Tajawal', sans-serif">Tajawal</option>
+        <option value="'Vazirmatn', sans-serif">Vazirmatn</option>
+        <option value="sans-serif">خط النظام</option>
       </select>
     </div>
-  </div>
 
-  <!-- الهيدر الرئيسي -->
-  <header>
-    <span class="badge" id="hdrBadge">✨ AI PHARMACY ASSISTANT • نظام الحساب الميداني (1 مل = 1 سي سي)</span>
+    <div class="drawer-section">
+      <label>💾 النسخ الاحتياطي والاسترجاع:</label>
+      <div class="btn-row">
+        <button class="btn-warn btn-sm" onclick="restoreAllDefaults()">♻️ استعادة الافتراضي</button>
+      </div>
+    </div>
+  </aside>
+
+  <header class="hero">
+    <span class="badge">✨ AI PHARMACY ASSISTANT • صنع من قبل إبراهيم إسماعيل</span>
     <h1 id="hdrTitle">أكاديمية الصيدلة والجرعات الذكية</h1>
-    <p id="hdrSub">حساب الجرعات والمغذيات • خلطاتي الخاصة بالصور • أدوية الحمل • 24 Class • المراحل الدراسية • المواعيد والفيتامينات</p>
+    <p id="hdrSub">قائمة الصرف والحاملة • 24 Class بالعوائل والصور • الخلطات متعددة الصور • أدوية الحمل • الدراسة والمواعيد</p>
   </header>
 
-  <!-- المحتوى الرئيسي والتبويبات -->
-  <div class="container">
-    <div class="nav-tabs">
-      <button class="tab-btn active" onclick="openTab('tabDosage', this)" id="tDosage">🧮 الجرعات والمغذيات</button>
-      <button class="tab-btn" onclick="openTab('tabMixes', this)" id="tMixes">🧪 خلطاتي الخاصة (7)</button>
-      <button class="tab-btn" onclick="openTab('tabPreg', this)" id="tPreg">🤰 أدوية الحمل</button>
-      <button class="tab-btn" onclick="openTab('tabClasses', this)" id="tClasses">🧬 24 Class</button>
-      <button class="tab-btn" onclick="openTab('tabStudy', this)" id="tStudy">🎓 الدراسة (5 مراحل)</button>
-      <button class="tab-btn" onclick="openTab('tabSched', this)" id="tSched">🕒 المواعيد والفيتامينات</button>
-    </div>
+  <main class="container">
+    <nav class="nav-tabs" aria-label="الأقسام الرئيسية">
+      <button class="tab-btn active" id="tDosage" onclick="openTab('tabDosage', this)">🧮 الجرعات والصرف</button>
+      <button class="tab-btn" id="tMixes" onclick="openTab('tabMixes', this)">🧪 الخلطات</button>
+      <button class="tab-btn" id="tPreg" onclick="openTab('tabPreg', this)">🤰 أدوية الحمل</button>
+      <button class="tab-btn" id="tClasses" onclick="openTab('tabClasses', this)">🧬 24 Class</button>
+      <button class="tab-btn" id="tStudy" onclick="openTab('tabStudy', this)">🎓 الدراسة</button>
+      <button class="tab-btn" id="tSched" onclick="openTab('tabSched', this)">🕒 المواعيد</button>
+    </nav>
 
-    <!-- 1. الجرعات والمغذيات -->
-    <div id="tabDosage" class="section-content active">
-      <div class="nav-tabs" style="margin:0 0 14px 0;">
-        <button class="tab-btn active" id="btnSubSyrup" onclick="switchDosageSub('subSyrupBox', this)">🥄 1. حاسبة الشرابات</button>
-        <button class="tab-btn" id="btnSubIv" onclick="switchDosageSub('subIvBox', this)">💧 2. المحاليل الوريدية</button>
-        <button class="tab-btn" id="btnSubCart" onclick="switchDosageSub('subCartBox', this)">🧺 3. قائمة صرف متعددة</button>
+    <!-- 1. الجرعات والصرف -->
+    <section id="tabDosage" class="section-content active">
+      <div class="sub-tabs">
+        <button class="sub-btn active" id="btnSubCart" onclick="switchDosageSub('subCartBox', this)">🧺 قائمة الصرف والحاملة</button>
+        <button class="sub-btn" id="btnSubSyrup" onclick="switchDosageSub('subSyrupBox', this)">🥄 حاسبة الشرابات</button>
+        <button class="sub-btn" id="btnSubIv" onclick="switchDosageSub('subIvBox', this)">💧 المحاليل الوريدية</button>
       </div>
 
-      <div id="subSyrupBox">
+      <div id="subCartBox">
         <div class="card">
           <div class="card-header">
-            <div class="card-title">🥄 حاسبة جرعات الشرابات (بالوزن والعمر)</div>
+            <div class="card-title">🧺 قائمة صرف الأدوية</div>
+            <div class="btn-row">
+              <button class="btn-primary btn-sm" onclick="openCarrierPage()">📦 صفحة الحاملة</button>
+              <button class="btn-warn btn-sm" onclick="undoCartAction()">↩️ تراجع</button>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label class="field-label">⚖️ الوزن (كغم):</label>
+              <input type="number" class="search-box" id="cartWeight" value="14.2" min="0.5" max="150" step="0.1" />
+            </div>
+            <div>
+              <label class="field-label">🎂 العمر (سنة):</label>
+              <input type="number" class="search-box" id="cartAgeYears" value="3" min="0" max="90" step="0.5" />
+            </div>
+          </div>
+
+          <div class="btn-row mb-10">
+            <button class="btn-muted btn-sm" onclick="setQuickAge(0.5, 7.5)">6 أشهر</button>
+            <button class="btn-muted btn-sm" onclick="setQuickAge(0.75, 9)">9 أشهر</button>
+            <button class="btn-muted btn-sm" onclick="setQuickAge(3, 14.2)">3 سنوات</button>
+            <button class="btn-muted btn-sm" onclick="setQuickAge(5, 18.1)">5 سنوات</button>
+            <button class="btn-muted btn-sm" onclick="setQuickAge(18, 70)">بالغ</button>
+          </div>
+
+          <div class="btn-row mb-10" id="cartCatBar">
+            <button class="chip-btn active" onclick="filterCartCatalog('all', this)">الكل</button>
+            <button class="chip-btn" onclick="filterCartCatalog('fever', this)">حرارة</button>
+            <button class="chip-btn" onclick="filterCartCatalog('cold', this)">زكام</button>
+            <button class="chip-btn" onclick="filterCartCatalog('abx', this)">مضاد</button>
+            <button class="chip-btn" onclick="filterCartCatalog('cough', this)">كحة</button>
+            <button class="chip-btn" onclick="filterCartCatalog('gi', this)">هضم</button>
+          </div>
+
+          <div id="cartConflictBox"></div>
+          <div id="selectedCartGrid" class="grid-2 mb-14"></div>
+
+          <details class="editor-box">
+            <summary>➕ إضافة دواء جديد إلى الكتالوج</summary>
+            <div class="grid-2 mt-10">
+              <input type="text" class="search-box" id="newDrugName" placeholder="اسم الدواء (مثال: Augmentin 228)" />
+              <input type="text" class="search-box" id="newDrugActive" placeholder="المادة الفعالة" />
+              <input type="number" class="search-box" id="newDrugPerKg" placeholder="مل لكل كغم (مثال: 0.5)" step="0.01" />
+              <input type="text" class="search-box" id="newDrugFreq" placeholder="التكرار (مثال: كل 12 ساعة)" />
+              <input type="text" class="search-box" id="newDrugTiming" placeholder="التوقيت (بعد الأكل)" />
+              <select class="search-box" id="newDrugCat">
+                <option value="fever">حرارة</option>
+                <option value="cold">زكام</option>
+                <option value="abx">مضاد</option>
+                <option value="cough">كحة</option>
+                <option value="gi">هضم</option>
+              </select>
+            </div>
+            <label class="check-row"><input type="checkbox" id="newDrugSedating" /> يحتوي مضاد هيستامين منوّم (تنبيه تعارض)</label>
+            <button class="btn-accent btn-sm mt-10" onclick="addPediatricDrug()">💾 حفظ وإضافة للكتالوج</button>
+          </details>
+
+          <div class="card-header mt-14"><div class="card-title">📋 الكتالوج المتاح</div></div>
+          <input type="text" class="search-box" id="cartCatalogSearch" placeholder="ابحث في أدوية الكتالوج..." />
+          <div id="catalogCartGrid" class="grid-2"></div>
+        </div>
+      </div>
+
+      <div id="subSyrupBox" style="display:none;">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🥄 حاسبة جرعات الشرابات</div>
             <span class="badge">1 مل = 1 سي سي</span>
           </div>
           <div class="grid-2">
             <div>
-              <label style="font-size:0.84rem;font-weight:700;">⚖️ الوزن (كغم):</label>
-              <input type="number" class="search-box" id="childWeight" value="10" min="1" max="120" step="0.5" />
+              <label class="field-label">⚖️ الوزن (كغم):</label>
+              <input type="number" class="search-box" id="childWeight" value="10" min="0.5" max="120" step="0.5" />
             </div>
             <div>
-              <label style="font-size:0.84rem;font-weight:700;">🎂 العمر:</label>
-              <div style="display:flex;gap:6px;">
-                <input type="number" class="search-box" id="childAge" value="2" min="0" max="120" step="1" style="margin-bottom:0;" />
-                <select class="search-box" id="childAgeUnit" style="width:120px;margin-bottom:0;">
+              <label class="field-label">🎂 العمر:</label>
+              <div class="flex-gap">
+                <input type="number" class="search-box" id="childAge" value="2" min="0" max="120" step="1" />
+                <select class="search-box w-120" id="childAgeUnit">
                   <option value="years">سنة</option>
                   <option value="months">شهر</option>
                 </select>
               </div>
             </div>
           </div>
-          <div style="margin-top:10px;">
-            <label style="font-size:0.84rem;font-weight:700;">🔍 الشراب:</label>
-            <select class="search-box" id="drugSelect"></select>
-          </div>
+          <label class="field-label">🔍 الشراب:</label>
+          <select class="search-box" id="drugSelect"></select>
           <div class="result-box" id="calcResult"></div>
         </div>
 
@@ -133,19 +199,19 @@
           <div class="card-header"><div class="card-title">💧 حاسبة معدل تقطير المغذيات</div></div>
           <div class="grid-2">
             <div>
-              <label style="font-size:0.84rem;font-weight:700;">🧪 المحلول:</label>
+              <label class="field-label">🧪 المحلول:</label>
               <select class="search-box" id="ivSelect"></select>
             </div>
             <div>
-              <label style="font-size:0.84rem;font-weight:700;">📦 الحجم (مل):</label>
+              <label class="field-label">📦 الحجم (مل):</label>
               <input type="number" class="search-box" id="ivVolume" value="500" min="10" step="50" />
             </div>
             <div>
-              <label style="font-size:0.84rem;font-weight:700;">⏱️ المدة (ساعات):</label>
+              <label class="field-label">⏱️ المدة (ساعات):</label>
               <input type="number" class="search-box" id="ivHours" value="8" min="0.5" step="0.5" />
             </div>
             <div>
-              <label style="font-size:0.84rem;font-weight:700;">🔬 معامل التقطير:</label>
+              <label class="field-label">🔬 معامل التقطير:</label>
               <select class="search-box" id="ivDropFactor">
                 <option value="20">20 قطرة/مل</option>
                 <option value="60">60 قطرة/مل (أطفال)</option>
@@ -163,137 +229,147 @@
           <div class="grid-2" id="ivGrid"></div>
         </div>
       </div>
+    </section>
 
-      <div id="subCartBox" style="display:none;">
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">🧺 قائمة صرف متعددة وكشف التعارض</div>
-            <span class="badge" id="cartCountBadge">0 دواء</span>
-          </div>
-          <div class="grid-2">
-            <div>
-              <label style="font-size:0.84rem;font-weight:700;">⚖️ الوزن (كغم):</label>
-              <input type="number" class="search-box" id="cartWeight" value="14.2" min="1" max="130" step="0.1" />
-            </div>
-            <div>
-              <label style="font-size:0.84rem;font-weight:700;">🎂 العمر (سنة):</label>
-              <input type="number" class="search-box" id="cartAgeYears" value="3" min="0" max="18" step="0.5" />
-            </div>
-          </div>
-          <div class="btn-row" style="margin-bottom:10px;">
-            <button class="copy-btn" onclick="setQuickAge(0.5, 7.5)">6 أشهر</button>
-            <button class="copy-btn" onclick="setQuickAge(0.75, 9)">9 أشهر</button>
-            <button class="copy-btn" onclick="setQuickAge(3, 14.2)">3 سنوات</button>
-            <button class="copy-btn" onclick="setQuickAge(5, 18.1)">5 سنوات</button>
-            <button class="copy-btn" style="background:var(--secondary)" onclick="setQuickAge(18, 70)">بالغ</button>
-          </div>
-          <div class="btn-row" style="margin-bottom:12px;">
-            <button class="tab-btn active" onclick="filterCartCatalog('all', this)">الكل</button>
-            <button class="tab-btn" onclick="filterCartCatalog('fever', this)">حرارة</button>
-            <button class="tab-btn" onclick="filterCartCatalog('cold', this)">زكام</button>
-            <button class="tab-btn" onclick="filterCartCatalog('abx', this)">مضاد</button>
-            <button class="tab-btn" onclick="filterCartCatalog('cough', this)">كحة</button>
-            <button class="tab-btn" onclick="filterCartCatalog('gi', this)">هضم</button>
-          </div>
-          <div id="cartConflictBox"></div>
-          <div class="btn-row" style="margin:10px 0;">
-            <button class="print-btn" onclick="printCartList()">🖨️ طباعة القائمة</button>
-            <button class="copy-btn" style="background:var(--danger)" onclick="clearCartList()">🗑️ مسح</button>
-          </div>
-          <div class="grid-2" id="selectedCartGrid" style="margin-bottom:14px;"></div>
-          <div class="card-header"><div class="card-title">➕ إضافة دواء</div></div>
-          <div class="grid-2" id="catalogCartGrid"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 2. خلطاتي الخاصة -->
-    <div id="tabMixes" class="section-content">
-      <div class="warn-box" style="margin-bottom:12px;">
-        🖼️ <strong>ملاحظة الصور:</strong> ضع صورك داخل مجلد <code>images</code> بجانب ملف <code>index.html</code> (<code>eczema.jpg</code>, <code>tinea.jpg</code>, <code>pigmentation.jpg</code>, <code>fungal.jpg</code>, <code>vitiligo.jpg</code>, <code>scabies.jpg</code>, <code>diaper.jpg</code>).
-      </div>
-      <input type="text" class="search-box" id="mixSearch" placeholder="ابحث في خلطاتي الخاصة (اكزيما، سعفة، تصبغات، فطريات، بهاق، جرب، مشك)..." />
-      <div id="mixesContainer"></div>
-    </div>
-
-    <!-- 3. أدوية الحمل الآمنة -->
-    <div id="tabPreg" class="section-content">
+    <!-- 2. الخلطات -->
+    <section id="tabMixes" class="section-content">
       <div class="card">
-        <div class="card-header"><div class="card-title">🤰 الأدوية الآمنة خلال فترة الحمل والإرضاع</div></div>
-        <div class="note-box" style="margin-bottom:12px;">
-          ⚠️ <strong>ملاحظة 1:</strong> يُفضّل عدم إعطاء الحامل أي دواء خلال الأشهر الثلاثة الأولى إلا إذا أقرّ الطبيب غير ذلك.<br>
-          ⚠️ <strong>ملاحظة 2:</strong> يُفضّل جعل الدواء آخر الحلول بعد الطرق الطبيعية، ويجب الابتعاد عن <strong>فيتامين A</strong> نهائياً طوال فترة الحمل.
+        <div class="card-header">
+          <div class="card-title">🧪 الخلطات الخاصة والعلاجات (صور متعددة لكل علاج)</div>
+          <div class="btn-row">
+            <button class="btn-warn btn-sm" onclick="undoMixAction()">↩️ تراجع</button>
+            <button class="btn-muted btn-sm" onclick="resetMixesDefault()">♻️ استعادة</button>
+          </div>
         </div>
-        <input type="text" class="search-box" id="pregSearch" placeholder="ابحث عن دواء آمن للحامل..." />
+
+        <input type="text" class="search-box" id="mixSearch" placeholder="ابحث في الخلطات والعلاجات..." />
+
+        <details class="editor-box mb-14">
+          <summary>➕ إضافة خلطة أو علاج جديد مع صور متعددة</summary>
+          <div class="grid-2 mt-10">
+            <input type="text" class="search-box" id="newMixTitle" placeholder="عنوان الخلطة / العلاج" />
+            <input type="text" class="search-box" id="newMixBadge" placeholder="التصنيف (مثال: جلدية / أطفال)" />
+          </div>
+          <textarea class="search-box" id="newMixSteps" rows="3" placeholder="الخطوات والمكونات (كل سطر خطوة)"></textarea>
+          <input type="text" class="search-box" id="newMixNote" placeholder="ملاحظة أو تحذير مهم" />
+          <label class="field-label">🖼️ اختر صورة أو أكثر للعلاج:</label>
+          <input type="file" class="search-box" id="newMixImages" accept="image/*" multiple />
+          <button class="btn-accent btn-sm" onclick="addNewMixItem()">💾 حفظ الخلطة نهائياً</button>
+        </details>
+
+        <div id="mixesContainer"></div>
+      </div>
+    </section>
+
+    <!-- 3. أدوية الحمل -->
+    <section id="tabPreg" class="section-content">
+      <div class="card">
+        <div class="card-header"><div class="card-title">🤰 الأدوية الآمنة خلال الحمل والإرضاع</div></div>
+        <div class="note-box mb-10">
+          ⚠️ يُفضّل تجنب الأدوية في الأشهر الثلاثة الأولى إلا بإشراف الطبيب، والابتعاد عن فيتامين A طوال الحمل.
+        </div>
+        <input type="text" class="search-box" id="pregSearch" placeholder="ابحث عن دواء..." />
         <div class="grid-2" id="pregGrid"></div>
       </div>
-    </div>
+    </section>
 
-    <!-- 4. الـ 24 Class -->
-    <div id="tabClasses" class="section-content">
+    <!-- 4. 24 Class -->
+    <section id="tabClasses" class="section-content">
       <div class="card">
-        <div class="card-header"><div class="card-title">🧬 موسوعة التصنيف الدوائي الشاملة (24 Class)</div></div>
-        <input type="text" class="search-box" id="classSearch" placeholder="ابحث داخل الـ 24 كلاس والأدوية..." />
-        <div class="grid-2" id="classesGrid"></div>
+        <div class="card-header">
+          <div class="card-title">🧬 موسوعة التصنيف الدوائي (24 Class)</div>
+          <div class="btn-row">
+            <button class="btn-warn btn-sm" onclick="undoClassAction()">↩️ تراجع</button>
+            <button class="btn-muted btn-sm" onclick="resetClassesDefault()">♻️ استعادة</button>
+          </div>
+        </div>
+
+        <input type="text" class="search-box" id="classSearch" placeholder="ابحث في الـ 24 كلاس أو العوائل الدوائية..." />
+
+        <details class="editor-box mb-14">
+          <summary>➕ إضافة Class جديد بالتسلسل</summary>
+          <div class="grid-2 mt-10">
+            <input type="text" class="search-box" id="newClassName" placeholder="اسم الكلاس (مثال: 25. Antivirals)" />
+            <input type="text" class="search-box" id="newClassFamilies" placeholder="العوائل الدوائية مفصولة بفاصلة" />
+          </div>
+          <textarea class="search-box" id="newClassDrugs" rows="2" placeholder="أمثلة الأدوية مفصولة بفاصلة"></textarea>
+          <button class="btn-accent btn-sm" onclick="addClassItem()">💾 حفظ الكلاس</button>
+        </details>
+
+        <div id="classesGrid" class="stack-list"></div>
       </div>
-    </div>
+    </section>
 
     <!-- 5. الدراسة -->
-    <div id="tabStudy" class="section-content">
+    <section id="tabStudy" class="section-content">
       <div class="card">
-        <div class="card-header"><div class="card-title">🎓 دليل طالب الصيدلة (المراحل الخمس)</div></div>
+        <div class="card-header"><div class="card-title">🎓 دليل طالب الصيدلة (5 مراحل)</div></div>
         <div class="grid-2" id="studyGrid"></div>
       </div>
-    </div>
+    </section>
 
-    <!-- 6. المواعيد والفيتامينات -->
-    <div id="tabSched" class="section-content">
+    <!-- 6. المواعيد -->
+    <section id="tabSched" class="section-content">
       <div class="card">
         <div class="card-header"><div class="card-title">🕒 أوقات الأدوية اليومية</div></div>
         <div class="grid-2" id="dailySlotsGrid"></div>
       </div>
-
       <div class="card">
-        <div class="card-header"><div class="card-title">⏱️ أوقات تناول الفيتامينات والمعادن للرياضيين</div></div>
+        <div class="card-header"><div class="card-title">⏱️ أوقات الفيتامينات والمعادن</div></div>
         <div class="grid-2" id="timingGrid"></div>
-        <div class="warn-box">✅ المكمل اسمه مكمل وليس بديلاً عن الأكل؛ تجنب أخذ كل شيء مرة واحدة.</div>
       </div>
-
       <div class="card">
-        <div class="card-header"><div class="card-title">💡 معلومة طبية: حمض الترانيكساميك (Tranexamic Acid)</div></div>
-        <p style="font-size:0.89rem; color:var(--text-muted);">
-          يُستخدم في أغلب حالات النزيف (Bleeding) عند النساء وتكتبه معظم طبيبات النسائية؛ بالصدفة لاحظ العلماء أنه يصفي البشرة ويفتحها، فدخل عالم العناية بالبشرة (Skincare) وتتوفر حالياً سيرومات للتصبغات تحتوي عليه.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="card-header"><div class="card-title">❓ أسئلة وأجوبة — الأسباب والعلاج (16 عرضاً)</div></div>
-        <input type="text" class="search-box" id="qaSearch" placeholder="ابحث عن عرض (تعب، قشرة، تنميل، تشنج، أظافر...)..." />
+        <div class="card-header"><div class="card-title">❓ أسئلة وأجوبة (16 عرضاً)</div></div>
+        <input type="text" class="search-box" id="qaSearch" placeholder="ابحث عن عرض..." />
         <div class="grid-2" id="qaGrid"></div>
       </div>
-
       <div class="card">
-        <div class="card-header"><div class="card-title">🧬 دليل أنواع الفيتامينات (الذائبة في الماء والدهون + المكملات)</div></div>
+        <div class="card-header"><div class="card-title">🧬 دليل الفيتامينات</div></div>
         <div class="grid-2" id="vitGrid"></div>
       </div>
-    </div>
-  </div>
+    </section>
+  </main>
 
-  <!-- منطقة الطباعة الحرارية -->
+  <!-- صفحة / نافذة الحاملة -->
+  <div class="carrier-backdrop" id="carrierBackdrop" onclick="closeCarrierPage()"></div>
+  <section class="carrier-modal" id="carrierModal" aria-label="صفحة الحاملة">
+    <div class="carrier-head">
+      <strong>🧺 صفحة الحاملة (قائمة الصرف الجاهزة)</strong>
+      <button class="btn-danger btn-sm" onclick="closeCarrierPage()">✕ إغلاق</button>
+    </div>
+    <div id="carrierSummaryMeta" class="carrier-meta"></div>
+    <div id="carrierConflictNotice"></div>
+    <div id="carrierItemsList" class="carrier-list"></div>
+    <div class="btn-row mt-14">
+      <button class="btn-accent btn-sm" onclick="copyCarrierText(this)">📋 نسخ الكل</button>
+      <button class="btn-primary btn-sm" onclick="printCarrierPage()">🖨️ طباعة حرارية</button>
+      <button class="btn-warn btn-sm" onclick="undoCartAction()">↩️ تراجع</button>
+      <button class="btn-danger btn-sm" onclick="clearCartList()">🗑️ تفريغ</button>
+    </div>
+  </section>
+
+  <!-- نافذة تعديل الكلاس أو الخلطة -->
+  <div class="carrier-backdrop" id="editBackdrop" onclick="closeEditModal()"></div>
+  <section class="carrier-modal" id="editModal" aria-label="تعديل العنصر">
+    <div class="carrier-head">
+      <strong id="editModalTitle">✏️ تعديل</strong>
+      <button class="btn-danger btn-sm" onclick="closeEditModal()">✕ إغلاق</button>
+    </div>
+    <div id="editModalBody"></div>
+  </section>
+
   <div id="printArea" style="display:none;"></div>
 
   <footer>
-    صنع من قبل <strong>إبراهيم إسماعيل</strong> • #made_by_Ibrahim_Ismail<br>
-    <span style="font-size:0.76rem;">هذا الدليل مرجعي مساعد ولا يغني عن تقييم الطبيب المختص.</span>
+    صنع من قبل <strong>إبراهيم إسماعيل</strong> • #made_by_Ibrahim_Ismail
   </footer>
 
-  <!-- ربط كل ملفات البيانات والمحرك الرئيسي -->
-  <script src="data-dosages.js?v=3"></script>
-  <script src="data-mixes.js?v=3"></script>
-  <script src="data-pregnancy.js?v=3"></script>
-  <script src="data-classes.js?v=3"></script>
-  <script src="data-study.js?v=3"></script>
-  <script src="data-schedule.js?v=3"></script>
-  <script src="app.js?v=3"></script>
+  <script src="data-dosages.js?v=4"></script>
+  <script src="data-classes.js?v=4"></script>
+  <script src="data-mixes.js?v=4"></script>
+  <script src="data-pregnancy.js?v=4"></script>
+  <script src="data-study.js?v=4"></script>
+  <script src="data-schedule.js?v=4"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
